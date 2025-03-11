@@ -8,9 +8,6 @@ Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.examples.lake.metamodel
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: ca.mcmaster.ssm.rl4mt.examples.lake,
- ca.mcmaster.ssm.rl4mt.examples.lake.impl,
- ca.mcmaster.ssm.rl4mt.examples.lake.util
 Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.emf.ecore;visibility:=reexport
 Bundle-ActivationPolicy: lazy
