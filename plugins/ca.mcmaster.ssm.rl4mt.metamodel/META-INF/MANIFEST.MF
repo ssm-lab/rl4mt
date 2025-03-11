@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: RL Metamodel
+Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.metamodel
+Bundle-Version: 0.0.1.qualifier
+Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.metamodel
+Bundle-RequiredExecutionEnvironment: JavaSE-21
