@@ -1,1 +1,9 @@
-# rl4mt
+# RL4MT prototype
+
+### for the paper _Learning Complex Model Transformations by Reinforcement Learning with Uncertain Human Guidance_.
+
+
+## Setup guide
+- Download the [Eclipse Modeling Package](https://www.eclipse.org/downloads/packages/) (Verified version: `2024‑12 R`)
+- Check out the contents of the [/plugins](plugins) folder of this repository and import them into the running Eclipse instance
+- Create a suitable Run configuration
