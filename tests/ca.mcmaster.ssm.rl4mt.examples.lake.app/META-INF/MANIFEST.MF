@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Lake App
+Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.examples.lake.app;singleton:=true
+Bundle-Version: 0.0.1.qualifier
+Require-Bundle: org.eclipse.core.runtime;bundle-version="3.32.0",
+ com.google.guava,
+ org.eclipse.xtext.xbase.lib,
+ org.eclipse.xtend.lib,
+ org.eclipse.xtend.lib.macro
+Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.examples.lake.app
+Bundle-RequiredExecutionEnvironment: JavaSE-21

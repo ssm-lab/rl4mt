@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension-point id="queryrunner" name="org.eclipse.core.runtime.applications" schema="schema/queryrunner.exsd"/>
+   <application cardinality="singleton-global" thread="main" visible="true">
+     <run class="ca.mcmaster.ssm.rl4mt.examples.lake.app.LakeApp"/>
+   </application>
+</plugin>
