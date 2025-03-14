@@ -1,7 +1,16 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: RL Metamodel
-Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.metamodel
+Bundle-Name: %pluginName
+Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.metamodel;singleton:=true
 Bundle-Version: 0.0.1.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.metamodel
 Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: ca.mcmaster.ssm.rl4mt.rl,
+ ca.mcmaster.ssm.rl4mt.rl.impl,
+ ca.mcmaster.ssm.rl4mt.rl.util
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.emf.ecore;visibility:=reexport
+Bundle-ActivationPolicy: lazy

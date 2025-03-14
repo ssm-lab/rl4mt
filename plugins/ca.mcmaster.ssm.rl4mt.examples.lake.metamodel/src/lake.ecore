@@ -6,8 +6,10 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="size" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="tiles" upperBound="-1"
         eType="#//Tile" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="Agent" lowerBound="1" eType="#//Agent"
+        containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Tile">
+  <eClassifiers xsi:type="ecore:EClass" name="Tile" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="x" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="y" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="reward" lowerBound="1"
@@ -17,4 +19,8 @@
   <eClassifiers xsi:type="ecore:EClass" name="GoalTile" eSuperTypes="#//FrozenTile"/>
   <eClassifiers xsi:type="ecore:EClass" name="StartTile" eSuperTypes="#//FrozenTile"/>
   <eClassifiers xsi:type="ecore:EClass" name="HoleTile" eSuperTypes="#//Tile"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Agent">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="position" lowerBound="1"
+        eType="#//Tile"/>
+  </eClassifiers>
 </ecore:EPackage>
