@@ -17,6 +17,7 @@ import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDriv
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation;
 import org.eclipse.xtend2.lib.StringConcatenation;
 import org.eclipse.xtext.xbase.lib.Extension;
+import org.eclipse.xtext.xbase.lib.InputOutput;
 import queries.AgentIsDead;
 
 @SuppressWarnings("all")
@@ -89,12 +90,15 @@ public class LakeTransformations {
     boolean _equals = Objects.equals(this.agentIsDeadRule, null);
     if (_equals) {
       final Consumer<AgentIsDead.Match> _function = (AgentIsDead.Match it) -> {
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append("Agent is dead. And this is printed in a model transformation.");
+        InputOutput.<String>println(_builder_1.toString());
       };
       final Consumer<AgentIsDead.Match> _function_1 = (AgentIsDead.Match it) -> {
       };
       final Consumer<AgentIsDead.Match> _function_2 = (AgentIsDead.Match it) -> {
       };
-      this.agentIsDeadRule = this._eventDrivenTransformationRuleFactory.<AgentIsDead.Match, AgentIsDead.Matcher>createRule().name("Host_Rule").precondition(AgentIsDead.Matcher.querySpecification()).action(
+      this.agentIsDeadRule = this._eventDrivenTransformationRuleFactory.<AgentIsDead.Match, AgentIsDead.Matcher>createRule().name("AgentIsDeadRule").precondition(AgentIsDead.Matcher.querySpecification()).action(
         CRUDActivationStateEnum.CREATED, _function).action(CRUDActivationStateEnum.UPDATED, _function_1).action(CRUDActivationStateEnum.DELETED, _function_2).addLifeCycle(Lifecycles.getDefault(true, true)).build();
     }
     StringConcatenation _builder_1 = new StringConcatenation();

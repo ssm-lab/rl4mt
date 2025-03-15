@@ -61,9 +61,9 @@ class LakeTransformations {
 	private def getAgentIsDeadRule() {
 		debug('''Preparing AgentIsDead Rule''')
 		if (agentIsDeadRule == null) {
-			agentIsDeadRule = createRule.name("Host_Rule").precondition(AgentIsDead.Matcher.querySpecification).action(
+			agentIsDeadRule = createRule.name("AgentIsDeadRule").precondition(AgentIsDead.Matcher.querySpecification).action(
 				CRUDActivationStateEnum.CREATED) [
-				// *** Actions related to match appearance ***
+				println('''Agent is dead. And this is printed in a model transformation.''')
 			].action(CRUDActivationStateEnum.UPDATED) [
 				// *** Actions related to match update ***
 			].action(CRUDActivationStateEnum.DELETED) [

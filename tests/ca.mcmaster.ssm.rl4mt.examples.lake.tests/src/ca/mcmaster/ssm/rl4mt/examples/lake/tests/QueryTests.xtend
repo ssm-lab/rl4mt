@@ -1,17 +1,16 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.LakeFactory
-import org.junit.jupiter.api.Test
-import org.eclipse.emf.ecore.resource.Resource
-import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl
-import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl
-import org.eclipse.emf.common.util.URI
-import org.apache.log4j.Logger
-import org.junit.jupiter.api.BeforeEach
+import java.util.Collections
 import org.apache.log4j.Level
-import org.eclipse.emf.ecore.EPackage
-import java.util.stream.Stream
-import org.eclipse.emf.ecore.resource.impl.BinaryResourceImpl
+import org.apache.log4j.Logger
+import org.eclipse.emf.common.util.URI
+import org.eclipse.emf.ecore.EObject
+import org.eclipse.emf.ecore.resource.Resource
+import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 
 class QueryTests {
 	
@@ -32,12 +31,16 @@ class QueryTests {
 		return resource
 	}
 	
-	def Resource createResource(Stream<EPackage> packages) {
-		// val resourceSet = new ResourceSetImpl()
-    	// val resourceFactory = __ -> new BinaryResourceImpl();
-    	//resourceSet.getResourceFactoryRegistry().getContentTypeToFactoryMap().put("*", resourceFactory);
-    	//packages.forEach(p -> resourceSet.getPackageRegistry().put(p.getNsURI(), p));
-    	//return resourceSet.createResource(null);
+	def Resource createResource(EObject eObject) {
+		val reg = Resource.Factory.Registry.INSTANCE;
+		val m = reg.getExtensionToFactoryMap();
+		m.put("key", new XMIResourceFactoryImpl());
+		val resSet = new ResourceSetImpl();
+		val resource = resSet.createResource(URI.createFileURI("lake"));
+		resource.getContents().add(eObject);
+		resource.save(Collections.EMPTY_MAP);
+		
+		return resource
     }
 	
 	
@@ -57,16 +60,25 @@ class QueryTests {
 		tile2.x=1
 		tile2.y=2
 		
+		val tile3 = LakeFactory.eINSTANCE.createHoleTile
+		lake.tiles.add(tile3)
+		tile3.x=1
+		tile3.y=3
+		
 		val agent = LakeFactory.eINSTANCE.createAgent
 		lake.agent = agent
 		agent.position = tile1
 		
-		val resource = prepareResource
+		val resource = createResource(lake)
 		val transformations = new LakeTransformations(resource)
 		
-		println(lake.tiles.head.x)
-		println(lake.tiles.head.y)
-		print('''Agent is on tile («agent.position.x», «agent.position.y»)''')
+		println('''Agent is on tile («agent.position.x», «agent.position.y»)''')
+		
+		agent.position = tile2
+		println('''Agent is on tile («agent.position.x», «agent.position.y»)''')
+		
+		agent.position = tile3
+		println('''Agent is on tile («agent.position.x», «agent.position.y»)''')
 	}
 	
 }
