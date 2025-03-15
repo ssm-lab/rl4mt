@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Rl
+Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.rl
+Bundle-Version: 0.0.1.qualifier
+Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.rl
+Bundle-RequiredExecutionEnvironment: JavaSE-21
