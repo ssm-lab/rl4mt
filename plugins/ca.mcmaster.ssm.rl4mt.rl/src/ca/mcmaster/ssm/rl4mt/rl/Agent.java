@@ -1,69 +1,82 @@
+/*******************************************************************************
+ * Copyright (c) 2025 Kyanna Dagenais, Istvan David
+ * All rights reserved. This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors:
+ *    Kyanna Dagenais, Istvan David - initial API and implementation
+ *******************************************************************************/
+
 package ca.mcmaster.ssm.rl4mt.rl;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Agent {
-    private Environment environment;
-    public Policy policy;
-    public List<Integer> epStates = new ArrayList<>();
-    public List<MoveStrategy> epActions = new ArrayList<>();
-    public List<Integer> epRewards = new ArrayList<>();
-    public List<double[]> epProbs = new ArrayList<>();
-    public List<Integer> cumulativeReward = new ArrayList<>();
+	private Environment environment;
+	public Policy policy;
+	public List<Integer> epStates = new ArrayList<>();
+	public List<MoveStrategy> epActions = new ArrayList<>();
+	public List<Integer> epRewards = new ArrayList<>();
+	public List<double[]> epProbs = new ArrayList<>();
+	public List<Integer> cumulativeReward = new ArrayList<>();
 
-    public Agent(Environment environment) {
-        this.environment = environment;
-        this.policy = new Policy(environment);
-        System.out.println("AGENT CREATED...");
-    }
-    
-    public void act() {
-        int currentState = environment.getCurrentStateID();
-        ActionResult actionResult = policy.chooseAction(currentState);
-        MoveStrategy action = actionResult.getAction();
+	public Agent(Environment environment) {
+		this.environment = environment;
+		this.policy = new Policy(environment);
+		System.out.println("AGENT CREATED...");
+	}
 
-        epActions.add(action);
-        epProbs.add(actionResult.getProbVector());
-        //action.move(); 
+	public void act() {
+		int currentState = environment.getCurrentStateID();
+		ActionResult actionResult = policy.chooseAction(currentState);
+		MoveStrategy action = actionResult.getAction();
 
-        int[] result = environment.step(action);
+		epActions.add(action);
+		epProbs.add(actionResult.getProbVector());
+		// action.move();
 
-        int reward = result[0];
-        epRewards.add(reward); 
+		int[] result = environment.step(action);
 
-        int nextState = result[1];
-        epStates.add(nextState); 
-    }
+		int reward = result[0];
+		epRewards.add(reward);
 
-    public void trainAgent(int MAX_STEPS, int MAX_EPISODES) {
-        System.out.println("TRAINING AGENT...");
+		int nextState = result[1];
+		epStates.add(nextState);
+	}
 
-        for (int i = 0; i < MAX_EPISODES; i++){
-            int currentState = environment.getCurrentStateID();
-            epStates.add(currentState); 
-            for (int j = 0; j < MAX_STEPS; j++) {act();}
-        policy.updatePolicy(epStates, epActions, epProbs, epRewards);
-        
-        addCumulativeReward(epRewards);
-        
-        int episodeReward = cumulativeReward.get(cumulativeReward.size() - 1);
-        System.out.println("Episode " + (i + 1) + ": Total Reward = " + episodeReward);
+	public void trainAgent(int MAX_STEPS, int MAX_EPISODES) {
+		System.out.println("TRAINING AGENT...");
 
-        epStates.clear();
-        epActions.clear();
-        epRewards.clear();
-        epProbs.clear();
-        }  
-    }
+		for (int i = 0; i < MAX_EPISODES; i++) {
+			int currentState = environment.getCurrentStateID();
+			epStates.add(currentState);
+			for (int j = 0; j < MAX_STEPS; j++) {
+				act();
+			}
+			policy.updatePolicy(epStates, epActions, epProbs, epRewards);
 
-    private void addCumulativeReward(List<Integer> epRewards) {
-        int totalEpReward = 0;
+			addCumulativeReward(epRewards);
 
-        for (int num : epRewards) {
-            totalEpReward += num;
-        }
-        
-        cumulativeReward.add(totalEpReward);
-    }
+			int episodeReward = cumulativeReward.get(cumulativeReward.size() - 1);
+			System.out.println("Episode " + (i + 1) + ": Total Reward = " + episodeReward);
+
+			epStates.clear();
+			epActions.clear();
+			epRewards.clear();
+			epProbs.clear();
+		}
+	}
+
+	private void addCumulativeReward(List<Integer> epRewards) {
+		int totalEpReward = 0;
+
+		for (int num : epRewards) {
+			totalEpReward += num;
+		}
+
+		cumulativeReward.add(totalEpReward);
+	}
 }
