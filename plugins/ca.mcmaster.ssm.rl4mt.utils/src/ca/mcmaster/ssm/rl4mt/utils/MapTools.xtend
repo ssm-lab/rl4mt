@@ -1,8 +1,8 @@
 package ca.mcmaster.ssm.rl4mt.utils
 
+import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
+import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import java.util.List
-import ca.mcmaster.ssm.rl4mt.examples.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.examples.lake.Tile
 
 class MapTools {
 	extension LakeFactory lakeFactory = LakeFactory.eINSTANCE

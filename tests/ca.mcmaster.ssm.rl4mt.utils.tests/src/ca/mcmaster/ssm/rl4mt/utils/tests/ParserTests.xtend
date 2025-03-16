@@ -14,4 +14,5 @@ class ParserTests {
 		
 		assertEquals(144, lake.tiles.size)
 	}
+	
 }

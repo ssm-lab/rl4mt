@@ -9,7 +9,7 @@
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated rl -->
       <package
-            uri="rl"
+            uri="https://mcmaster.ca/rl4mt/metamodel"
             class="ca.mcmaster.ssm.rl4mt.rl.rlPackage"
             genModel="src/rl.genmodel"/>
    </extension>

@@ -1,10 +1,10 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: RL metamodel
+Bundle-Name: %pluginName
 Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.metamodel;singleton:=true
 Bundle-Version: 0.0.1.qualifier
 Bundle-ClassPath: .
-Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
+Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.metamodel
 Bundle-RequiredExecutionEnvironment: JavaSE-21

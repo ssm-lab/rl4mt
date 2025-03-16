@@ -14,7 +14,7 @@ import org.eclipse.viatra.query.runtime.api.impl.BaseGeneratedPatternGroup;
  * in order to achieve better performance than one-by-one on-demand matcher initialization.
  * 
  * <p> From package queries, the group contains the definition of the following patterns: <ul>
- * <li>agentOnTile</li>
+ * <li>truckOnTile</li>
  * <li>agentIsDead</li>
  * <li>agentFoundGoal</li>
  * </ul>
@@ -41,17 +41,17 @@ public final class LakeQueries extends BaseGeneratedPatternGroup {
   private static LakeQueries INSTANCE;
 
   private LakeQueries() {
-    querySpecifications.add(AgentOnTile.instance());
+    querySpecifications.add(TruckOnTile.instance());
     querySpecifications.add(AgentIsDead.instance());
     querySpecifications.add(AgentFoundGoal.instance());
   }
 
-  public AgentOnTile getAgentOnTile() {
-    return AgentOnTile.instance();
+  public TruckOnTile getTruckOnTile() {
+    return TruckOnTile.instance();
   }
 
-  public AgentOnTile.Matcher getAgentOnTile(final ViatraQueryEngine engine) {
-    return AgentOnTile.Matcher.on(engine);
+  public TruckOnTile.Matcher getTruckOnTile(final ViatraQueryEngine engine) {
+    return TruckOnTile.Matcher.on(engine);
   }
 
   public AgentIsDead getAgentIsDead() {

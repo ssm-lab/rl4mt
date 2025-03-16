@@ -22,13 +22,22 @@ public interface rlFactory extends EFactory {
 	rlFactory eINSTANCE = ca.mcmaster.ssm.rl4mt.rl.impl.rlFactoryImpl.init();
 
 	/**
-	 * Returns a new object of class '<em>Environment</em>'.
+	 * Returns a new object of class '<em>Policy</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Environment</em>'.
+	 * @return a new object of class '<em>Policy</em>'.
 	 * @generated
 	 */
-	Environment createEnvironment();
+	Policy createPolicy();
+
+	/**
+	 * Returns a new object of class '<em>Policy Entry</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Policy Entry</em>'.
+	 * @generated
+	 */
+	PolicyEntry createPolicyEntry();
 
 	/**
 	 * Returns the package supported by this factory.

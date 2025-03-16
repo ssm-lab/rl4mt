@@ -1,15 +1,16 @@
 package queries
 
-import "https://istvandavid.com/lab/rl4mt/lake/metamodel"
+import "https://mcmaster.ca/rl4mt/lake/metamodel"
+import "https://mcmaster.ca/rl4mt/metamodel"
 
-pattern agentOnTile(agent: Agent, tile: Tile){
-	Agent.position(agent, tile);
+pattern truckOnTile(truck: Truck, tile: Tile){
+	Truck.currentState(truck, tile);
 }
 
-pattern agentIsDead(agent: Agent, tile: HoleTile){
-	find agentOnTile(agent, tile);
+pattern agentIsDead(truck: Truck, tile: HoleTile){
+	find truckOnTile(truck, tile);
 }
 
-pattern agentFoundGoal(agent: Agent, tile: GoalTile){
-	find agentOnTile(agent, tile);
+pattern agentFoundGoal(truck: Truck, tile: GoalTile){
+	find truckOnTile(agent, tile);
 }

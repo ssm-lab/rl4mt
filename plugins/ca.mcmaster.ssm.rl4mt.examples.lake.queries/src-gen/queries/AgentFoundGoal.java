@@ -3,8 +3,8 @@
  */
 package queries;
 
-import ca.mcmaster.ssm.rl4mt.examples.lake.Agent;
-import ca.mcmaster.ssm.rl4mt.examples.lake.GoalTile;
+import ca.mcmaster.ssm.rl4mt.lake.lake.GoalTile;
+import ca.mcmaster.ssm.rl4mt.lake.lake.Truck;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -43,8 +43,8 @@ import org.eclipse.viatra.query.runtime.util.ViatraQueryLoggingUtil;
  * 
  * <p>Original source:
  *         <code><pre>
- *         pattern agentFoundGoal(agent: Agent, tile: GoalTile){
- *         	find agentOnTile(agent, tile);
+ *         pattern agentFoundGoal(truck: Truck, tile: GoalTile){
+ *         	find truckOnTile(agent, tile);
  *         }
  * </pre></code>
  * 
@@ -67,21 +67,21 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
    * 
    */
   public static abstract class Match extends BasePatternMatch {
-    private Agent fAgent;
+    private Truck fTruck;
 
     private GoalTile fTile;
 
-    private static List<String> parameterNames = makeImmutableList("agent", "tile");
+    private static List<String> parameterNames = makeImmutableList("truck", "tile");
 
-    private Match(final Agent pAgent, final GoalTile pTile) {
-      this.fAgent = pAgent;
+    private Match(final Truck pTruck, final GoalTile pTile) {
+      this.fTruck = pTruck;
       this.fTile = pTile;
     }
 
     @Override
     public Object get(final String parameterName) {
       switch(parameterName) {
-          case "agent": return this.fAgent;
+          case "truck": return this.fTruck;
           case "tile": return this.fTile;
           default: return null;
       }
@@ -90,14 +90,14 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
     @Override
     public Object get(final int index) {
       switch(index) {
-          case 0: return this.fAgent;
+          case 0: return this.fTruck;
           case 1: return this.fTile;
           default: return null;
       }
     }
 
-    public Agent getAgent() {
-      return this.fAgent;
+    public Truck getTruck() {
+      return this.fTruck;
     }
 
     public GoalTile getTile() {
@@ -107,8 +107,8 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
     @Override
     public boolean set(final String parameterName, final Object newValue) {
       if (!isMutable()) throw new java.lang.UnsupportedOperationException();
-      if ("agent".equals(parameterName) ) {
-          this.fAgent = (Agent) newValue;
+      if ("truck".equals(parameterName) ) {
+          this.fTruck = (Truck) newValue;
           return true;
       }
       if ("tile".equals(parameterName) ) {
@@ -118,9 +118,9 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
       return false;
     }
 
-    public void setAgent(final Agent pAgent) {
+    public void setTruck(final Truck pTruck) {
       if (!isMutable()) throw new java.lang.UnsupportedOperationException();
-      this.fAgent = pAgent;
+      this.fTruck = pTruck;
     }
 
     public void setTile(final GoalTile pTile) {
@@ -140,25 +140,25 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
 
     @Override
     public Object[] toArray() {
-      return new Object[]{fAgent, fTile};
+      return new Object[]{fTruck, fTile};
     }
 
     @Override
     public AgentFoundGoal.Match toImmutable() {
-      return isMutable() ? newMatch(fAgent, fTile) : this;
+      return isMutable() ? newMatch(fTruck, fTile) : this;
     }
 
     @Override
     public String prettyPrint() {
       StringBuilder result = new StringBuilder();
-      result.append("\"agent\"=" + prettyPrintValue(fAgent) + ", ");
+      result.append("\"truck\"=" + prettyPrintValue(fTruck) + ", ");
       result.append("\"tile\"=" + prettyPrintValue(fTile));
       return result.toString();
     }
 
     @Override
     public int hashCode() {
-      return Objects.hash(fAgent, fTile);
+      return Objects.hash(fTruck, fTile);
     }
 
     @Override
@@ -170,7 +170,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
       }
       if ((obj instanceof AgentFoundGoal.Match)) {
           AgentFoundGoal.Match other = (AgentFoundGoal.Match) obj;
-          return Objects.equals(fAgent, other.fAgent) && Objects.equals(fTile, other.fTile);
+          return Objects.equals(fTruck, other.fTruck) && Objects.equals(fTile, other.fTile);
       } else {
           // this should be infrequent
           if (!(obj instanceof IPatternMatch)) {
@@ -201,31 +201,31 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
      * Returns a mutable (partial) match.
      * Fields of the mutable match can be filled to create a partial match, usable as matcher input.
      * 
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return the new, mutable (partial) match object.
      * 
      */
-    public static AgentFoundGoal.Match newMutableMatch(final Agent pAgent, final GoalTile pTile) {
-      return new Mutable(pAgent, pTile);
+    public static AgentFoundGoal.Match newMutableMatch(final Truck pTruck, final GoalTile pTile) {
+      return new Mutable(pTruck, pTile);
     }
 
     /**
      * Returns a new (partial) match.
      * This can be used e.g. to call the matcher with a partial match.
      * <p>The returned match will be immutable. Use {@link #newEmptyMatch()} to obtain a mutable match object.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return the (partial) match object.
      * 
      */
-    public static AgentFoundGoal.Match newMatch(final Agent pAgent, final GoalTile pTile) {
-      return new Immutable(pAgent, pTile);
+    public static AgentFoundGoal.Match newMatch(final Truck pTruck, final GoalTile pTile) {
+      return new Immutable(pTruck, pTile);
     }
 
     private static final class Mutable extends AgentFoundGoal.Match {
-      Mutable(final Agent pAgent, final GoalTile pTile) {
-        super(pAgent, pTile);
+      Mutable(final Truck pTruck, final GoalTile pTile) {
+        super(pTruck, pTile);
       }
 
       @Override
@@ -235,8 +235,8 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
     }
 
     private static final class Immutable extends AgentFoundGoal.Match {
-      Immutable(final Agent pAgent, final GoalTile pTile) {
-        super(pAgent, pTile);
+      Immutable(final Truck pTruck, final GoalTile pTile) {
+        super(pTruck, pTile);
       }
 
       @Override
@@ -257,8 +257,8 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
    * 
    * <p>Original source:
    * <code><pre>
-   * pattern agentFoundGoal(agent: Agent, tile: GoalTile){
-   * 	find agentOnTile(agent, tile);
+   * pattern agentFoundGoal(truck: Truck, tile: GoalTile){
+   * 	find truckOnTile(agent, tile);
    * }
    * </pre></code>
    * 
@@ -294,7 +294,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
       return new Matcher();
     }
 
-    private static final int POSITION_AGENT = 0;
+    private static final int POSITION_TRUCK = 0;
 
     private static final int POSITION_TILE = 1;
 
@@ -314,13 +314,13 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
 
     /**
      * Returns the set of all matches of the pattern that conform to the given fixed values of some parameters.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return matches represented as a Match object.
      * 
      */
-    public Collection<AgentFoundGoal.Match> getAllMatches(final Agent pAgent, final GoalTile pTile) {
-      return rawStreamAllMatches(new Object[]{pAgent, pTile}).collect(Collectors.toSet());
+    public Collection<AgentFoundGoal.Match> getAllMatches(final Truck pTruck, final GoalTile pTile) {
+      return rawStreamAllMatches(new Object[]{pTruck, pTile}).collect(Collectors.toSet());
     }
 
     /**
@@ -329,105 +329,105 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
      * <strong>NOTE</strong>: It is important not to modify the source model while the stream is being processed.
      * If the match set of the pattern changes during processing, the contents of the stream is <strong>undefined</strong>.
      * In such cases, either rely on {@link #getAllMatches()} or collect the results of the stream in end-user code.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return a stream of matches represented as a Match object.
      * 
      */
-    public Stream<AgentFoundGoal.Match> streamAllMatches(final Agent pAgent, final GoalTile pTile) {
-      return rawStreamAllMatches(new Object[]{pAgent, pTile});
+    public Stream<AgentFoundGoal.Match> streamAllMatches(final Truck pTruck, final GoalTile pTile) {
+      return rawStreamAllMatches(new Object[]{pTruck, pTile});
     }
 
     /**
      * Returns an arbitrarily chosen match of the pattern that conforms to the given fixed values of some parameters.
      * Neither determinism nor randomness of selection is guaranteed.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return a match represented as a Match object, or null if no match is found.
      * 
      */
-    public Optional<AgentFoundGoal.Match> getOneArbitraryMatch(final Agent pAgent, final GoalTile pTile) {
-      return rawGetOneArbitraryMatch(new Object[]{pAgent, pTile});
+    public Optional<AgentFoundGoal.Match> getOneArbitraryMatch(final Truck pTruck, final GoalTile pTile) {
+      return rawGetOneArbitraryMatch(new Object[]{pTruck, pTile});
     }
 
     /**
      * Indicates whether the given combination of specified pattern parameters constitute a valid pattern match,
      * under any possible substitution of the unspecified parameters (if any).
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return true if the input is a valid (partial) match of the pattern.
      * 
      */
-    public boolean hasMatch(final Agent pAgent, final GoalTile pTile) {
-      return rawHasMatch(new Object[]{pAgent, pTile});
+    public boolean hasMatch(final Truck pTruck, final GoalTile pTile) {
+      return rawHasMatch(new Object[]{pTruck, pTile});
     }
 
     /**
      * Returns the number of all matches of the pattern that conform to the given fixed values of some parameters.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return the number of pattern matches found.
      * 
      */
-    public int countMatches(final Agent pAgent, final GoalTile pTile) {
-      return rawCountMatches(new Object[]{pAgent, pTile});
+    public int countMatches(final Truck pTruck, final GoalTile pTile) {
+      return rawCountMatches(new Object[]{pTruck, pTile});
     }
 
     /**
      * Executes the given processor on an arbitrarily chosen match of the pattern that conforms to the given fixed values of some parameters.
      * Neither determinism nor randomness of selection is guaranteed.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @param processor the action that will process the selected match.
      * @return true if the pattern has at least one match with the given parameter values, false if the processor was not invoked
      * 
      */
-    public boolean forOneArbitraryMatch(final Agent pAgent, final GoalTile pTile, final Consumer<? super AgentFoundGoal.Match> processor) {
-      return rawForOneArbitraryMatch(new Object[]{pAgent, pTile}, processor);
+    public boolean forOneArbitraryMatch(final Truck pTruck, final GoalTile pTile, final Consumer<? super AgentFoundGoal.Match> processor) {
+      return rawForOneArbitraryMatch(new Object[]{pTruck, pTile}, processor);
     }
 
     /**
      * Returns a new (partial) match.
      * This can be used e.g. to call the matcher with a partial match.
      * <p>The returned match will be immutable. Use {@link #newEmptyMatch()} to obtain a mutable match object.
-     * @param pAgent the fixed value of pattern parameter agent, or null if not bound.
+     * @param pTruck the fixed value of pattern parameter truck, or null if not bound.
      * @param pTile the fixed value of pattern parameter tile, or null if not bound.
      * @return the (partial) match object.
      * 
      */
-    public AgentFoundGoal.Match newMatch(final Agent pAgent, final GoalTile pTile) {
-      return AgentFoundGoal.Match.newMatch(pAgent, pTile);
+    public AgentFoundGoal.Match newMatch(final Truck pTruck, final GoalTile pTile) {
+      return AgentFoundGoal.Match.newMatch(pTruck, pTile);
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * @return the Set of all values or empty set if there are no matches
      * 
      */
-    protected Stream<Agent> rawStreamAllValuesOfagent(final Object[] parameters) {
-      return rawStreamAllValues(POSITION_AGENT, parameters).map(Agent.class::cast);
+    protected Stream<Truck> rawStreamAllValuesOftruck(final Object[] parameters) {
+      return rawStreamAllValues(POSITION_TRUCK, parameters).map(Truck.class::cast);
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * @return the Set of all values or empty set if there are no matches
      * 
      */
-    public Set<Agent> getAllValuesOfagent() {
-      return rawStreamAllValuesOfagent(emptyArray()).collect(Collectors.toSet());
+    public Set<Truck> getAllValuesOftruck() {
+      return rawStreamAllValuesOftruck(emptyArray()).collect(Collectors.toSet());
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * @return the Set of all values or empty set if there are no matches
      * 
      */
-    public Stream<Agent> streamAllValuesOfagent() {
-      return rawStreamAllValuesOfagent(emptyArray());
+    public Stream<Truck> streamAllValuesOftruck() {
+      return rawStreamAllValuesOftruck(emptyArray());
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * </p>
      * <strong>NOTE</strong>: It is important not to modify the source model while the stream is being processed.
      * If the match set of the pattern changes during processing, the contents of the stream is <strong>undefined</strong>.
@@ -436,12 +436,12 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
      * @return the Stream of all values or empty set if there are no matches
      * 
      */
-    public Stream<Agent> streamAllValuesOfagent(final AgentFoundGoal.Match partialMatch) {
-      return rawStreamAllValuesOfagent(partialMatch.toArray());
+    public Stream<Truck> streamAllValuesOftruck(final AgentFoundGoal.Match partialMatch) {
+      return rawStreamAllValuesOftruck(partialMatch.toArray());
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * </p>
      * <strong>NOTE</strong>: It is important not to modify the source model while the stream is being processed.
      * If the match set of the pattern changes during processing, the contents of the stream is <strong>undefined</strong>.
@@ -450,26 +450,26 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
      * @return the Stream of all values or empty set if there are no matches
      * 
      */
-    public Stream<Agent> streamAllValuesOfagent(final GoalTile pTile) {
-      return rawStreamAllValuesOfagent(new Object[]{null, pTile});
+    public Stream<Truck> streamAllValuesOftruck(final GoalTile pTile) {
+      return rawStreamAllValuesOftruck(new Object[]{null, pTile});
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * @return the Set of all values or empty set if there are no matches
      * 
      */
-    public Set<Agent> getAllValuesOfagent(final AgentFoundGoal.Match partialMatch) {
-      return rawStreamAllValuesOfagent(partialMatch.toArray()).collect(Collectors.toSet());
+    public Set<Truck> getAllValuesOftruck(final AgentFoundGoal.Match partialMatch) {
+      return rawStreamAllValuesOftruck(partialMatch.toArray()).collect(Collectors.toSet());
     }
 
     /**
-     * Retrieve the set of values that occur in matches for agent.
+     * Retrieve the set of values that occur in matches for truck.
      * @return the Set of all values or empty set if there are no matches
      * 
      */
-    public Set<Agent> getAllValuesOfagent(final GoalTile pTile) {
-      return rawStreamAllValuesOfagent(new Object[]{null, pTile}).collect(Collectors.toSet());
+    public Set<Truck> getAllValuesOftruck(final GoalTile pTile) {
+      return rawStreamAllValuesOftruck(new Object[]{null, pTile}).collect(Collectors.toSet());
     }
 
     /**
@@ -523,8 +523,8 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
      * @return the Stream of all values or empty set if there are no matches
      * 
      */
-    public Stream<GoalTile> streamAllValuesOftile(final Agent pAgent) {
-      return rawStreamAllValuesOftile(new Object[]{pAgent, null});
+    public Stream<GoalTile> streamAllValuesOftile(final Truck pTruck) {
+      return rawStreamAllValuesOftile(new Object[]{pTruck, null});
     }
 
     /**
@@ -541,14 +541,14 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
      * @return the Set of all values or empty set if there are no matches
      * 
      */
-    public Set<GoalTile> getAllValuesOftile(final Agent pAgent) {
-      return rawStreamAllValuesOftile(new Object[]{pAgent, null}).collect(Collectors.toSet());
+    public Set<GoalTile> getAllValuesOftile(final Truck pTruck) {
+      return rawStreamAllValuesOftile(new Object[]{pTruck, null}).collect(Collectors.toSet());
     }
 
     @Override
     protected AgentFoundGoal.Match tupleToMatch(final Tuple t) {
       try {
-          return AgentFoundGoal.Match.newMatch((Agent) t.get(POSITION_AGENT), (GoalTile) t.get(POSITION_TILE));
+          return AgentFoundGoal.Match.newMatch((Truck) t.get(POSITION_TRUCK), (GoalTile) t.get(POSITION_TILE));
       } catch(ClassCastException e) {
           LOGGER.error("Element(s) in tuple not properly typed!",e);
           return null;
@@ -558,7 +558,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
     @Override
     protected AgentFoundGoal.Match arrayToMatch(final Object[] match) {
       try {
-          return AgentFoundGoal.Match.newMatch((Agent) match[POSITION_AGENT], (GoalTile) match[POSITION_TILE]);
+          return AgentFoundGoal.Match.newMatch((Truck) match[POSITION_TRUCK], (GoalTile) match[POSITION_TILE]);
       } catch(ClassCastException e) {
           LOGGER.error("Element(s) in array not properly typed!",e);
           return null;
@@ -568,7 +568,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
     @Override
     protected AgentFoundGoal.Match arrayToMatchMutable(final Object[] match) {
       try {
-          return AgentFoundGoal.Match.newMutableMatch((Agent) match[POSITION_AGENT], (GoalTile) match[POSITION_TILE]);
+          return AgentFoundGoal.Match.newMutableMatch((Truck) match[POSITION_TRUCK], (GoalTile) match[POSITION_TILE]);
       } catch(ClassCastException e) {
           LOGGER.error("Element(s) in array not properly typed!",e);
           return null;
@@ -619,7 +619,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
 
   @Override
   public AgentFoundGoal.Match newMatch(final Object... parameters) {
-    return AgentFoundGoal.Match.newMatch((Agent) parameters[0], (GoalTile) parameters[1]);
+    return AgentFoundGoal.Match.newMatch((Truck) parameters[0], (GoalTile) parameters[1]);
   }
 
   /**
@@ -651,11 +651,11 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
   private static class GeneratedPQuery extends BaseGeneratedEMFPQuery {
     private static final AgentFoundGoal.GeneratedPQuery INSTANCE = new GeneratedPQuery();
 
-    private final PParameter parameter_agent = new PParameter("agent", "ca.mcmaster.ssm.rl4mt.examples.lake.Agent", new EClassTransitiveInstancesKey((EClass)getClassifierLiteralSafe("https://istvandavid.com/lab/rl4mt/lake/metamodel", "Agent")), PParameterDirection.INOUT);
+    private final PParameter parameter_truck = new PParameter("truck", "ca.mcmaster.ssm.rl4mt.lake.lake.Truck", new EClassTransitiveInstancesKey((EClass)getClassifierLiteralSafe("https://mcmaster.ca/rl4mt/lake/metamodel", "Truck")), PParameterDirection.INOUT);
 
-    private final PParameter parameter_tile = new PParameter("tile", "ca.mcmaster.ssm.rl4mt.examples.lake.GoalTile", new EClassTransitiveInstancesKey((EClass)getClassifierLiteralSafe("https://istvandavid.com/lab/rl4mt/lake/metamodel", "GoalTile")), PParameterDirection.INOUT);
+    private final PParameter parameter_tile = new PParameter("tile", "ca.mcmaster.ssm.rl4mt.lake.lake.GoalTile", new EClassTransitiveInstancesKey((EClass)getClassifierLiteralSafe("https://mcmaster.ca/rl4mt/lake/metamodel", "GoalTile")), PParameterDirection.INOUT);
 
-    private final List<PParameter> parameters = Arrays.asList(parameter_agent, parameter_tile);
+    private final List<PParameter> parameters = Arrays.asList(parameter_truck, parameter_tile);
 
     private GeneratedPQuery() {
       super(PVisibility.PUBLIC);
@@ -668,7 +668,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
 
     @Override
     public List<String> getParameterNames() {
-      return Arrays.asList("agent","tile");
+      return Arrays.asList("truck","tile");
     }
 
     @Override
@@ -682,16 +682,17 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
       Set<PBody> bodies = new LinkedHashSet<>();
       {
           PBody body = new PBody(this);
-          PVariable var_agent = body.getOrCreateVariableByName("agent");
+          PVariable var_truck = body.getOrCreateVariableByName("truck");
           PVariable var_tile = body.getOrCreateVariableByName("tile");
-          new TypeConstraint(body, Tuples.flatTupleOf(var_agent), new EClassTransitiveInstancesKey((EClass)getClassifierLiteral("https://istvandavid.com/lab/rl4mt/lake/metamodel", "Agent")));
-          new TypeConstraint(body, Tuples.flatTupleOf(var_tile), new EClassTransitiveInstancesKey((EClass)getClassifierLiteral("https://istvandavid.com/lab/rl4mt/lake/metamodel", "GoalTile")));
+          PVariable var_agent = body.getOrCreateVariableByName("agent");
+          new TypeConstraint(body, Tuples.flatTupleOf(var_truck), new EClassTransitiveInstancesKey((EClass)getClassifierLiteral("https://mcmaster.ca/rl4mt/lake/metamodel", "Truck")));
+          new TypeConstraint(body, Tuples.flatTupleOf(var_tile), new EClassTransitiveInstancesKey((EClass)getClassifierLiteral("https://mcmaster.ca/rl4mt/lake/metamodel", "GoalTile")));
           body.setSymbolicParameters(Arrays.<ExportedParameter>asList(
-             new ExportedParameter(body, var_agent, parameter_agent),
+             new ExportedParameter(body, var_truck, parameter_truck),
              new ExportedParameter(body, var_tile, parameter_tile)
           ));
-          // 	find agentOnTile(agent, tile)
-          new PositivePatternCall(body, Tuples.flatTupleOf(var_agent, var_tile), AgentOnTile.instance().getInternalQueryRepresentation());
+          // 	find truckOnTile(agent, tile)
+          new PositivePatternCall(body, Tuples.flatTupleOf(var_agent, var_tile), TruckOnTile.instance().getInternalQueryRepresentation());
           bodies.add(body);
       }
       return bodies;
