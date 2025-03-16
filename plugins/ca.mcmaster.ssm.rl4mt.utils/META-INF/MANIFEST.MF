@@ -4,9 +4,11 @@ Bundle-Name: RL Utils
 Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.utils
 Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Bundle-Version: 0.0.1.qualifier
+Export-Package: ca.mcmaster.ssm.rl4mt.utils
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.utils
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Require-Bundle: com.google.guava,
  org.eclipse.xtext.xbase.lib,
  org.eclipse.xtend.lib,
- org.eclipse.xtend.lib.macro
+ org.eclipse.xtend.lib.macro,
+ ca.mcmaster.ssm.rl4mt.examples.lake.metamodel;bundle-version="0.0.1"
