@@ -54,13 +54,13 @@ public class LakeTransformations2 {
       this.agentFoundGoalRule);
   }
 
-  private final EventDrivenTransformationRule<AgentIsDead.Match, AgentIsDead.Matcher> agentIsDeadRule = this.ruleFactory.<AgentIsDead.Match, AgentIsDead.Matcher>createRule().name("AgentIsDeadRule").precondition(this.lakeQueries.getAgentIsDead()).action(((Consumer<AgentIsDead.Match>) (AgentIsDead.Match it) -> {
+  private final EventDrivenTransformationRule<AgentIsDead.Match, AgentIsDead.Matcher> agentIsDeadRule = this.ruleFactory.<AgentIsDead.Match, AgentIsDead.Matcher>createRule(this.lakeQueries.getAgentIsDead()).name("AgentIsDeadRule").action(((Consumer<AgentIsDead.Match>) (AgentIsDead.Match it) -> {
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("Agent is dead! And this is printed in a model transformation.");
     InputOutput.<String>println(_builder.toString());
   })).build();
 
-  private final EventDrivenTransformationRule<AgentFoundGoal.Match, AgentFoundGoal.Matcher> agentFoundGoalRule = this.ruleFactory.<AgentFoundGoal.Match, AgentFoundGoal.Matcher>createRule().name("AgentFoundGoalRule").precondition(this.lakeQueries.getAgentFoundGoal()).action(((Consumer<AgentFoundGoal.Match>) (AgentFoundGoal.Match it) -> {
+  private final EventDrivenTransformationRule<AgentFoundGoal.Match, AgentFoundGoal.Matcher> agentFoundGoalRule = this.ruleFactory.<AgentFoundGoal.Match, AgentFoundGoal.Matcher>createRule(this.lakeQueries.getAgentFoundGoal()).name("AgentFoundGoalRule").action(((Consumer<AgentFoundGoal.Match>) (AgentFoundGoal.Match it) -> {
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("Agent found goal! And this is printed in a model transformation.");
     InputOutput.<String>println(_builder.toString());

@@ -6,3 +6,5 @@ plugins/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/src/ca/*
 */**/*._trace
 
 bin/
+xtend-gen/
+src-gen/

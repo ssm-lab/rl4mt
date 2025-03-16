@@ -39,11 +39,11 @@ class LakeTransformations2 {
 		)
 	}
 
-	val agentIsDeadRule = createRule.name("AgentIsDeadRule").precondition(agentIsDead).action [
+	val agentIsDeadRule = createRule(agentIsDead).name("AgentIsDeadRule").action [
 		println('''Agent is dead! And this is printed in a model transformation.''')
 	].build
 
-	val agentFoundGoalRule = createRule.name("AgentFoundGoalRule").precondition(agentFoundGoal).action [
+	val agentFoundGoalRule = createRule(agentFoundGoal).name("AgentFoundGoalRule").action [
 		println('''Agent found goal! And this is printed in a model transformation.''')
 	].build
 }
