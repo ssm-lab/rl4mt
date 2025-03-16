@@ -15,7 +15,11 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="reward" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Action" abstract="true"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Action" abstract="true">
+    <eOperations name="execute">
+      <eParameters name="agent" lowerBound="1" eType="#//Agent"/>
+    </eOperations>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Agent" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EReference" name="policy" lowerBound="1"
         eType="#//Policy" containment="true"/>

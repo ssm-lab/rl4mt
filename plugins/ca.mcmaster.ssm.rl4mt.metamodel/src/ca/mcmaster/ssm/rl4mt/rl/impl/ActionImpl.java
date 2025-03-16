@@ -3,7 +3,12 @@
 package ca.mcmaster.ssm.rl4mt.rl.impl;
 
 import ca.mcmaster.ssm.rl4mt.rl.Action;
+import ca.mcmaster.ssm.rl4mt.rl.Agent;
 import ca.mcmaster.ssm.rl4mt.rl.rlPackage;
+
+import java.lang.reflect.InvocationTargetException;
+
+import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 
@@ -34,6 +39,33 @@ public abstract class ActionImpl extends MinimalEObjectImpl.Container implements
 	@Override
 	protected EClass eStaticClass() {
 		return rlPackage.Literals.ACTION;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void execute(Agent agent) {
+		// TODO: implement this method
+		// Ensure that you remove @generated or mark it @generated NOT
+		throw new UnsupportedOperationException();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
+		switch (operationID) {
+			case rlPackage.ACTION___EXECUTE__AGENT:
+				execute((Agent)arguments.get(0));
+				return null;
+		}
+		return super.eInvoke(operationID, arguments);
 	}
 
 } //ActionImpl

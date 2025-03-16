@@ -20,5 +20,10 @@
     <genClasses ecoreClass="lake.ecore#//StartTile"/>
     <genClasses ecoreClass="lake.ecore#//HoleTile"/>
     <genClasses ecoreClass="lake.ecore#//Truck"/>
+    <genClasses ecoreClass="lake.ecore#//Move"/>
+    <genClasses ecoreClass="lake.ecore#//MoveLeft"/>
+    <genClasses image="false" ecoreClass="lake.ecore#//MoveRight"/>
+    <genClasses ecoreClass="lake.ecore#//MoveUp"/>
+    <genClasses ecoreClass="lake.ecore#//MoveDown"/>
   </genPackages>
 </genmodel:GenModel>

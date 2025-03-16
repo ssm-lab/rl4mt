@@ -4,7 +4,7 @@
     <semanticResources>rl.ecore</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_4uaZIAKDEfCPjZt3OLCTzQ">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AqHrcAKEEfCPjZt3OLCTzQ" name="rl class diagram" repPath="#_AqDaAAKEEfCPjZt3OLCTzQ" changeId="1742144129048">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AqHrcAKEEfCPjZt3OLCTzQ" name="rl class diagram" repPath="#_AqDaAAKEEfCPjZt3OLCTzQ" changeId="1742159673510">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="rl.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -42,6 +42,10 @@
         <children xmi:type="notation:Node" xmi:id="_EHIk4AKEEfCPjZt3OLCTzQ" type="2003" element="_EHFhkAKEEfCPjZt3OLCTzQ">
           <children xmi:type="notation:Node" xmi:id="_EHIk4wKEEfCPjZt3OLCTzQ" type="5007"/>
           <children xmi:type="notation:Node" xmi:id="_EHJL8AKEEfCPjZt3OLCTzQ" type="7004">
+            <children xmi:type="notation:Node" xmi:id="_foSM8AKpEfCH4rh6BxuR_w" type="3010" element="_foBHMAKpEfCH4rh6BxuR_w">
+              <styles xmi:type="notation:FontStyle" xmi:id="_foSM8QKpEfCH4rh6BxuR_w" fontName="Segoe UI" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_foSM8gKpEfCH4rh6BxuR_w"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_EHJL8QKEEfCPjZt3OLCTzQ"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_EHJL8gKEEfCPjZt3OLCTzQ"/>
           </children>
@@ -293,6 +297,15 @@
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.1/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_foBHMAKpEfCH4rh6BxuR_w" name="execute(agent Agent)" tooltipText="execute(agent)">
+        <target xmi:type="ecore:EOperation" href="rl.ecore#//Action/execute"/>
+        <semanticElements xmi:type="ecore:EOperation" href="rl.ecore#//Action/execute"/>
+        <semanticElements xmi:type="ecore:EParameter" href="rl.ecore#//Action/execute/agent"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_foBuQAKpEfCH4rh6BxuR_w" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_PCRnUAKFEfCPjZt3OLCTzQ" name="Agent" tooltipText="" outgoingEdges="_OCwOogKGEfCPjZt3OLCTzQ _mhkt8gKGEfCPjZt3OLCTzQ _WQYiBAKHEfCPjZt3OLCTzQ" incomingEdges="_GnTJrAKGEfCPjZt3OLCTzQ" width="12" height="10">
       <target xmi:type="ecore:EClass" href="rl.ecore#//Agent"/>
