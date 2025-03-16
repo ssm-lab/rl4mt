@@ -56,10 +56,10 @@ class LakeTransformations2 {
 	].build
 
 	val agentOnFrozenRule = createRule(agentOnFrozen).name("AgentOnFrozenRule").action [
-		
 		truck.chooseRandomAction(lake)
 	].build
-
+	
+	
 	def chooseRandomAction(Agent agent, Lake lake) {
 		val random = new Random()
 		val randNum = random.nextInt(4)
@@ -75,7 +75,7 @@ class LakeTransformations2 {
 				agent.moveRight(lake)
 			case 3:
 				agent.moveLeft(lake)
-		}
+		} 
 	}
 
 	enum Direction {
@@ -95,42 +95,58 @@ class LakeTransformations2 {
 	}
 
 	def moveRight(Agent agent, Lake lake) {
-		if ((agent.currentState as Tile).x >= size - 1) {
+		val previousState = agent.currentState
+		agent.currentState = null
+		
+		if ((previousState as Tile).x >= size - 1) {
 			debug('''Can't move right.''')
-			return
+			agent.currentState = previousState
+			return 
 		}
 
-		debug('''Agent is moving right from tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»).''')
-		agent.currentState = (agent.currentState as Tile).getNeighborTile(Direction.RIGHT, lake)
+		debug('''Agent is moving right from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
+		agent.currentState = (previousState as Tile).getNeighborTile(Direction.RIGHT, lake)
 	}
 
 	def moveLeft(Agent agent, Lake lake) {
-		if ((agent.currentState as Tile).x <= 0) {
+		val previousState = agent.currentState
+		agent.currentState = null
+		
+		if ((previousState as Tile).x <= 0) {
 			debug('''Can't move left.''')
+			agent.currentState = previousState
 			return
 		}
 
-		debug('''Agent is moving left from tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»).''')
-		agent.currentState = (agent.currentState as Tile).getNeighborTile(Direction.LEFT, lake)
+		debug('''Agent is moving left from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
+		agent.currentState = (previousState as Tile).getNeighborTile(Direction.LEFT, lake)
 	}
 
 	def moveDown(Agent agent, Lake lake) {
-		if ((agent.currentState as Tile).y >= size - 1) {
+		val previousState = agent.currentState
+		agent.currentState = null
+		
+		if ((previousState as Tile).y >= size - 1) {
 			debug('''Can't move down.''')
+			agent.currentState = previousState
 			return
 		}
 
-		debug('''Agent is moving down from tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»).''')
-		agent.currentState = (agent.currentState as Tile).getNeighborTile(Direction.DOWN, lake)
+		debug('''Agent is moving down from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
+		agent.currentState = (previousState as Tile).getNeighborTile(Direction.DOWN, lake)
 	}
 
 	def moveUp(Agent agent, Lake lake) {
-		if ((agent.currentState as Tile).y <= 0) {
+		val previousState = agent.currentState
+		agent.currentState = null
+		
+		if ((previousState as Tile).y <= 0) {
 			debug('''Can't move up.''')
+			agent.currentState = previousState
 			return
 		}
 
-		debug('''Agent is moving up from tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»).''')
-		agent.currentState = (agent.currentState as Tile).getNeighborTile(Direction.UP, lake)
+		debug('''Agent is moving up from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
+		agent.currentState = (previousState as Tile).getNeighborTile(Direction.UP, lake)
 	}
 }
