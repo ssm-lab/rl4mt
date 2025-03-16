@@ -17,7 +17,6 @@ import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 import org.eclipse.xtend2.lib.StringConcatenation;
 import org.eclipse.xtext.xbase.lib.Exceptions;
 import org.eclipse.xtext.xbase.lib.Extension;
-import org.eclipse.xtext.xbase.lib.InputOutput;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -31,23 +30,14 @@ public class QueryTests {
     Logger.getRootLogger().setLevel(Level.DEBUG);
   }
 
-  public Resource prepareResource() {
-    StringConcatenation _builder = new StringConcatenation();
-    _builder.append("preparing Resource");
-    this.logger.debug(_builder);
-    final ResourceSetImpl resourceSet = new ResourceSetImpl();
-    final Resource resource = resourceSet.getResource(URI.createPlatformPluginURI("ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/example.lake", true), true);
-    return resource;
-  }
-
   public Resource createResource(final EObject eObject) {
     try {
-      final Resource.Factory.Registry reg = Resource.Factory.Registry.INSTANCE;
-      final Map<String, Object> m = reg.getExtensionToFactoryMap();
+      final Resource.Factory.Registry registry = Resource.Factory.Registry.INSTANCE;
+      final Map<String, Object> extensionToFactoryMap = registry.getExtensionToFactoryMap();
       XMIResourceFactoryImpl _xMIResourceFactoryImpl = new XMIResourceFactoryImpl();
-      m.put("key", _xMIResourceFactoryImpl);
-      final ResourceSetImpl resSet = new ResourceSetImpl();
-      final Resource resource = resSet.createResource(URI.createFileURI("lake"));
+      extensionToFactoryMap.put("frozenLake", _xMIResourceFactoryImpl);
+      final ResourceSetImpl resourceSet = new ResourceSetImpl();
+      final Resource resource = resourceSet.createResource(URI.createFileURI("lake"));
       resource.getContents().add(eObject);
       resource.save(Collections.EMPTY_MAP);
       return resource;
@@ -57,8 +47,8 @@ public class QueryTests {
   }
 
   @Test
-  public void dummyTest() {
-    InputOutput.<String>println("apple");
+  public void smokeTest() {
+    this.logger.debug("Starting smoke test");
     final Lake lake = LakeFactory.eINSTANCE.createLake();
     final FrozenTile tile1 = LakeFactory.eINSTANCE.createFrozenTile();
     lake.getTiles().add(tile1);
@@ -85,7 +75,7 @@ public class QueryTests {
     int _y = agent.getPosition().getY();
     _builder.append(_y);
     _builder.append(")");
-    InputOutput.<String>println(_builder.toString());
+    this.logger.debug(_builder);
     agent.setPosition(tile2);
     StringConcatenation _builder_1 = new StringConcatenation();
     _builder_1.append("Agent is on tile (");
@@ -95,16 +85,19 @@ public class QueryTests {
     int _y_1 = agent.getPosition().getY();
     _builder_1.append(_y_1);
     _builder_1.append(")");
-    InputOutput.<String>println(_builder_1.toString());
-    agent.setPosition(tile3);
+    this.logger.debug(_builder_1);
     StringConcatenation _builder_2 = new StringConcatenation();
-    _builder_2.append("Agent is on tile (");
+    _builder_2.append("moving agent and expecting a MT to activate");
+    this.logger.debug(_builder_2);
+    agent.setPosition(tile3);
+    StringConcatenation _builder_3 = new StringConcatenation();
+    _builder_3.append("Agent is on tile (");
     int _x_2 = agent.getPosition().getX();
-    _builder_2.append(_x_2);
-    _builder_2.append(", ");
+    _builder_3.append(_x_2);
+    _builder_3.append(", ");
     int _y_2 = agent.getPosition().getY();
-    _builder_2.append(_y_2);
-    _builder_2.append(")");
-    InputOutput.<String>println(_builder_2.toString());
+    _builder_3.append(_y_2);
+    _builder_3.append(")");
+    this.logger.debug(_builder_3);
   }
 }

@@ -6,11 +6,11 @@ import org.eclipse.equinox.app.IApplicationContext
 class LakeApp implements IApplication{
 	
 	override start(IApplicationContext context) throws Exception {
-		throw new UnsupportedOperationException("TODO: auto-generated method stub")
+		println("hello")
 	}
 	
 	override stop() {
-		throw new UnsupportedOperationException("TODO: auto-generated method stub")
+		println("bye")
 	}
 	
 }
