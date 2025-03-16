@@ -44,7 +44,7 @@ import org.eclipse.viatra.query.runtime.util.ViatraQueryLoggingUtil;
  * <p>Original source:
  *         <code><pre>
  *         pattern agentFoundGoal(truck: Truck, tile: GoalTile){
- *         	find truckOnTile(agent, tile);
+ *         	find truckOnTile(truck, tile);
  *         }
  * </pre></code>
  * 
@@ -258,7 +258,7 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
    * <p>Original source:
    * <code><pre>
    * pattern agentFoundGoal(truck: Truck, tile: GoalTile){
-   * 	find truckOnTile(agent, tile);
+   * 	find truckOnTile(truck, tile);
    * }
    * </pre></code>
    * 
@@ -684,15 +684,14 @@ public final class AgentFoundGoal extends BaseGeneratedEMFQuerySpecification<Age
           PBody body = new PBody(this);
           PVariable var_truck = body.getOrCreateVariableByName("truck");
           PVariable var_tile = body.getOrCreateVariableByName("tile");
-          PVariable var_agent = body.getOrCreateVariableByName("agent");
           new TypeConstraint(body, Tuples.flatTupleOf(var_truck), new EClassTransitiveInstancesKey((EClass)getClassifierLiteral("https://mcmaster.ca/rl4mt/lake/metamodel", "Truck")));
           new TypeConstraint(body, Tuples.flatTupleOf(var_tile), new EClassTransitiveInstancesKey((EClass)getClassifierLiteral("https://mcmaster.ca/rl4mt/lake/metamodel", "GoalTile")));
           body.setSymbolicParameters(Arrays.<ExportedParameter>asList(
              new ExportedParameter(body, var_truck, parameter_truck),
              new ExportedParameter(body, var_tile, parameter_tile)
           ));
-          // 	find truckOnTile(agent, tile)
-          new PositivePatternCall(body, Tuples.flatTupleOf(var_agent, var_tile), TruckOnTile.instance().getInternalQueryRepresentation());
+          // 	find truckOnTile(truck, tile)
+          new PositivePatternCall(body, Tuples.flatTupleOf(var_truck, var_tile), TruckOnTile.instance().getInternalQueryRepresentation());
           bodies.add(body);
       }
       return bodies;
