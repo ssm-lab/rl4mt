@@ -22,7 +22,7 @@ import queries.LakeQueries;
 @SuppressWarnings("all")
 public class LakeTransformations2 {
   @Extension
-  private Logger logger = Logger.getLogger(LakeTransformations.class);
+  private Logger logger = Logger.getLogger(LakeTransformations2.class);
 
   @Extension
   private EventDrivenTransformationRuleFactory ruleFactory = new EventDrivenTransformationRuleFactory();

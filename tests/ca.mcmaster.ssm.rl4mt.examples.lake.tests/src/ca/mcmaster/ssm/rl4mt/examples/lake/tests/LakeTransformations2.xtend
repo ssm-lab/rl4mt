@@ -13,7 +13,7 @@ import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.
 import queries.LakeQueries
 
 class LakeTransformations2 {
-	extension Logger logger = Logger.getLogger(LakeTransformations)
+	extension Logger logger = Logger.getLogger(LakeTransformations2)
 
 	extension EventDrivenTransformationRuleFactory ruleFactory = new EventDrivenTransformationRuleFactory
 	extension IModelManipulations manipulation
