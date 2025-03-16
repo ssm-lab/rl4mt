@@ -42,7 +42,8 @@ class LakeTransformations2 {
 	def getRules() {
 		new EventDrivenTransformationRuleGroup(
 			agentIsDeadRule,
-			agentFoundGoalRule
+			agentFoundGoalRule,
+			agentOnFrozenRule
 		)
 	}
 
