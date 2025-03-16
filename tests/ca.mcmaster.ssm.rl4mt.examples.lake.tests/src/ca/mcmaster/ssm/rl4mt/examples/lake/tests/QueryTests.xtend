@@ -12,6 +12,7 @@ import org.eclipse.emf.ecore.EObject
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
@@ -19,30 +20,39 @@ class QueryTests {
 
 	extension Logger logger = Logger.getLogger(QueryTests)
 
+	Resource resource
+	Lake lake
+
 	val size = 2
 
 	@BeforeEach
 	def void setUp() {
 		Logger.getRootLogger().setLevel(Level.DEBUG);
+
+		lake = LakeFactory.eINSTANCE.createLake
+		createResource(lake)
+		new LakeTransformations2(resource)
 	}
 
-	def Resource createResource(EObject eObject) {
+	@AfterEach
+	def void tearDown() {
+		lake = null
+		resource = null
+	}
+
+	def void createResource(EObject eObject) {
 		val registry = Resource.Factory.Registry.INSTANCE;
 		val extensionToFactoryMap = registry.getExtensionToFactoryMap();
 		extensionToFactoryMap.put("frozenLake", new XMIResourceFactoryImpl());
 		val resourceSet = new ResourceSetImpl();
-		val resource = resourceSet.createResource(URI.createFileURI("lake"));
+		resource = resourceSet.createResource(URI.createFileURI("lake"));
 		resource.getContents().add(eObject);
 		resource.save(Collections.EMPTY_MAP);
-
-		return resource
 	}
 
 	@Test
 	def void smokeTest() {
 		debug("Starting smoke test")
-
-		val lake = LakeFactory.eINSTANCE.createLake
 
 		val startTile = LakeFactory.eINSTANCE.createStartTile
 		lake.tiles.add(startTile)
@@ -67,28 +77,24 @@ class QueryTests {
 		val agent = LakeFactory.eINSTANCE.createAgent
 		lake.agent = agent
 
-		val resource = createResource(lake)
-		val transformations = new LakeTransformations2(resource)
-
 		agent.position = startTile
 		debug('''Agent starts on tile («agent.position.x», «agent.position.y»)''')
 
-		agent.moveRight(lake)
+		agent.moveRight
 		debug('''Agent is on tile («agent.position.x», «agent.position.y»)''')
 
-		agent.moveRight(lake)
+		agent.moveRight
 		debug('''Agent is on tile («agent.position.x», «agent.position.y»)''')
 
-		agent.moveLeft(lake)
+		agent.moveLeft
 		debug('''Agent is on tile («agent.position.x», «agent.position.y»)''')
 
 		debug('''Moving agent to a hole and expecting a MT to activate''')
-		//agent.position = holeTile
-		agent.moveDown(lake)
+		agent.moveDown
 		debug('''Agent is on tile («agent.position.x», «agent.position.y»)''')
-		
+
 		debug('''Moving agent to the goal, because it somehow survived the hole''')
-		agent.moveRight(lake)
+		agent.moveRight
 		debug('''Agent is on tile («agent.position.x», «agent.position.y»)''')
 	}
 
@@ -99,7 +105,7 @@ class QueryTests {
 		UP
 	}
 
-	def Tile getNeighborTile(Tile tile, Lake lake, Direction direction) {
+	def Tile getNeighborTile(Tile tile, Direction direction) {
 		switch direction {
 			case RIGHT: return lake.tiles.findFirst[it.x == tile.x + 1 && it.y == tile.y]
 			case LEFT: return lake.tiles.findFirst[it.x == tile.x - 1 && it.y == tile.y]
@@ -108,44 +114,44 @@ class QueryTests {
 		}
 	}
 
-	def moveRight(Agent agent, Lake lake) {
+	def moveRight(Agent agent) {
 		if (agent.position.x >= size - 1) {
 			debug('''Can't move right.''')
 			return
 		}
 
 		debug('''Agent is moving right from tile («agent.position.x», «agent.position.y»).''')
-		agent.position = agent.position.getNeighborTile(lake, Direction.RIGHT)
+		agent.position = agent.position.getNeighborTile(Direction.RIGHT)
 	}
 
-	def moveLeft(Agent agent, Lake lake) {
+	def moveLeft(Agent agent) {
 		if (agent.position.x <= 0) {
 			debug('''Can't move left.''')
 			return
 		}
 
 		debug('''Agent is moving left from tile («agent.position.x», «agent.position.y»).''')
-		agent.position = agent.position.getNeighborTile(lake, Direction.LEFT)
+		agent.position = agent.position.getNeighborTile(Direction.LEFT)
 	}
 
-	def moveDown(Agent agent, Lake lake) {
+	def moveDown(Agent agent) {
 		if (agent.position.y >= size - 1) {
 			debug('''Can't move down.''')
 			return
 		}
 
 		debug('''Agent is moving down from tile («agent.position.x», «agent.position.y»).''')
-		agent.position = agent.position.getNeighborTile(lake, Direction.DOWN)
+		agent.position = agent.position.getNeighborTile(Direction.DOWN)
 	}
 
-	def moveUp(Agent agent, Lake lake) {
+	def moveUp(Agent agent) {
 		if (agent.position.y <= 0) {
 			debug('''Can't move up.''')
 			return
 		}
 
 		debug('''Agent is moving up from tile («agent.position.x», «agent.position.y»).''')
-		agent.position = agent.position.getNeighborTile(lake, Direction.UP)
+		agent.position = agent.position.getNeighborTile(Direction.UP)
 	}
 
 }
