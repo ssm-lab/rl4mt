@@ -68,7 +68,7 @@ class QueryTests {
 		lake.agent = agent
 
 		val resource = createResource(lake)
-		val transformations = new LakeTransformations(resource)
+		val transformations = new LakeTransformations2(resource)
 
 		agent.position = startTile
 		debug('''Agent starts on tile («agent.position.x», «agent.position.y»)''')

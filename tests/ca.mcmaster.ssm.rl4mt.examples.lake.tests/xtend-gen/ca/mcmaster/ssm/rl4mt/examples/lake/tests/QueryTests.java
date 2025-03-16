@@ -86,7 +86,7 @@ public class QueryTests {
     final Agent agent = LakeFactory.eINSTANCE.createAgent();
     lake.setAgent(agent);
     final Resource resource = this.createResource(lake);
-    final LakeTransformations transformations = new LakeTransformations(resource);
+    final LakeTransformations2 transformations = new LakeTransformations2(resource);
     agent.setPosition(startTile);
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("Agent starts on tile (");

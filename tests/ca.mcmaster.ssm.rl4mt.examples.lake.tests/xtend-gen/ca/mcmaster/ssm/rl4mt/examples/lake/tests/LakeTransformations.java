@@ -22,6 +22,7 @@ import org.eclipse.xtext.xbase.lib.InputOutput;
 import queries.AgentFoundGoal;
 import queries.AgentIsDead;
 
+@Deprecated
 @SuppressWarnings("all")
 public class LakeTransformations {
   @Extension

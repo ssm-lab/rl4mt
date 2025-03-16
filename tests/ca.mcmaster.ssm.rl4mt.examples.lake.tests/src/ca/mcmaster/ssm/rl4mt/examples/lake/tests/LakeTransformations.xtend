@@ -16,6 +16,7 @@ import queries.AgentIsDead
 import queries.AgentFoundGoal
 import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransformationRuleGroup
 
+@Deprecated
 class LakeTransformations {
 	extension Logger logger = Logger.getLogger(LakeTransformations)
 
