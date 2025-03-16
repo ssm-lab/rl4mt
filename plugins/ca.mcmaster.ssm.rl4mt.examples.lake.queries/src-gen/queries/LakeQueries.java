@@ -17,6 +17,7 @@ import org.eclipse.viatra.query.runtime.api.impl.BaseGeneratedPatternGroup;
  * <li>truckOnTile</li>
  * <li>agentIsDead</li>
  * <li>agentFoundGoal</li>
+ * <li>agentOnFrozen</li>
  * </ul>
  * 
  * @see IQueryGroup
@@ -44,6 +45,7 @@ public final class LakeQueries extends BaseGeneratedPatternGroup {
     querySpecifications.add(TruckOnTile.instance());
     querySpecifications.add(AgentIsDead.instance());
     querySpecifications.add(AgentFoundGoal.instance());
+    querySpecifications.add(AgentOnFrozen.instance());
   }
 
   public TruckOnTile getTruckOnTile() {
@@ -68,5 +70,13 @@ public final class LakeQueries extends BaseGeneratedPatternGroup {
 
   public AgentFoundGoal.Matcher getAgentFoundGoal(final ViatraQueryEngine engine) {
     return AgentFoundGoal.Matcher.on(engine);
+  }
+
+  public AgentOnFrozen getAgentOnFrozen() {
+    return AgentOnFrozen.instance();
+  }
+
+  public AgentOnFrozen.Matcher getAgentOnFrozen(final ViatraQueryEngine engine) {
+    return AgentOnFrozen.Matcher.on(engine);
   }
 }

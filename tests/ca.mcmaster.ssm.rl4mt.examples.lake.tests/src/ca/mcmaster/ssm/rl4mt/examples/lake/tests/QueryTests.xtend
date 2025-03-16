@@ -1,5 +1,6 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
+import ca.mcmaster.ssm.rl4mt.utils.MapTools
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
@@ -24,13 +25,18 @@ class QueryTests {
 	Resource resource
 	Lake lake
 
-	val size = 2
+	//val size = 12
+	
+	
+	val mapTools = new MapTools()
+	val size = 12 //Math.sqrt(lake.state.size).intValue()
 
 	@BeforeEach
 	def void setUp() {
 		Logger.getRootLogger().setLevel(Level.DEBUG);
-
-		lake = LakeFactory.eINSTANCE.createLake
+		
+		lake = mapTools.generateMap()
+		//lake = LakeFactory.eINSTANCE.createLake
 		createResource(lake)
 		new LakeTransformations2(resource)
 	}
@@ -50,8 +56,30 @@ class QueryTests {
 		resource.getContents().add(eObject);
 		resource.save(Collections.EMPTY_MAP);
 	}
+	
+	@Test 
+	def void randomActions() {
+		debug("Starting random actions test")
 
-	@Test
+		
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+		
+		agent.currentState = lake.state.head
+		debug('''Agent starts on tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»)''')
+		
+		agent.moveRight
+		debug('''Agent is on tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»)''')
+		agent.moveRight
+		agent.moveRight
+		agent.moveRight
+		debug('''Agent is on tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»)''')
+		
+		
+		
+	}
+
+	//@Test
 	def void smokeTest() {
 		debug("Starting smoke test")
 

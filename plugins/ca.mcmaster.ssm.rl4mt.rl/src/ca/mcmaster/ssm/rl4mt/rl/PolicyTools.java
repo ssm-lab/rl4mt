@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class Policy {
+public class PolicyTools {
 	private Random random = new Random();
 	private double[][] theta;
 	private int numStates;
@@ -26,7 +26,7 @@ public class Policy {
 	private double gamma = 0.9;
 	private double alpha = 0.01;
 
-	public Policy(Environment environment) {
+	public PolicyTools(Environment environment) {
 		System.out.println("POLICY CREATED...");
 		this.numStates = environment.getNumStates();
 		this.numActions = environment.getNumActions();

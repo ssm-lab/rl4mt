@@ -4,6 +4,7 @@
       <query-specification fqn="queries.truckOnTile"/>
       <query-specification fqn="queries.agentIsDead"/>
       <query-specification fqn="queries.agentFoundGoal"/>
+      <query-specification fqn="queries.agentOnFrozen"/>
     </group>
   </extension>
 </plugin>

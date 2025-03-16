@@ -19,7 +19,7 @@ import java.util.List;
 
 public class Agent {
 	private Environment environment;
-	public Policy policy;
+	public PolicyTools policy;
 	public List<Integer> epStates = new ArrayList<>();
 	public List<MoveStrategy> epActions = new ArrayList<>();
 	public List<Integer> epRewards = new ArrayList<>();
@@ -28,7 +28,7 @@ public class Agent {
 
 	public Agent(Environment environment) {
 		this.environment = environment;
-		this.policy = new Policy(environment);
+		this.policy = new PolicyTools(environment);
 		System.out.println("AGENT CREATED...");
 	}
 
