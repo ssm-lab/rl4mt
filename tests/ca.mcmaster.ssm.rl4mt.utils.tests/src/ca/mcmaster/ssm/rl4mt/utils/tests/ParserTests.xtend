@@ -12,7 +12,7 @@ class ParserTests {
 		
 		val lake = mapTools.generateMap()
 		
-		assertEquals(144, lake.tiles.size)
+		assertEquals(144, lake.state.size)
 	}
 	
 }

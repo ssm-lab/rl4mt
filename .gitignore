@@ -8,3 +8,5 @@ plugins/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/src/ca/*
 bin/
 xtend-gen/
 src-gen/
+
+.DS_Store

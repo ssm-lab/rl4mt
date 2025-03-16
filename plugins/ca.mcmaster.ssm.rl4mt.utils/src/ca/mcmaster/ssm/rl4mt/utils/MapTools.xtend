@@ -42,7 +42,7 @@ class MapTools {
     			}
     			tile.x = x
     			tile.y = y
-    			lake.tiles.add(tile)
+    			lake.state.add(tile)
     		} 
     	}
     	return lake
