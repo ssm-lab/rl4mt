@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: RL Utils
+Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.utils
+Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
+Bundle-Version: 0.0.1.qualifier
+Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.utils
+Bundle-RequiredExecutionEnvironment: JavaSE-21
