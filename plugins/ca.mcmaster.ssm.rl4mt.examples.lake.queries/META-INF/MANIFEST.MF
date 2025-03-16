@@ -2,8 +2,8 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Lake example - Queries
 Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.examples.lake.queries;singleton:=true
-Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Bundle-Version: 0.0.1.qualifier
+Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Export-Package: queries
 Require-Bundle: org.eclipse.viatra.transformation.runtime.emf,
  org.eclipse.viatra.transformation.evm,

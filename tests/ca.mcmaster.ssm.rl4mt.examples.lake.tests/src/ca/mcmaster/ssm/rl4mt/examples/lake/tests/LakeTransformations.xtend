@@ -13,6 +13,8 @@ import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDriv
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRuleFactory
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation
 import queries.AgentIsDead
+import queries.AgentFoundGoal
+import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransformationRuleGroup
 
 class LakeTransformations {
 	extension Logger logger = Logger.getLogger(LakeTransformations)
@@ -27,6 +29,7 @@ class LakeTransformations {
 	protected ViatraQueryEngine engine
 	protected Resource resource
 	protected EventDrivenTransformationRule<AgentIsDead.Match, AgentIsDead.Matcher> agentIsDeadRule
+	protected EventDrivenTransformationRule<AgentFoundGoal.Match, AgentFoundGoal.Matcher> agentFoundGoalRule
 
 	new(Resource resource) {
 		Logger.getRootLogger().setLevel(Level.DEBUG);
@@ -37,7 +40,7 @@ class LakeTransformations {
 		engine = ViatraQueryEngine.on(scope);
 
 		info("Preparing transformation rules.")
-		createTransformation
+		createTransformations
 		info('''Prepared transformation rules''')
 	}
 
@@ -45,16 +48,31 @@ class LakeTransformations {
 		debug('''Executing transformation on:«resource.URI»''')
 		transformation.executionSchema.startUnscheduledExecution
 	}
+	
+	def getRules() {
+		new EventDrivenTransformationRuleGroup(
+			agentIsDeadRule,
+			agentFoundGoalRule
+		)
+	}
 
-	private def createTransformation() {
+	private def createTransformations() {
 		// Initialize model manipulation API
 		this.manipulation = new SimpleModelManipulations(engine)
 		// Initialize event-driven transformation
 		debug('''Initialize event-driven transformation''')
 		getAgentIsDeadRule()
+		getAgentFoundGoalRule()
 		val engine = EventDrivenTransformation.forEngine(engine)
-		val trafo = engine.addRule(agentIsDeadRule)
-		transformation = trafo.build
+		
+		//val trafo1 = engine.addRule(agentIsDeadRule)
+		//transformation = trafo1.build
+		
+		//val trafo2 = engine.addRule(agentFoundGoalRule)
+		//transformation = trafo2.build
+		
+		engine.addRules(rules).build
+		
 		debug('''Successfully initialized event-driven transformation''')
 	}
 
@@ -72,6 +90,23 @@ class LakeTransformations {
 		}
 		debug('''Prepared AgentIsDead Rule''')
 		return agentIsDeadRule
+	}
+	
+	
+	private def getAgentFoundGoalRule() {
+		debug('''Preparing AgentFoundGoal Rule''')
+		if (agentFoundGoalRule == null) {
+			agentFoundGoalRule = createRule.name("AgentFoundGoalRule").precondition(AgentFoundGoal.Matcher.querySpecification).action(
+				CRUDActivationStateEnum.CREATED) [
+				println('''Agent found goal. And this is printed in a model transformation.''')
+			].action(CRUDActivationStateEnum.UPDATED) [
+				// *** Actions related to match update ***
+			].action(CRUDActivationStateEnum.DELETED) [
+				// *** Actions related to match disappearance ***
+			].addLifeCycle(Lifecycles.getDefault(true, true)).build
+		}
+		debug('''Prepared AgentFoundGoal Rule''')
+		return agentFoundGoalRule
 	}
 
 	// Dispose model transformation

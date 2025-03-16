@@ -12,12 +12,14 @@ import org.eclipse.viatra.transformation.evm.specific.Lifecycles;
 import org.eclipse.viatra.transformation.evm.specific.crud.CRUDActivationStateEnum;
 import org.eclipse.viatra.transformation.runtime.emf.modelmanipulation.IModelManipulations;
 import org.eclipse.viatra.transformation.runtime.emf.modelmanipulation.SimpleModelManipulations;
+import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransformationRuleGroup;
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRule;
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRuleFactory;
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation;
 import org.eclipse.xtend2.lib.StringConcatenation;
 import org.eclipse.xtext.xbase.lib.Extension;
 import org.eclipse.xtext.xbase.lib.InputOutput;
+import queries.AgentFoundGoal;
 import queries.AgentIsDead;
 
 @SuppressWarnings("all")
@@ -46,6 +48,8 @@ public class LakeTransformations {
 
   protected EventDrivenTransformationRule<AgentIsDead.Match, AgentIsDead.Matcher> agentIsDeadRule;
 
+  protected EventDrivenTransformationRule<AgentFoundGoal.Match, AgentFoundGoal.Matcher> agentFoundGoalRule;
+
   public LakeTransformations(final Resource resource) {
     Logger.getRootLogger().setLevel(Level.DEBUG);
     this.logger.info("Calling constructor on LakeTransformations.xtend");
@@ -53,7 +57,7 @@ public class LakeTransformations {
     final EMFScope scope = new EMFScope(resource);
     this.engine = ViatraQueryEngine.on(scope);
     this.logger.info("Preparing transformation rules.");
-    this.createTransformation();
+    this.createTransformations();
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("Prepared transformation rules");
     this.logger.info(_builder);
@@ -68,16 +72,22 @@ public class LakeTransformations {
     this.transformation.getExecutionSchema().startUnscheduledExecution();
   }
 
-  private void createTransformation() {
+  public EventDrivenTransformationRuleGroup getRules() {
+    return new EventDrivenTransformationRuleGroup(
+      this.agentIsDeadRule, 
+      this.agentFoundGoalRule);
+  }
+
+  private void createTransformations() {
     SimpleModelManipulations _simpleModelManipulations = new SimpleModelManipulations(this.engine);
     this.manipulation = _simpleModelManipulations;
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("Initialize event-driven transformation");
     this.logger.debug(_builder);
     this.getAgentIsDeadRule();
+    this.getAgentFoundGoalRule();
     final EventDrivenTransformation.EventDrivenTransformationBuilder engine = EventDrivenTransformation.forEngine(this.engine);
-    final EventDrivenTransformation.EventDrivenTransformationBuilder trafo = engine.addRule(this.agentIsDeadRule);
-    this.transformation = trafo.build();
+    engine.addRules(this.getRules()).build();
     StringConcatenation _builder_1 = new StringConcatenation();
     _builder_1.append("Successfully initialized event-driven transformation");
     this.logger.debug(_builder_1);
@@ -105,6 +115,30 @@ public class LakeTransformations {
     _builder_1.append("Prepared AgentIsDead Rule");
     this.logger.debug(_builder_1);
     return this.agentIsDeadRule;
+  }
+
+  private EventDrivenTransformationRule<AgentFoundGoal.Match, AgentFoundGoal.Matcher> getAgentFoundGoalRule() {
+    StringConcatenation _builder = new StringConcatenation();
+    _builder.append("Preparing AgentFoundGoal Rule");
+    this.logger.debug(_builder);
+    boolean _equals = Objects.equals(this.agentFoundGoalRule, null);
+    if (_equals) {
+      final Consumer<AgentFoundGoal.Match> _function = (AgentFoundGoal.Match it) -> {
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append("Agent found goal. And this is printed in a model transformation.");
+        InputOutput.<String>println(_builder_1.toString());
+      };
+      final Consumer<AgentFoundGoal.Match> _function_1 = (AgentFoundGoal.Match it) -> {
+      };
+      final Consumer<AgentFoundGoal.Match> _function_2 = (AgentFoundGoal.Match it) -> {
+      };
+      this.agentFoundGoalRule = this._eventDrivenTransformationRuleFactory.<AgentFoundGoal.Match, AgentFoundGoal.Matcher>createRule().name("AgentFoundGoalRule").precondition(AgentFoundGoal.Matcher.querySpecification()).action(
+        CRUDActivationStateEnum.CREATED, _function).action(CRUDActivationStateEnum.UPDATED, _function_1).action(CRUDActivationStateEnum.DELETED, _function_2).addLifeCycle(Lifecycles.getDefault(true, true)).build();
+    }
+    StringConcatenation _builder_1 = new StringConcatenation();
+    _builder_1.append("Prepared AgentFoundGoal Rule");
+    this.logger.debug(_builder_1);
+    return this.agentFoundGoalRule;
   }
 
   public void dispose() {
