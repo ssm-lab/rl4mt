@@ -57,26 +57,7 @@ class QueryTests {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
+		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.state.head
-		debug('''Agent starts on tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»)''')
-
-		agent.currentState = lake.state.findFirst [
-			(it as Tile).x == (agent.currentState as Tile).x + 1 && (it as Tile).y == (agent.currentState as Tile).y
-		]
-		debug('''Agent is on tile («(agent.currentState as Tile).x», «(agent.currentState as Tile).y»)''')
-		
-		agent.currentState = lake.state.findFirst [
-			(it as Tile).x == (agent.currentState as Tile).x + 1 && (it as Tile).y == (agent.currentState as Tile).y
-		]
-		agent.currentState = lake.state.findFirst [
-			(it as Tile).x == (agent.currentState as Tile).x + 1 && (it as Tile).y == (agent.currentState as Tile).y
-		]
-		agent.currentState = lake.state.findFirst [
-			(it as Tile).x == (agent.currentState as Tile).x + 1 && (it as Tile).y == (agent.currentState as Tile).y
-		]
-		agent.currentState = lake.state.findFirst [
-			(it as Tile).x == (agent.currentState as Tile).x + 1 && (it as Tile).y == (agent.currentState as Tile).y
-		]
-		
 	}
 }

@@ -1,5 +1,10 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
+import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
+import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
+import ca.mcmaster.ssm.rl4mt.rl.Agent
+import ca.mcmaster.ssm.rl4mt.rl.State
+import java.util.Random
 import org.apache.log4j.Level
 import org.apache.log4j.Logger
 import org.eclipse.emf.ecore.resource.Resource
@@ -11,11 +16,6 @@ import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransforma
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRuleFactory
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation
 import queries.LakeQueries
-import ca.mcmaster.ssm.rl4mt.rl.Agent
-import java.util.Random
-import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
-import ca.mcmaster.ssm.rl4mt.rl.State
-import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 
 class LakeTransformations2 {
 	extension Logger logger = Logger.getLogger(LakeTransformations2)
@@ -25,7 +25,7 @@ class LakeTransformations2 {
 	extension LakeQueries lakeQueries = LakeQueries::instance
 
 	val size = 12
-	
+
 	new(Resource resource) {
 		Logger.getRootLogger().setLevel(Level.DEBUG);
 
@@ -54,36 +54,35 @@ class LakeTransformations2 {
 	val agentFoundGoalRule = createRule(agentFoundGoal).name("AgentFoundGoalRule").action [
 		println('''Agent found goal! And this is printed in a model transformation.''')
 	].build
-	
+
 	val agentOnFrozenRule = createRule(agentOnFrozen).name("AgentOnFrozenRule").action [
 		truck.chooseRandomAction(lake)
 	].build
-	
+
 	def chooseRandomAction(Agent agent, Lake lake) {
 		val random = new Random()
 		val randNum = random.nextInt(4)
-		
-		debug('''Random number is ''' + randNum)
-		
+
+		debug('''Random number is «randNum». Will try direction «Direction.values.get(randNum)».''')
+
 		switch (randNum) {
-            case 0:
-                agent.moveUp(lake)
-            case 1:
-                agent.moveDown(lake)
-            case 2:
-                agent.moveRight(lake)
-            case 3:
-                agent.moveLeft(lake)
-        }
+			case 0:
+				agent.moveUp(lake)
+			case 1:
+				agent.moveDown(lake)
+			case 2:
+				agent.moveRight(lake)
+			case 3:
+				agent.moveLeft(lake)
+		}
 	}
-	
+
 	enum Direction {
-		LEFT,
+		UP,
 		DOWN,
 		RIGHT,
-		UP
+		LEFT
 	}
-	
 
 	def State getNeighborTile(Tile tile, Direction direction, Lake lake) {
 		switch direction {
