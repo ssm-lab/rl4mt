@@ -2,10 +2,13 @@
  */
 package ca.mcmaster.ssm.rl4mt.rl.impl;
 
+import ca.mcmaster.ssm.rl4mt.rl.Action;
 import ca.mcmaster.ssm.rl4mt.rl.Policy;
 import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry;
+import ca.mcmaster.ssm.rl4mt.rl.State;
 import ca.mcmaster.ssm.rl4mt.rl.rlPackage;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -33,7 +36,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *
  * @generated
  */
-public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
+public abstract class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	/**
 	 * The cached value of the '{@link #getEntry() <em>Entry</em>}' containment reference list.
 	 * <!-- begin-user-doc -->
@@ -74,6 +77,30 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 			entry = new EObjectContainmentEList<PolicyEntry>(PolicyEntry.class, this, rlPackage.POLICY__ENTRY);
 		}
 		return entry;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void initializePolicy(EList<Action> actions, EList<State> states) {
+		// TODO: implement this method
+		// Ensure that you remove @generated or mark it @generated NOT
+		throw new UnsupportedOperationException();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Action chooseAction(State currentState) {
+		// TODO: implement this method
+		// Ensure that you remove @generated or mark it @generated NOT
+		throw new UnsupportedOperationException();
 	}
 
 	/**
@@ -148,6 +175,24 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 				return entry != null && !entry.isEmpty();
 		}
 		return super.eIsSet(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	@SuppressWarnings("unchecked")
+	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
+		switch (operationID) {
+			case rlPackage.POLICY___INITIALIZE_POLICY__ELIST_ELIST:
+				initializePolicy((EList<Action>)arguments.get(0), (EList<State>)arguments.get(1));
+				return null;
+			case rlPackage.POLICY___CHOOSE_ACTION__STATE:
+				return chooseAction((State)arguments.get(0));
+		}
+		return super.eInvoke(operationID, arguments);
 	}
 
 } //PolicyImpl

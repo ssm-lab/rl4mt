@@ -274,6 +274,26 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 	 * @generated
 	 */
 	@Override
+	public EOperation getPolicy__InitializePolicy__EList_EList() {
+		return policyEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getPolicy__ChooseAction__State() {
+		return policyEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getPolicyEntry() {
 		return policyEntryEClass;
 	}
@@ -355,6 +375,8 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 
 		policyEClass = createEClass(POLICY);
 		createEReference(policyEClass, POLICY__ENTRY);
+		createEOperation(policyEClass, POLICY___INITIALIZE_POLICY__ELIST_ELIST);
+		createEOperation(policyEClass, POLICY___CHOOSE_ACTION__STATE);
 
 		policyEntryEClass = createEClass(POLICY_ENTRY);
 		createEReference(policyEntryEClass, POLICY_ENTRY__STATE);
@@ -413,8 +435,15 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 		initEReference(getAgent_CurrentState(), this.getState(), null, "currentState", null, 1, 1, Agent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAgent_Actions(), this.getAction(), null, "actions", null, 0, -1, Agent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(policyEClass, Policy.class, "Policy", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(policyEClass, Policy.class, "Policy", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getPolicy_Entry(), this.getPolicyEntry(), null, "entry", null, 1, -1, Policy.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		op = initEOperation(getPolicy__InitializePolicy__EList_EList(), null, "initializePolicy", 1, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, this.getAction(), "actions", 0, -1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, this.getState(), "states", 0, -1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getPolicy__ChooseAction__State(), this.getAction(), "chooseAction", 1, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, this.getState(), "currentState", 1, 1, IS_UNIQUE, IS_ORDERED);
 
 		initEClass(policyEntryEClass, PolicyEntry.class, "PolicyEntry", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getPolicyEntry_State(), this.getState(), null, "state", null, 1, 1, PolicyEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);

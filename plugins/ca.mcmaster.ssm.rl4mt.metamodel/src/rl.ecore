@@ -28,7 +28,14 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="actions" upperBound="-1"
         eType="#//Action" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Policy">
+  <eClassifiers xsi:type="ecore:EClass" name="Policy" abstract="true">
+    <eOperations name="initializePolicy" lowerBound="1">
+      <eParameters name="actions" upperBound="-1" eType="#//Action"/>
+      <eParameters name="states" upperBound="-1" eType="#//State"/>
+    </eOperations>
+    <eOperations name="chooseAction" lowerBound="1" eType="#//Action">
+      <eParameters name="currentState" lowerBound="1" eType="#//State"/>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="entry" lowerBound="1" upperBound="-1"
         eType="#//PolicyEntry" containment="true"/>
   </eClassifiers>

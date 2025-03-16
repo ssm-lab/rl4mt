@@ -270,13 +270,31 @@ public interface rlPackage extends EPackage {
 	int POLICY_FEATURE_COUNT = 1;
 
 	/**
+	 * The operation id for the '<em>Initialize Policy</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int POLICY___INITIALIZE_POLICY__ELIST_ELIST = 0;
+
+	/**
+	 * The operation id for the '<em>Choose Action</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int POLICY___CHOOSE_ACTION__STATE = 1;
+
+	/**
 	 * The number of operations of the '<em>Policy</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY_OPERATION_COUNT = 0;
+	int POLICY_OPERATION_COUNT = 2;
 
 	/**
 	 * The meta object id for the '{@link ca.mcmaster.ssm.rl4mt.rl.impl.PolicyEntryImpl <em>Policy Entry</em>}' class.
@@ -482,6 +500,26 @@ public interface rlPackage extends EPackage {
 	EReference getPolicy_Entry();
 
 	/**
+	 * Returns the meta object for the '{@link ca.mcmaster.ssm.rl4mt.rl.Policy#initializePolicy(org.eclipse.emf.common.util.EList, org.eclipse.emf.common.util.EList) <em>Initialize Policy</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Initialize Policy</em>' operation.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.Policy#initializePolicy(org.eclipse.emf.common.util.EList, org.eclipse.emf.common.util.EList)
+	 * @generated
+	 */
+	EOperation getPolicy__InitializePolicy__EList_EList();
+
+	/**
+	 * Returns the meta object for the '{@link ca.mcmaster.ssm.rl4mt.rl.Policy#chooseAction(ca.mcmaster.ssm.rl4mt.rl.State) <em>Choose Action</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Choose Action</em>' operation.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.Policy#chooseAction(ca.mcmaster.ssm.rl4mt.rl.State)
+	 * @generated
+	 */
+	EOperation getPolicy__ChooseAction__State();
+
+	/**
 	 * Returns the meta object for class '{@link ca.mcmaster.ssm.rl4mt.rl.PolicyEntry <em>Policy Entry</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -668,6 +706,22 @@ public interface rlPackage extends EPackage {
 		 * @generated
 		 */
 		EReference POLICY__ENTRY = eINSTANCE.getPolicy_Entry();
+
+		/**
+		 * The meta object literal for the '<em><b>Initialize Policy</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation POLICY___INITIALIZE_POLICY__ELIST_ELIST = eINSTANCE.getPolicy__InitializePolicy__EList_EList();
+
+		/**
+		 * The meta object literal for the '<em><b>Choose Action</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation POLICY___CHOOSE_ACTION__STATE = eINSTANCE.getPolicy__ChooseAction__State();
 
 		/**
 		 * The meta object literal for the '{@link ca.mcmaster.ssm.rl4mt.rl.impl.PolicyEntryImpl <em>Policy Entry</em>}' class.

@@ -30,6 +30,13 @@
     </genClasses>
     <genClasses ecoreClass="rl.ecore#//Policy">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Policy/entry"/>
+      <genOperations ecoreOperation="rl.ecore#//Policy/initializePolicy">
+        <genParameters ecoreParameter="rl.ecore#//Policy/initializePolicy/actions"/>
+        <genParameters ecoreParameter="rl.ecore#//Policy/initializePolicy/states"/>
+      </genOperations>
+      <genOperations ecoreOperation="rl.ecore#//Policy/chooseAction">
+        <genParameters ecoreParameter="rl.ecore#//Policy/chooseAction/currentState"/>
+      </genOperations>
     </genClasses>
     <genClasses ecoreClass="rl.ecore#//PolicyEntry">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference rl.ecore#//PolicyEntry/state"/>

@@ -56,22 +56,10 @@ public class rlFactoryImpl extends EFactoryImpl implements rlFactory {
 	@Override
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
-			case rlPackage.POLICY: return createPolicy();
 			case rlPackage.POLICY_ENTRY: return createPolicyEntry();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public Policy createPolicy() {
-		PolicyImpl policy = new PolicyImpl();
-		return policy;
 	}
 
 	/**

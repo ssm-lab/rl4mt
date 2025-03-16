@@ -19,7 +19,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getPolicy()
- * @model
+ * @model abstract="true"
  * @generated
  */
 public interface Policy extends EObject {
@@ -34,5 +34,21 @@ public interface Policy extends EObject {
 	 * @generated
 	 */
 	EList<PolicyEntry> getEntry();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model actionsMany="true" statesMany="true"
+	 * @generated
+	 */
+	void initializePolicy(EList<Action> actions, EList<State> states);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model required="true" currentStateRequired="true"
+	 * @generated
+	 */
+	Action chooseAction(State currentState);
 
 } // Policy

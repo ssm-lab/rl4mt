@@ -72,29 +72,6 @@ public class rlItemProviderAdapterFactory extends rlAdapterFactory implements Co
 	}
 
 	/**
-	 * This keeps track of the one adapter used for all {@link ca.mcmaster.ssm.rl4mt.rl.Policy} instances.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	protected PolicyItemProvider policyItemProvider;
-
-	/**
-	 * This creates an adapter for a {@link ca.mcmaster.ssm.rl4mt.rl.Policy}.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public Adapter createPolicyAdapter() {
-		if (policyItemProvider == null) {
-			policyItemProvider = new PolicyItemProvider(this);
-		}
-
-		return policyItemProvider;
-	}
-
-	/**
 	 * This keeps track of the one adapter used for all {@link ca.mcmaster.ssm.rl4mt.rl.PolicyEntry} instances.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -222,7 +199,6 @@ public class rlItemProviderAdapterFactory extends rlAdapterFactory implements Co
 	 */
 	@Override
 	public void dispose() {
-		if (policyItemProvider != null) policyItemProvider.dispose();
 		if (policyEntryItemProvider != null) policyEntryItemProvider.dispose();
 	}
 
