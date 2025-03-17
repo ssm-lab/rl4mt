@@ -1,0 +1,11 @@
+package ca.mcmaster.ssm.rl4mt.rl.queries
+
+import "https://mcmaster.ca/rl4mt/metamodel"
+
+pattern agentInState(agent: Agent, state: State){
+	Agent.currentState(agent, state);
+}
+
+//pattern agentInNonTerminatingState(agent: Agent, state: State){}
+//pattern agentInTerminatingState(agent: Agent, state: State){}
+//pattern agentInInitialState(agent: Agent, state: State){}

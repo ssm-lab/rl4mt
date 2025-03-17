@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><plugin>
+  <extension id="ca.mcmaster.ssm.rl4mt.rl.queries.Rl" point="org.eclipse.viatra.query.runtime.queryspecification">
+    <group group="org.eclipse.viatra.query.runtime.extensibility.SingletonExtensionFactory:ca.mcmaster.ssm.rl4mt.rl.queries.Rl" id="ca.mcmaster.ssm.rl4mt.rl.queries.Rl">
+      <query-specification fqn="ca.mcmaster.ssm.rl4mt.rl.queries.agentInState"/>
+    </group>
+  </extension>
+</plugin>
