@@ -59,11 +59,25 @@ public abstract class ActionImpl extends MinimalEObjectImpl.Container implements
 	 * @generated
 	 */
 	@Override
+	public boolean enabled() {
+		// TODO: implement this method
+		// Ensure that you remove @generated or mark it @generated NOT
+		throw new UnsupportedOperationException();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
 		switch (operationID) {
 			case rlPackage.ACTION___EXECUTE__AGENT:
 				execute((Agent)arguments.get(0));
 				return null;
+			case rlPackage.ACTION___ENABLED:
+				return enabled();
 		}
 		return super.eInvoke(operationID, arguments);
 	}

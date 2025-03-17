@@ -214,6 +214,16 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 	 * @generated
 	 */
 	@Override
+	public EOperation getAction__Enabled() {
+		return actionEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getAgent() {
 		return agentEClass;
 	}
@@ -367,6 +377,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 
 		actionEClass = createEClass(ACTION);
 		createEOperation(actionEClass, ACTION___EXECUTE__AGENT);
+		createEOperation(actionEClass, ACTION___ENABLED);
 
 		agentEClass = createEClass(AGENT);
 		createEReference(agentEClass, AGENT__POLICY);
@@ -429,6 +440,8 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 
 		op = initEOperation(getAction__Execute__Agent(), null, "execute", 0, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getAgent(), "agent", 1, 1, IS_UNIQUE, IS_ORDERED);
+
+		initEOperation(getAction__Enabled(), ecorePackage.getEBoolean(), "enabled", 1, 1, IS_UNIQUE, IS_ORDERED);
 
 		initEClass(agentEClass, Agent.class, "Agent", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getAgent_Policy(), this.getPolicy(), null, "policy", null, 1, 1, Agent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);

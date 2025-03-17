@@ -9,6 +9,7 @@ import ca.mcmaster.ssm.rl4mt.rl.State;
 import ca.mcmaster.ssm.rl4mt.rl.rlPackage;
 
 import java.lang.reflect.InvocationTargetException;
+
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.NotificationChain;

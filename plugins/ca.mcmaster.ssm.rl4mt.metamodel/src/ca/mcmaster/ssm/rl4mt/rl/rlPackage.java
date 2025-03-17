@@ -178,13 +178,22 @@ public interface rlPackage extends EPackage {
 	int ACTION___EXECUTE__AGENT = 0;
 
 	/**
+	 * The operation id for the '<em>Enabled</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTION___ENABLED = 1;
+
+	/**
 	 * The number of operations of the '<em>Action</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION_OPERATION_COUNT = 1;
+	int ACTION_OPERATION_COUNT = 2;
 
 	/**
 	 * The meta object id for the '{@link ca.mcmaster.ssm.rl4mt.rl.impl.AgentImpl <em>Agent</em>}' class.
@@ -436,6 +445,16 @@ public interface rlPackage extends EPackage {
 	EOperation getAction__Execute__Agent();
 
 	/**
+	 * Returns the meta object for the '{@link ca.mcmaster.ssm.rl4mt.rl.Action#enabled() <em>Enabled</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Enabled</em>' operation.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.Action#enabled()
+	 * @generated
+	 */
+	EOperation getAction__Enabled();
+
+	/**
 	 * Returns the meta object for class '{@link ca.mcmaster.ssm.rl4mt.rl.Agent <em>Agent</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -654,6 +673,14 @@ public interface rlPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation ACTION___EXECUTE__AGENT = eINSTANCE.getAction__Execute__Agent();
+
+		/**
+		 * The meta object literal for the '<em><b>Enabled</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation ACTION___ENABLED = eINSTANCE.getAction__Enabled();
 
 		/**
 		 * The meta object literal for the '{@link ca.mcmaster.ssm.rl4mt.rl.impl.AgentImpl <em>Agent</em>}' class.

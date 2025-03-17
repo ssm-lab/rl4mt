@@ -23,4 +23,12 @@ public interface Action extends EObject {
 	 */
 	void execute(Agent agent);
 
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model required="true"
+	 * @generated
+	 */
+	boolean enabled();
+
 } // Action
