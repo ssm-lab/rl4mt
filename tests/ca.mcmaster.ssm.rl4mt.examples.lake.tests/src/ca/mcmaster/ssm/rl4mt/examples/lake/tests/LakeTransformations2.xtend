@@ -1,7 +1,12 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveDownAction
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveLeftAction
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveRightAction
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveUpAction
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
+import ca.mcmaster.ssm.rl4mt.rl.Action
 import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.State
 import java.util.Random
@@ -56,26 +61,41 @@ class LakeTransformations2 {
 	].build
 
 	val agentOnFrozenRule = createRule(agentOnFrozen).name("AgentOnFrozenRule").action [
-		truck.chooseRandomAction(lake)
+		val action = truck.chooseRandomAction(lake)
+		action.execute(truck)
 	].build
-	
-	
+
 	def chooseRandomAction(Agent agent, Lake lake) {
 		val random = new Random()
 		val randNum = random.nextInt(4)
 
 		debug('''Random number is «randNum». Will try direction «Direction.values.get(randNum)».''')
 
-		switch (randNum) {
-			case 0:
-				agent.moveUp(lake)
-			case 1:
-				agent.moveDown(lake)
-			case 2:
-				agent.moveRight(lake)
-			case 3:
-				agent.moveLeft(lake)
-		} 
+		val action = agent.getAgentAction(Direction.values.get(randNum))
+		
+		return action
+
+	/*
+	 * switch (randNum) {
+	 * 	case 0:
+	 * 		agent.moveUp(lake)
+	 * 	case 1:
+	 * 		agent.moveDown(lake)
+	 * 	case 2:
+	 * 		agent.moveRight(lake)
+	 * 	case 3:
+	 * 		agent.moveLeft(lake)
+	 * } 
+	 */
+	}
+
+	def Action getAgentAction(Agent agent, Direction direction) {
+		switch direction {
+			case RIGHT: return agent.actions.findFirst[it instanceof MoveRightAction]
+			case LEFT: return agent.actions.findFirst[it instanceof MoveLeftAction]
+			case DOWN: return agent.actions.findFirst[it instanceof MoveDownAction]
+			case UP: return agent.actions.findFirst[it instanceof MoveUpAction]
+		}
 	}
 
 	enum Direction {
@@ -97,11 +117,11 @@ class LakeTransformations2 {
 	def moveRight(Agent agent, Lake lake) {
 		val previousState = agent.currentState
 		agent.currentState = null
-		
+
 		if ((previousState as Tile).x >= size - 1) {
 			debug('''Can't move right.''')
 			agent.currentState = previousState
-			return 
+			return
 		}
 
 		debug('''Agent is moving right from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
@@ -111,7 +131,7 @@ class LakeTransformations2 {
 	def moveLeft(Agent agent, Lake lake) {
 		val previousState = agent.currentState
 		agent.currentState = null
-		
+
 		if ((previousState as Tile).x <= 0) {
 			debug('''Can't move left.''')
 			agent.currentState = previousState
@@ -125,7 +145,7 @@ class LakeTransformations2 {
 	def moveDown(Agent agent, Lake lake) {
 		val previousState = agent.currentState
 		agent.currentState = null
-		
+
 		if ((previousState as Tile).y >= size - 1) {
 			debug('''Can't move down.''')
 			agent.currentState = previousState
@@ -139,7 +159,7 @@ class LakeTransformations2 {
 	def moveUp(Agent agent, Lake lake) {
 		val previousState = agent.currentState
 		agent.currentState = null
-		
+
 		if ((previousState as Tile).y <= 0) {
 			debug('''Can't move up.''')
 			agent.currentState = previousState
