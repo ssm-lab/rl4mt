@@ -37,7 +37,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *
  * @generated
  */
-public abstract class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
+public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	/**
 	 * The cached value of the '{@link #getEntry() <em>Entry</em>}' containment reference list.
 	 * <!-- begin-user-doc -->

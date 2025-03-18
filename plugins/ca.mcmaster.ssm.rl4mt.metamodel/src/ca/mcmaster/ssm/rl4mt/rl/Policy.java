@@ -19,7 +19,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getPolicy()
- * @model abstract="true"
+ * @model
  * @generated
  */
 public interface Policy extends EObject {

@@ -1,10 +1,16 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveLeftAction
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveRightAction
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
+import ca.mcmaster.ssm.rl4mt.rl.Action
+import ca.mcmaster.ssm.rl4mt.rl.Agent
+import ca.mcmaster.ssm.rl4mt.rl.PolicyTools2
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.utils.MapTools
 import java.util.Collections
+import java.util.List
 import org.apache.log4j.Level
 import org.apache.log4j.Logger
 import org.eclipse.emf.common.util.URI
@@ -16,9 +22,13 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
+import static org.junit.Assert.assertEquals
+import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
+
 class QueryTests {
 
 	extension Logger logger = Logger.getLogger(QueryTests)
+	extension ActionFactory actionFactory = new ActionFactory()
 
 	Resource resource
 	Lake lake
@@ -50,14 +60,35 @@ class QueryTests {
 		resource.save(Collections.EMPTY_MAP);
 	}
 
-	@Test
 	def void randomActions() {
 		debug("Starting random actions test")
 
+		putAnAgentOnTheLake
+	}
+
+	def Agent putAnAgentOnTheLake() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.state.head
+
+		return agent
+	}
+
+	@Test
+	def void policyBasedWalk() {
+		debug("Starting policy-based walk")
+
+		val agent = putAnAgentOnTheLake
+
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+
+		val policyTools = new PolicyTools2(policy)
+
+		policyTools.initializePolicy(allActions, lake.state)
+
+		assertEquals(allActions.length * lake.state.size, policy.entry.size)
 	}
 }

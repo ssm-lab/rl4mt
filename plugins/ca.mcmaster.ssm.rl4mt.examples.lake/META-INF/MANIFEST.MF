@@ -3,6 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Lake Example
 Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.examples.lake
 Bundle-Version: 0.0.1.qualifier
+Export-Package: ca.mcmaster.ssm.rl4mt.examples.lake.actions
 Require-Bundle: ca.mcmaster.ssm.rl4mt.examples.lake.metamodel;bundle-version="0.0.1",
  com.google.guava,
  org.eclipse.xtext.xbase.lib,
