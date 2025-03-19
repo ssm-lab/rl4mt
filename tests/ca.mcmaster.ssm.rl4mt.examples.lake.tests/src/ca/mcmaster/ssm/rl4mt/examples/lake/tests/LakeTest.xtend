@@ -67,11 +67,28 @@ class LakeTest {
 	}
 
 	@Test
+	def void mapToolsProducesCorrectDimensions() {
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+
+		val actions = new ActionFactory().allActions(agent)
+
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+		
+		val policyTools = new PolicyTools2(policy)
+		policyTools.initializePolicy(actions, lake.states)
+
+		// The lake size is still hard-wired, so this is more of a sanity check than a true unit test.
+		// Won't catch errors, but will detect smoke.
+		assertEquals(actions.length * lake.states.size, policy.entries.size)
+	}
+
+	@Test
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 
 		val agent = new TruckAgent
-		//val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
 		val policy = rlFactory.eINSTANCE.createPolicy
@@ -85,8 +102,6 @@ class LakeTest {
 
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
-
-		assertEquals(actions.length * lake.states.size, policy.entries.size)
 
 		policyTools.chooseAction(agent.currentState)
 
