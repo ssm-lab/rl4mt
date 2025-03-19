@@ -71,8 +71,8 @@ class LakeTest {
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 
-		//val agent = new StateRecordingTruckAgent
-		val agent = LakeFactory.eINSTANCE.createTruck
+		val agent = new StateRecordingTruckAgent
+		//val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
 		val policy = rlFactory.eINSTANCE.createPolicy
