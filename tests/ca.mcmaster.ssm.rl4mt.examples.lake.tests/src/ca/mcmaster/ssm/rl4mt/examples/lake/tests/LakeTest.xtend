@@ -22,9 +22,9 @@ import org.junit.jupiter.api.Test
 import static org.junit.Assert.assertEquals
 import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 
-class QueryTests {
+class LakeTest {
 
-	extension Logger logger = Logger.getLogger(QueryTests)
+	extension Logger logger = Logger.getLogger(LakeTest)
 
 	Resource resource
 	Lake lake
