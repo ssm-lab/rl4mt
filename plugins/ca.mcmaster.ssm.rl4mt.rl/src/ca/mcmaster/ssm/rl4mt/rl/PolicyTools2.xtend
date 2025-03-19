@@ -1,10 +1,13 @@
 package ca.mcmaster.ssm.rl4mt.rl
 
 import java.util.List
+import java.util.ArrayList
 
 class PolicyTools2 {
 
 	val DEFAULT_THETA = 0.0
+	val DEFAULT_GAMMA = 0.9
+	val DEFAULT_ALPHA = 0.01
 
 	Policy policy
 
@@ -22,7 +25,7 @@ class PolicyTools2 {
 				this.policy.entries.add(policyEntry)
 			}
 		}
-		
+
 		println(actions.length)
 		println(states.length)
 		println(this.policy.entries.size)
@@ -32,42 +35,75 @@ class PolicyTools2 {
 	}
 
 	def Action chooseAction(State currentState) {
-		val thetas = this.policy.entries.filter[it.state==currentState]
+		val thetas = this.policy.entries.filter[it.state == currentState] // TODO check this returns thetas in the same order of actions everytime...
 		val probabilities = computeProbability(thetas)
 		val action = thetas.get(probabilities.indexOf(probabilities.max)).action
-		//val x = this.policy.entry.filter[it.state==currentState].map[e, a | e.theta.computeProbability, e.action].max
-		// TODO Work with lambdas here (I think it's fold)
+
 		return action
 	}
-	
-	def List<Double> computeProbability(Iterable<PolicyEntry> policyEntries){
-	    // store logits
-	    val List<Double> logits = newArrayList()
-	    for (entry : policyEntries) {
-	        logits.add(entry.theta)
-	    }
-	
-	    val double maxLogit = logits.max
-	
-	    // compute softmax
-	    val int numActions = logits.size
-	    val probs = newArrayOfSize(numActions)
+
+	def List<Double> computeProbability(Iterable<PolicyEntry> policyEntries) {
+		// store logits
+		val List<Double> logits = newArrayList()
+		for (entry : policyEntries) {
+			logits.add(entry.theta)
+		}
+
+		val double maxLogit = logits.max
+
+		// compute softmax
+		val int numActions = logits.size
+		val probs = newArrayOfSize(numActions)
+
+		var double sumExp = 0.0
+		for (var i = 0; i < numActions; i++) {
+			probs.set(i, Math.exp(logits.get(i) - maxLogit))
+			sumExp += probs.get(i)
+		}
+
+		// normalize
+		for (var i = 0; i < numActions; i++) {
+			probs.set(i, probs.get(i) / sumExp)
+		}
+
+		return probs
+	}
+
+	def void updatePolicy(List<StepTaken> trajectory) {
+		val returns = calculateReturn(trajectory)
 		
-	    var double sumExp = 0.0
-	    for (var i = 0; i < numActions; i++) {
-	    	probs.set(i, Math.exp(logits.get(i) - maxLogit))
-	        sumExp += probs.get(i)
-	    }
-	
-	    // normalize
-	    for (var i = 0; i < numActions; i++) {
-	        probs.set(i, probs.get(i) / sumExp)
-	    }
-	
-	    return probs 
-	}
+		for (var i = 0; i < returns.size; i++) {
+			val step = trajectory.get(i)
+			val state = step.getState()
+			val thetas = this.policy.entries.filter[it.state == state]
+			val action = step.getAction()
+			//val actionIndex = getActionIndex(action) 
+			val actionProbs = computeProbability(thetas) 
+			val actionReturn = returns.get(i)
+			
+			//for (var j = 0; j < thetas.size ; j++){
+				//val phi = if (j == actionIndex) 1.0 else 0
+				
+				//theta[state][action] = theta[state][action] + DEFAULT_ALPHA * actionReturn * (phi - actionProbs.get(j))
+			}
+			
+		}
+		
+	def List<Double> calculateReturn(List<StepTaken> trajectory) {
+		val List<Double> returns = newArrayList()
+		var size = returns.size
+		for (var i = 0; i < size; i++) {
+			returns.add(0.0)
+		}
 
-	def void updatePolicy() {
-	}
+		var G = 0.0
 
+		for (var i = size; i > 0; i--) {
+			G = trajectory.get(i).getReward() + DEFAULT_GAMMA * G
+			returns.set(i, G)
+		}
+
+		return returns
+	}
+	
 }
