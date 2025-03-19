@@ -12,7 +12,6 @@ class MoveLeftAction extends MoveLeftImpl {
 		val tile = (agent.currentState as Tile)
 
 		val previousState = agent.currentState
-		agent.currentState = null
 
 		println('''Agent is moving left from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
 		val newState = lake.states.findFirst[(it as Tile).x == tile.x - 1 && (it as Tile).y == tile.y]
