@@ -5,6 +5,7 @@ Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.rl
 Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Bundle-Version: 0.0.1.qualifier
 Export-Package: ca.mcmaster.ssm.rl4mt.rl,
+ ca.mcmaster.ssm.rl4mt.rl.agent,
  ca.mcmaster.ssm.rl4mt.rl.exploration,
  ca.mcmaster.ssm.rl4mt.rl.transformations
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.rl

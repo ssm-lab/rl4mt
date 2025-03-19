@@ -1,10 +1,11 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
-import ca.mcmaster.ssm.rl4mt.examples.lake.agent.StateRecordingTruckAgent
+import ca.mcmaster.ssm.rl4mt.examples.lake.agent.TruckAgent
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.rl.PolicyTools2
+import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
 import java.util.Collections
@@ -20,7 +21,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
-import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 
 class LakeTest {
 
@@ -71,7 +71,7 @@ class LakeTest {
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 
-		val agent = new StateRecordingTruckAgent
+		val agent = new TruckAgent
 		//val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
