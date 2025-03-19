@@ -3,7 +3,7 @@
     xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/src"
     modelPluginID="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel" modelName="Lake"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" importerID="org.eclipse.emf.importer.ecore"
-    complianceLevel="21.0" copyrightFields="false" usedGenPackages="../../ca.mcmaster.ssm.rl4mt.metamodel/src/rl.genmodel#//rl"
+    complianceLevel="21.0" copyrightFields="false" usedGenPackages="../../ca.mcmaster.ssm.rl4mt.metamodel/models/rl.genmodel#//rl"
     operationReflection="true" importOrganizing="true">
   <foreignModel>lake.ecore</foreignModel>
   <genPackages prefix="Lake" basePackage="ca.mcmaster.ssm.rl4mt.lake" disposableProviderFactory="true"

@@ -11,7 +11,7 @@
       <package
             uri="https://mcmaster.ca/rl4mt/lake/metamodel"
             class="ca.mcmaster.ssm.rl4mt.lake.lake.LakePackage"
-            genModel="src/lake.genmodel"/>
+            genModel="models/lake.genmodel"/>
    </extension>
 
 </plugin>

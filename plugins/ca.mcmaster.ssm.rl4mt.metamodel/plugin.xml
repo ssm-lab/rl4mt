@@ -11,7 +11,7 @@
       <package
             uri="https://mcmaster.ca/rl4mt/metamodel"
             class="ca.mcmaster.ssm.rl4mt.rl.rlPackage"
-            genModel="src/rl.genmodel"/>
+            genModel="models/rl.genmodel"/>
    </extension>
 
 </plugin>
