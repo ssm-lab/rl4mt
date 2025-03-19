@@ -16,13 +16,14 @@ class MoveUpAction extends MoveUpImpl {
 		val previousState = agent.currentState
 
 		debug('''Agent is moving up from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		val newState = lake.states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y - 1]
+		var newState = lake.states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y - 1]
 
-		if (newState !== null) {
-			agent.currentState = newState
-		} else {
-			agent.currentState = previousState
+		if (newState === null) {
+			newState = agent.currentState
 		}
+
+		agent.currentState = newState
+		return newState
 	}
 
 }

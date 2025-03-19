@@ -11,6 +11,7 @@ import org.eclipse.viatra.transformation.runtime.emf.modelmanipulation.SimpleMod
 import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransformationRuleGroup
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRuleFactory
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 
 class RuntimeTransformations {
 	extension Logger logger = Logger.getLogger(RuntimeTransformations)
@@ -46,8 +47,22 @@ class RuntimeTransformations {
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
 			info('''Agent in non terminating state. Continuing exploration.''')
-			val action = agent.chooseAction
-			action.execute(agent)
+			val action = agent.chooseAction();
+			
+			debug('''Executing action.''')
+			val newState = action.execute(agent)
+			debug('''Executed action.''')
+			
+			debug('''Preparing step data.''')
+			val step = rlFactory.eINSTANCE.createStepTaken
+			step.state = state
+			step.action = action
+			step.reward = newState.reward
+			debug('''Prepared step data.''')
+			debug('''Assigning step data to the agent's current state trajectory.''')
+			agent.currentStateTrajectory.stepsTakenInEpisode.add(step)
+			debug('''Step data assigned.''')
+			debug('''Leaving this MT rule.''')
 		].build
 
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [

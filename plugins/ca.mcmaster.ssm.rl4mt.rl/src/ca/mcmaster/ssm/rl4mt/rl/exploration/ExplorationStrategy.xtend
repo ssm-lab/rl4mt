@@ -11,6 +11,7 @@ abstract class ExplorationStrategy {
 
 	def void terminateEpisode(Agent agent) {
 		debug('''TODO: Saving state transition data''')
+		println(agent.currentStateTrajectory.stepsTakenInEpisode.size)
 		debug('''TODO: Re-initializing agent and environment''')
 	}
 

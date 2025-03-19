@@ -4,7 +4,7 @@
     <semanticResources>rl.ecore</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_4uaZIAKDEfCPjZt3OLCTzQ">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AqHrcAKEEfCPjZt3OLCTzQ" name="rl class diagram" repPath="#_AqDaAAKEEfCPjZt3OLCTzQ" changeId="1742413799519">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AqHrcAKEEfCPjZt3OLCTzQ" name="rl class diagram" repPath="#_AqDaAAKEEfCPjZt3OLCTzQ" changeId="1742425195464">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="rl.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -389,7 +389,7 @@
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.1/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_foBHMAKpEfCH4rh6BxuR_w" name="execute(agent Agent)" tooltipText="execute(agent)">
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_foBHMAKpEfCH4rh6BxuR_w" name="execute(agent Agent) : State" tooltipText="execute(agent) : State">
         <target xmi:type="ecore:EOperation" href="rl.ecore#//Action/execute"/>
         <semanticElements xmi:type="ecore:EOperation" href="rl.ecore#//Action/execute"/>
         <semanticElements xmi:type="ecore:EParameter" href="rl.ecore#//Action/execute/agent"/>
@@ -557,7 +557,7 @@
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
       </ownedElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_9pQTwAT6EfCNRtoolEtazA" name="[1..1] stepsTakenInEpisode" sourceNode="_e33qMAT6EfCNRtoolEtazA" targetNode="_9pHJ0AT6EfCNRtoolEtazA">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_9pQTwAT6EfCNRtoolEtazA" name="[1..*] stepsTakenInEpisode" sourceNode="_e33qMAT6EfCNRtoolEtazA" targetNode="_9pHJ0AT6EfCNRtoolEtazA">
       <target xmi:type="ecore:EReference" href="rl.ecore#//StateTrajectoryData/stepsTakenInEpisode"/>
       <semanticElements xmi:type="ecore:EReference" href="rl.ecore#//StateTrajectoryData/stepsTakenInEpisode"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_DiOSTAT7EfCNRtoolEtazA" description="_7NfYyAKFEfCPjZt3OLCTzQ" sourceArrow="FillDiamond" routingStyle="manhattan" strokeColor="0,0,0">

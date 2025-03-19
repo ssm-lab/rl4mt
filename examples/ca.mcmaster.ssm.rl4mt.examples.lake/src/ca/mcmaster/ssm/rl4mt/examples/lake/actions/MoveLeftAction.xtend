@@ -16,13 +16,14 @@ class MoveLeftAction extends MoveLeftImpl {
 		val previousState = agent.currentState
 
 		debug('''Agent is moving left from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		val newState = lake.states.findFirst[(it as Tile).x == tile.x - 1 && (it as Tile).y == tile.y]
+		var newState = lake.states.findFirst[(it as Tile).x == tile.x - 1 && (it as Tile).y == tile.y]
 
-		if (newState !== null) {
-			agent.currentState = newState
-		} else {
-			agent.currentState = previousState
+		if (newState === null) {
+			newState = agent.currentState
 		}
+
+		agent.currentState = newState
+		return newState
 	}
 
 }

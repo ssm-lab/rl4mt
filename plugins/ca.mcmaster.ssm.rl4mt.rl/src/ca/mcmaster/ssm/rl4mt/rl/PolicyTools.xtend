@@ -1,10 +1,24 @@
+/*******************************************************************************
+ * Copyright (c) 2025 Kyanna Dagenais, Istvan David
+ * 
+ * All rights reserved. This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License 2.0
+ * which accompanies this distribution, and is available at
+ * https://www.eclipse.org/legal/epl-2.0/
+ * 
+ * SPDX-License-Identifier: EPL-2.0
+ * 
+ * Contributors:
+ *    Kyanna Dagenais, Istvan David - initial API and implementation
+ *******************************************************************************/
+
 package ca.mcmaster.ssm.rl4mt.rl
 
 import java.util.List
 import org.apache.log4j.Logger
 
-class PolicyTools2 {
-	extension Logger logger = Logger.getLogger(PolicyTools2)
+class PolicyTools {
+	extension Logger logger = Logger.getLogger(PolicyTools)
 
 	val DEFAULT_THETA = 0.0
 	val DEFAULT_GAMMA = 0.9

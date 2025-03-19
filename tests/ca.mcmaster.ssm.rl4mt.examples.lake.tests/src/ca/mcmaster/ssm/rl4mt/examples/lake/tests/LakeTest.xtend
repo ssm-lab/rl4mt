@@ -4,7 +4,6 @@ import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
 import ca.mcmaster.ssm.rl4mt.examples.lake.agent.TruckAgent
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.rl.PolicyTools2
 import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
@@ -21,6 +20,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
+import ca.mcmaster.ssm.rl4mt.rl.PolicyTools
 
 class LakeTest {
 
@@ -76,8 +76,11 @@ class LakeTest {
 		val policy = rlFactory.eINSTANCE.createPolicy
 		agent.policy = policy
 
-		val policyTools = new PolicyTools2(policy)
+		val policyTools = new PolicyTools(policy)
 		policyTools.initializePolicy(actions, lake.states)
+		
+		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
+		agent.currentStateTrajectory = stateTrajectoryData
 
 		// The lake size is still hard-wired, so this is more of a sanity check than a true unit test.
 		// Won't catch errors, but will detect smoke.
@@ -96,9 +99,11 @@ class LakeTest {
 
 		val actions = new ActionFactory().allActions(agent)
 
-		val policyTools = new PolicyTools2(policy)
-
+		val policyTools = new PolicyTools(policy)
 		policyTools.initializePolicy(actions, lake.states)
+		
+		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
+		agent.currentStateTrajectory = stateTrajectoryData
 
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
