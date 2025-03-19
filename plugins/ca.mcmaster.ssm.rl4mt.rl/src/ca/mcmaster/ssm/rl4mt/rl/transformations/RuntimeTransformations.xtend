@@ -2,7 +2,6 @@ package ca.mcmaster.ssm.rl4mt.rl.transformations
 
 import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
 import ca.mcmaster.ssm.rl4mt.rl.queries.RuntimeQueries
-import org.apache.log4j.Level
 import org.apache.log4j.Logger
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.viatra.query.runtime.api.ViatraQueryEngine
@@ -23,8 +22,6 @@ class RuntimeTransformations {
 	extension ExplorationStrategy explorationStrategy
 
 	new(Resource resource, ExplorationStrategy explorationStrategy) {
-		Logger.getRootLogger().setLevel(Level.DEBUG);
-
 		val scope = new EMFScope(resource)
 		val engine = ViatraQueryEngine.on(scope)
 
@@ -48,13 +45,13 @@ class RuntimeTransformations {
 
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
-			println('''Agent in non terminating state! Continuing exploration. And this is printed in a model transformation.''')
+			info('''Agent in non terminating state. Continuing exploration.''')
 			val action = agent.chooseAction
 			action.execute(agent)
 		].build
 
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [
-		println('''Agent is terminated! Saving state trajectory data and starting a new episode. And this is printed in a model transformation.''')
+		info('''Agent in terminating state. Saving state trajectory data and starting a new episode.''')
 		agent.terminateEpisode
 	].build
 }

@@ -75,7 +75,7 @@ class LakeTest {
 
 		val policy = rlFactory.eINSTANCE.createPolicy
 		agent.policy = policy
-		
+
 		val policyTools = new PolicyTools2(policy)
 		policyTools.initializePolicy(actions, lake.states)
 

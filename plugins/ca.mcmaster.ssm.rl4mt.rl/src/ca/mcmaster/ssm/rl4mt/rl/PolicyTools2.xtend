@@ -1,9 +1,10 @@
 package ca.mcmaster.ssm.rl4mt.rl
 
 import java.util.List
-import java.util.ArrayList
+import org.apache.log4j.Logger
 
 class PolicyTools2 {
+	extension Logger logger = Logger.getLogger(PolicyTools2)
 
 	val DEFAULT_THETA = 0.0
 	val DEFAULT_GAMMA = 0.9
@@ -26,9 +27,9 @@ class PolicyTools2 {
 			}
 		}
 
-		println(actions.length)
-		println(states.length)
-		println(this.policy.entries.size)
+		debug('''actions.length=«actions.length»''')
+		debug('''states.length=«states.length»''')
+		debug('''this.policy.entries.size=«this.policy.entries.size»''')
 
 		if (this.policy.entries.size != actions.length * states.length)
 			throw new IllegalStateException("Incorrect policy dimensions")
@@ -71,24 +72,23 @@ class PolicyTools2 {
 
 	def void updatePolicy(List<StepTaken> trajectory) {
 		val returns = calculateReturn(trajectory)
-		
+
 		for (var i = 0; i < returns.size; i++) {
 			val step = trajectory.get(i)
 			val state = step.getState()
 			val thetas = this.policy.entries.filter[it.state == state]
 			val action = step.getAction()
-			//val actionIndex = getActionIndex(action) 
-			val actionProbs = computeProbability(thetas) 
+			// val actionIndex = getActionIndex(action) 
+			val actionProbs = computeProbability(thetas)
 			val actionReturn = returns.get(i)
-			
-			//for (var j = 0; j < thetas.size ; j++){
-				//val phi = if (j == actionIndex) 1.0 else 0
-				
-				//theta[state][action] = theta[state][action] + DEFAULT_ALPHA * actionReturn * (phi - actionProbs.get(j))
-			}
-			
+
+		// for (var j = 0; j < thetas.size ; j++){
+		// val phi = if (j == actionIndex) 1.0 else 0
+		// theta[state][action] = theta[state][action] + DEFAULT_ALPHA * actionReturn * (phi - actionProbs.get(j))
 		}
-		
+
+	}
+
 	def List<Double> calculateReturn(List<StepTaken> trajectory) {
 		val List<Double> returns = newArrayList()
 		var size = returns.size
@@ -105,5 +105,5 @@ class PolicyTools2 {
 
 		return returns
 	}
-	
+
 }
