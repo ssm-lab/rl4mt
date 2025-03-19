@@ -1,9 +1,9 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
+import ca.mcmaster.ssm.rl4mt.examples.lake.agent.StateRecordingTruckAgent
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.PolicyTools2
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.utils.MapTools
@@ -20,8 +20,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
-import ca.mcmaster.ssm.rl4mt.examples.lake.agent.StateRecordingTruckAgent
-import ca.mcmaster.ssm.rl4mt.rl.StepTaken
 
 class QueryTests {
 
@@ -67,7 +65,6 @@ class QueryTests {
 		agent.currentState = lake.state.head
 	}
 
-	
 	@Test
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
@@ -83,14 +80,13 @@ class QueryTests {
 		val policyTools = new PolicyTools2(policy)
 
 		policyTools.initializePolicy(actions, lake.state)
-		
+
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.state.head
 
 		assertEquals(actions.length * lake.state.size, policy.entry.size)
-		
+
 		policyTools.chooseAction(agent.currentState)
-		
-		
-		}
+
 	}
+}

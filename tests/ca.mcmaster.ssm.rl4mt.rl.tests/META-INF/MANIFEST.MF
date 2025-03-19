@@ -5,7 +5,7 @@ Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.rl.tests
 Bundle-Version: 0.0.1.qualifier
 Fragment-Host: ca.mcmaster.ssm.rl4mt.rl;bundle-version="0.0.1"
 Require-Bundle: org.junit;bundle-version="4.13.2",
- junit-jupiter-api;bundle-version="5.11.4",
+ junit-jupiter-api;bundle-version="5.11.3",
  ca.mcmaster.ssm.rl4mt.metamodel.edit;bundle-version="1.0.0"
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.rl.tests
 Bundle-RequiredExecutionEnvironment: JavaSE-21
