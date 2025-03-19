@@ -15,7 +15,13 @@ class MoveDownAction extends MoveDownImpl {
 		agent.currentState = null
 
 		println('''Agent is moving down from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		agent.currentState = lake.states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y + 1]
+		val newState = lake.states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y + 1]
+
+		if (newState !== null) {
+			agent.currentState = newState
+		} else {
+			agent.currentState = previousState
+		}
 	}
 
 }
