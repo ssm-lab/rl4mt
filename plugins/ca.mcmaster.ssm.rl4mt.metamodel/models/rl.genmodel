@@ -10,10 +10,6 @@
     <genClasses ecoreClass="rl.ecore#//Environment">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/agent"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/states"/>
-      <genOperations ecoreOperation="rl.ecore#//Environment/step">
-        <genParameters ecoreParameter="rl.ecore#//Environment/step/action"/>
-        <genParameters ecoreParameter="rl.ecore#//Environment/step/currentState"/>
-      </genOperations>
     </genClasses>
     <genClasses image="false" ecoreClass="rl.ecore#//State">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute rl.ecore#//State/reward"/>
@@ -23,12 +19,12 @@
       <genOperations ecoreOperation="rl.ecore#//Action/execute">
         <genParameters ecoreParameter="rl.ecore#//Action/execute/agent"/>
       </genOperations>
-      <genOperations ecoreOperation="rl.ecore#//Action/enabled"/>
     </genClasses>
     <genClasses image="false" ecoreClass="rl.ecore#//Agent">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Agent/policy"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference rl.ecore#//Agent/currentState"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Agent/actions"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Agent/currentStateTrajectory"/>
     </genClasses>
     <genClasses ecoreClass="rl.ecore#//Policy">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Policy/entries"/>
@@ -44,6 +40,14 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference rl.ecore#//PolicyEntry/state"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference rl.ecore#//PolicyEntry/action"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute rl.ecore#//PolicyEntry/theta"/>
+    </genClasses>
+    <genClasses ecoreClass="rl.ecore#//StateTrajectoryData">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//StateTrajectoryData/stepsTakenInEpisode"/>
+    </genClasses>
+    <genClasses ecoreClass="rl.ecore#//StepTaken">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference rl.ecore#//StepTaken/state"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference rl.ecore#//StepTaken/action"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute rl.ecore#//StepTaken/reward"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>
