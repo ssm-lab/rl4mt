@@ -1,5 +1,8 @@
 # generated
-plugins/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel.*
+plugins/ca.mcmaster.ssm.rl4mt.metamodel.*
+examples/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel.*
+
+plugins/ca.mcmaster.ssm.rl4mt.metamodel/src/ca/*
 plugins/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/src/ca/*
 
 */**/*.xtendbin
