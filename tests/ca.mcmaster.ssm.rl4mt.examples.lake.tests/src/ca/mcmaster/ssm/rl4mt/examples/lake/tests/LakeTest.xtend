@@ -37,7 +37,6 @@ class LakeTest {
 
 		lake = mapTools.generateMap()
 		createResource(lake)
-		// new LakeTransformations2(resource)
 		new RuntimeTransformations(resource, new RandomExploration())
 	}
 
