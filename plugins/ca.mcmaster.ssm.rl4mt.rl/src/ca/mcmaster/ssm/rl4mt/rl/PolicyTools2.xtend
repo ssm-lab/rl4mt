@@ -19,20 +19,20 @@ class PolicyTools2 {
 				policyEntry.action = action
 				policyEntry.state = state
 				policyEntry.theta = DEFAULT_THETA
-				this.policy.entry.add(policyEntry)
+				this.policy.entries.add(policyEntry)
 			}
 		}
 		
 		println(actions.length)
 		println(states.length)
-		println(this.policy.entry.size)
+		println(this.policy.entries.size)
 
-		if (this.policy.entry.size != actions.length * states.length)
+		if (this.policy.entries.size != actions.length * states.length)
 			throw new IllegalStateException("Incorrect policy dimensions")
 	}
 
 	def Action chooseAction(State currentState) {
-		val thetas = this.policy.entry.filter[it.state==currentState]
+		val thetas = this.policy.entries.filter[it.state==currentState]
 		val probabilities = computeProbability(thetas)
 		val action = thetas.get(probabilities.indexOf(probabilities.max)).action
 		//val x = this.policy.entry.filter[it.state==currentState].map[e, a | e.theta.computeProbability, e.action].max

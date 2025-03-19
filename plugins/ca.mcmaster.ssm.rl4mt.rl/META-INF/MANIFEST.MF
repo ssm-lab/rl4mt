@@ -4,11 +4,19 @@ Bundle-Name: RL Business Logic
 Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.rl
 Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Bundle-Version: 0.0.1.qualifier
-Export-Package: ca.mcmaster.ssm.rl4mt.rl
+Export-Package: ca.mcmaster.ssm.rl4mt.rl,
+ ca.mcmaster.ssm.rl4mt.rl.exploration,
+ ca.mcmaster.ssm.rl4mt.rl.transformations
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.rl
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Require-Bundle: com.google.guava,
  org.eclipse.xtext.xbase.lib,
  org.eclipse.xtend.lib,
  org.eclipse.xtend.lib.macro,
- ca.mcmaster.ssm.rl4mt.metamodel;bundle-version="0.0.1"
+ ca.mcmaster.ssm.rl4mt.metamodel;bundle-version="0.0.1",
+ org.apache.log4j;bundle-version="1.2.25",
+ org.eclipse.viatra.transformation.evm,
+ org.eclipse.viatra.query.runtime,
+ org.eclipse.viatra.transformation.runtime.emf,
+ ca.mcmaster.ssm.rl4mt.rl.queries;bundle-version="0.0.1"
+

@@ -77,7 +77,7 @@ public class PolicyItemProvider
 	public Collection<? extends EStructuralFeature> getChildrenFeatures(Object object) {
 		if (childrenFeatures == null) {
 			super.getChildrenFeatures(object);
-			childrenFeatures.add(rlPackage.Literals.POLICY__ENTRY);
+			childrenFeatures.add(rlPackage.Literals.POLICY__ENTRIES);
 		}
 		return childrenFeatures;
 	}
@@ -130,7 +130,7 @@ public class PolicyItemProvider
 		updateChildren(notification);
 
 		switch (notification.getFeatureID(Policy.class)) {
-			case rlPackage.POLICY__ENTRY:
+			case rlPackage.POLICY__ENTRIES:
 				fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), true, false));
 				return;
 		}
@@ -150,7 +150,7 @@ public class PolicyItemProvider
 
 		newChildDescriptors.add
 			(createChildParameter
-				(rlPackage.Literals.POLICY__ENTRY,
+				(rlPackage.Literals.POLICY__ENTRIES,
 				 rlFactory.eINSTANCE.createPolicyEntry()));
 	}
 

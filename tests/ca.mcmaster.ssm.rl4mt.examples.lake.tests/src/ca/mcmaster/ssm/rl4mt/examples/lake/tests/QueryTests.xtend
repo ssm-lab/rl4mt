@@ -6,7 +6,7 @@ import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.rl.PolicyTools2
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
-import ca.mcmaster.ssm.rl4mt.utils.MapTools
+import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
 import java.util.Collections
 import org.apache.log4j.Level
 import org.apache.log4j.Logger
@@ -20,6 +20,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
+import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 
 class QueryTests {
 
@@ -32,11 +33,12 @@ class QueryTests {
 
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.DEBUG);
+		Logger.getRootLogger().setLevel(Level.DEBUG)
 
 		lake = mapTools.generateMap()
 		createResource(lake)
-		new LakeTransformations2(resource)
+		// new LakeTransformations2(resource)
+		new RuntimeTransformations(resource, new RandomExploration())
 	}
 
 	@AfterEach
@@ -62,14 +64,15 @@ class QueryTests {
 		lake.agent = agent
 
 		debug('''Agent starts on tile (0, 0).''')
-		agent.currentState = lake.state.head
+		agent.currentState = lake.states.head
 	}
 
 	@Test
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 
-		val agent = new StateRecordingTruckAgent
+		//val agent = new StateRecordingTruckAgent
+		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
 		val policy = rlFactory.eINSTANCE.createPolicy
@@ -79,12 +82,12 @@ class QueryTests {
 
 		val policyTools = new PolicyTools2(policy)
 
-		policyTools.initializePolicy(actions, lake.state)
+		policyTools.initializePolicy(actions, lake.states)
 
 		debug('''Agent starts on tile (0, 0).''')
-		agent.currentState = lake.state.head
+		agent.currentState = lake.states.head
 
-		assertEquals(actions.length * lake.state.size, policy.entry.size)
+		assertEquals(actions.length * lake.states.size, policy.entries.size)
 
 		policyTools.chooseAction(agent.currentState)
 

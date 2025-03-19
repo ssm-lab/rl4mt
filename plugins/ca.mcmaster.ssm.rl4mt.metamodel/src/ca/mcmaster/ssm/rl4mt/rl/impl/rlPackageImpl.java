@@ -154,7 +154,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getEnvironment_State() {
+	public EReference getEnvironment_States() {
 		return (EReference)environmentEClass.getEStructuralFeatures().get(1);
 	}
 
@@ -186,6 +186,16 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 	@Override
 	public EAttribute getState_Reward() {
 		return (EAttribute)stateEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getState_Terminating() {
+		return (EAttribute)stateEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -274,7 +284,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 	 * @generated
 	 */
 	@Override
-	public EReference getPolicy_Entry() {
+	public EReference getPolicy_Entries() {
 		return (EReference)policyEClass.getEStructuralFeatures().get(0);
 	}
 
@@ -369,11 +379,12 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 		// Create classes and their features
 		environmentEClass = createEClass(ENVIRONMENT);
 		createEReference(environmentEClass, ENVIRONMENT__AGENT);
-		createEReference(environmentEClass, ENVIRONMENT__STATE);
+		createEReference(environmentEClass, ENVIRONMENT__STATES);
 		createEOperation(environmentEClass, ENVIRONMENT___STEP__ACTION_STATE);
 
 		stateEClass = createEClass(STATE);
 		createEAttribute(stateEClass, STATE__REWARD);
+		createEAttribute(stateEClass, STATE__TERMINATING);
 
 		actionEClass = createEClass(ACTION);
 		createEOperation(actionEClass, ACTION___EXECUTE__AGENT);
@@ -385,7 +396,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 		createEReference(agentEClass, AGENT__ACTIONS);
 
 		policyEClass = createEClass(POLICY);
-		createEReference(policyEClass, POLICY__ENTRY);
+		createEReference(policyEClass, POLICY__ENTRIES);
 		createEOperation(policyEClass, POLICY___INITIALIZE_POLICY__ELIST_ELIST);
 		createEOperation(policyEClass, POLICY___CHOOSE_ACTION__STATE);
 
@@ -427,7 +438,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 		// Initialize classes, features, and operations; add parameters
 		initEClass(environmentEClass, Environment.class, "Environment", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getEnvironment_Agent(), this.getAgent(), null, "agent", null, 0, 1, Environment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getEnvironment_State(), this.getState(), null, "state", null, 0, -1, Environment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEnvironment_States(), this.getState(), null, "states", null, 0, -1, Environment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		EOperation op = initEOperation(getEnvironment__Step__Action_State(), this.getState(), "step", 1, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getAction(), "action", 1, 1, IS_UNIQUE, IS_ORDERED);
@@ -435,6 +446,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 
 		initEClass(stateEClass, State.class, "State", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getState_Reward(), ecorePackage.getEDouble(), "reward", null, 1, 1, State.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getState_Terminating(), ecorePackage.getEBoolean(), "terminating", null, 1, 1, State.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(actionEClass, Action.class, "Action", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
@@ -449,7 +461,7 @@ public class rlPackageImpl extends EPackageImpl implements rlPackage {
 		initEReference(getAgent_Actions(), this.getAction(), null, "actions", null, 0, -1, Agent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(policyEClass, Policy.class, "Policy", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getPolicy_Entry(), this.getPolicyEntry(), null, "entry", null, 1, -1, Policy.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getPolicy_Entries(), this.getPolicyEntry(), null, "entries", null, 1, -1, Policy.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		op = initEOperation(getPolicy__InitializePolicy__EList_EList(), null, "initializePolicy", 1, 1, IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getAction(), "actions", 0, -1, IS_UNIQUE, IS_ORDERED);

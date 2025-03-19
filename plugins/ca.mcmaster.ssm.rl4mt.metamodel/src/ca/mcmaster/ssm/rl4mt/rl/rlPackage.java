@@ -77,13 +77,13 @@ public interface rlPackage extends EPackage {
 	int ENVIRONMENT__AGENT = 0;
 
 	/**
-	 * The feature id for the '<em><b>State</b></em>' containment reference list.
+	 * The feature id for the '<em><b>States</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ENVIRONMENT__STATE = 1;
+	int ENVIRONMENT__STATES = 1;
 
 	/**
 	 * The number of structural features of the '<em>Environment</em>' class.
@@ -132,13 +132,22 @@ public interface rlPackage extends EPackage {
 	int STATE__REWARD = 0;
 
 	/**
+	 * The feature id for the '<em><b>Terminating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STATE__TERMINATING = 1;
+
+	/**
 	 * The number of structural features of the '<em>State</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int STATE_FEATURE_COUNT = 1;
+	int STATE_FEATURE_COUNT = 2;
 
 	/**
 	 * The number of operations of the '<em>State</em>' class.
@@ -261,13 +270,13 @@ public interface rlPackage extends EPackage {
 	int POLICY = 4;
 
 	/**
-	 * The feature id for the '<em><b>Entry</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Entries</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__ENTRY = 0;
+	int POLICY__ENTRIES = 0;
 
 	/**
 	 * The number of structural features of the '<em>Policy</em>' class.
@@ -383,15 +392,15 @@ public interface rlPackage extends EPackage {
 	EReference getEnvironment_Agent();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link ca.mcmaster.ssm.rl4mt.rl.Environment#getState <em>State</em>}'.
+	 * Returns the meta object for the containment reference list '{@link ca.mcmaster.ssm.rl4mt.rl.Environment#getStates <em>States</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>State</em>'.
-	 * @see ca.mcmaster.ssm.rl4mt.rl.Environment#getState()
+	 * @return the meta object for the containment reference list '<em>States</em>'.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.Environment#getStates()
 	 * @see #getEnvironment()
 	 * @generated
 	 */
-	EReference getEnvironment_State();
+	EReference getEnvironment_States();
 
 	/**
 	 * Returns the meta object for the '{@link ca.mcmaster.ssm.rl4mt.rl.Environment#step(ca.mcmaster.ssm.rl4mt.rl.Action, ca.mcmaster.ssm.rl4mt.rl.State) <em>Step</em>}' operation.
@@ -423,6 +432,17 @@ public interface rlPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getState_Reward();
+
+	/**
+	 * Returns the meta object for the attribute '{@link ca.mcmaster.ssm.rl4mt.rl.State#isTerminating <em>Terminating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Terminating</em>'.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.State#isTerminating()
+	 * @see #getState()
+	 * @generated
+	 */
+	EAttribute getState_Terminating();
 
 	/**
 	 * Returns the meta object for class '{@link ca.mcmaster.ssm.rl4mt.rl.Action <em>Action</em>}'.
@@ -508,15 +528,15 @@ public interface rlPackage extends EPackage {
 	EClass getPolicy();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link ca.mcmaster.ssm.rl4mt.rl.Policy#getEntry <em>Entry</em>}'.
+	 * Returns the meta object for the containment reference list '{@link ca.mcmaster.ssm.rl4mt.rl.Policy#getEntries <em>Entries</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>Entry</em>'.
-	 * @see ca.mcmaster.ssm.rl4mt.rl.Policy#getEntry()
+	 * @return the meta object for the containment reference list '<em>Entries</em>'.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.Policy#getEntries()
 	 * @see #getPolicy()
 	 * @generated
 	 */
-	EReference getPolicy_Entry();
+	EReference getPolicy_Entries();
 
 	/**
 	 * Returns the meta object for the '{@link ca.mcmaster.ssm.rl4mt.rl.Policy#initializePolicy(org.eclipse.emf.common.util.EList, org.eclipse.emf.common.util.EList) <em>Initialize Policy</em>}' operation.
@@ -623,12 +643,12 @@ public interface rlPackage extends EPackage {
 		EReference ENVIRONMENT__AGENT = eINSTANCE.getEnvironment_Agent();
 
 		/**
-		 * The meta object literal for the '<em><b>State</b></em>' containment reference list feature.
+		 * The meta object literal for the '<em><b>States</b></em>' containment reference list feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference ENVIRONMENT__STATE = eINSTANCE.getEnvironment_State();
+		EReference ENVIRONMENT__STATES = eINSTANCE.getEnvironment_States();
 
 		/**
 		 * The meta object literal for the '<em><b>Step</b></em>' operation.
@@ -655,6 +675,14 @@ public interface rlPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute STATE__REWARD = eINSTANCE.getState_Reward();
+
+		/**
+		 * The meta object literal for the '<em><b>Terminating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute STATE__TERMINATING = eINSTANCE.getState_Terminating();
 
 		/**
 		 * The meta object literal for the '{@link ca.mcmaster.ssm.rl4mt.rl.impl.ActionImpl <em>Action</em>}' class.
@@ -727,12 +755,12 @@ public interface rlPackage extends EPackage {
 		EClass POLICY = eINSTANCE.getPolicy();
 
 		/**
-		 * The meta object literal for the '<em><b>Entry</b></em>' containment reference list feature.
+		 * The meta object literal for the '<em><b>Entries</b></em>' containment reference list feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference POLICY__ENTRY = eINSTANCE.getPolicy_Entry();
+		EReference POLICY__ENTRIES = eINSTANCE.getPolicy_Entries();
 
 		/**
 		 * The meta object literal for the '<em><b>Initialize Policy</b></em>' operation.

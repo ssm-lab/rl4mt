@@ -35,7 +35,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * </p>
  * <ul>
  *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.EnvironmentImpl#getAgent <em>Agent</em>}</li>
- *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.EnvironmentImpl#getState <em>State</em>}</li>
+ *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.EnvironmentImpl#getStates <em>States</em>}</li>
  * </ul>
  *
  * @generated
@@ -52,14 +52,14 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 	protected Agent agent;
 
 	/**
-	 * The cached value of the '{@link #getState() <em>State</em>}' containment reference list.
+	 * The cached value of the '{@link #getStates() <em>States</em>}' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getState()
+	 * @see #getStates()
 	 * @generated
 	 * @ordered
 	 */
-	protected EList<State> state;
+	protected EList<State> states;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -131,11 +131,11 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 	 * @generated
 	 */
 	@Override
-	public EList<State> getState() {
-		if (state == null) {
-			state = new EObjectContainmentEList<State>(State.class, this, rlPackage.ENVIRONMENT__STATE);
+	public EList<State> getStates() {
+		if (states == null) {
+			states = new EObjectContainmentEList<State>(State.class, this, rlPackage.ENVIRONMENT__STATES);
 		}
-		return state;
+		return states;
 	}
 
 	/**
@@ -160,8 +160,8 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 		switch (featureID) {
 			case rlPackage.ENVIRONMENT__AGENT:
 				return basicSetAgent(null, msgs);
-			case rlPackage.ENVIRONMENT__STATE:
-				return ((InternalEList<?>)getState()).basicRemove(otherEnd, msgs);
+			case rlPackage.ENVIRONMENT__STATES:
+				return ((InternalEList<?>)getStates()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -176,8 +176,8 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 		switch (featureID) {
 			case rlPackage.ENVIRONMENT__AGENT:
 				return getAgent();
-			case rlPackage.ENVIRONMENT__STATE:
-				return getState();
+			case rlPackage.ENVIRONMENT__STATES:
+				return getStates();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -194,9 +194,9 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 			case rlPackage.ENVIRONMENT__AGENT:
 				setAgent((Agent)newValue);
 				return;
-			case rlPackage.ENVIRONMENT__STATE:
-				getState().clear();
-				getState().addAll((Collection<? extends State>)newValue);
+			case rlPackage.ENVIRONMENT__STATES:
+				getStates().clear();
+				getStates().addAll((Collection<? extends State>)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -213,8 +213,8 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 			case rlPackage.ENVIRONMENT__AGENT:
 				setAgent((Agent)null);
 				return;
-			case rlPackage.ENVIRONMENT__STATE:
-				getState().clear();
+			case rlPackage.ENVIRONMENT__STATES:
+				getStates().clear();
 				return;
 		}
 		super.eUnset(featureID);
@@ -230,8 +230,8 @@ public abstract class EnvironmentImpl extends MinimalEObjectImpl.Container imple
 		switch (featureID) {
 			case rlPackage.ENVIRONMENT__AGENT:
 				return agent != null;
-			case rlPackage.ENVIRONMENT__STATE:
-				return state != null && !state.isEmpty();
+			case rlPackage.ENVIRONMENT__STATES:
+				return states != null && !states.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

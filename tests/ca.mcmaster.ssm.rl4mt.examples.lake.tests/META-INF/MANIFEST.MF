@@ -4,7 +4,7 @@ Bundle-Name: Lake Tests
 Bundle-SymbolicName: ca.mcmaster.ssm.rl4mt.examples.lake.tests
 Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Bundle-Version: 0.0.1.qualifier
-Fragment-Host: ca.mcmaster.ssm.rl4mt.examples.lake.queries;bundle-version="0.0.1"
+Fragment-Host: ca.mcmaster.ssm.rl4mt.examples.lake;bundle-version="0.0.1"
 Require-Bundle: org.eclipse.xtext.xbase.lib,
  org.eclipse.viatra.query.runtime,
  org.eclipse.viatra.transformation.runtime.emf,
@@ -13,10 +13,7 @@ Require-Bundle: org.eclipse.xtext.xbase.lib,
  junit-jupiter-api;bundle-version="5.11.3",
  org.eclipse.viatra.query.tooling.core;bundle-version="2.9.1",
  org.eclipse.emf.ecore.xmi;bundle-version="2.38.0",
- ca.mcmaster.ssm.rl4mt.utils;bundle-version="0.0.1",
- org.junit;bundle-version="4.13.2",
- ca.mcmaster.ssm.rl4mt.rl;bundle-version="0.0.1",
- ca.mcmaster.ssm.rl4mt.examples.lake;bundle-version="0.0.1"
+ org.junit;bundle-version="4.13.2"
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Import-Package: org.apache.log4j
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.examples.lake.tests

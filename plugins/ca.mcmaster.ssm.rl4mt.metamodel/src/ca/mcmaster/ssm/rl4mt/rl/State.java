@@ -14,6 +14,7 @@ import org.eclipse.emf.ecore.EObject;
  * </p>
  * <ul>
  *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.State#getReward <em>Reward</em>}</li>
+ *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.State#isTerminating <em>Terminating</em>}</li>
  * </ul>
  *
  * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getState()
@@ -42,5 +43,27 @@ public interface State extends EObject {
 	 * @generated
 	 */
 	void setReward(double value);
+
+	/**
+	 * Returns the value of the '<em><b>Terminating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Terminating</em>' attribute.
+	 * @see #setTerminating(boolean)
+	 * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getState_Terminating()
+	 * @model required="true"
+	 * @generated
+	 */
+	boolean isTerminating();
+
+	/**
+	 * Sets the value of the '{@link ca.mcmaster.ssm.rl4mt.rl.State#isTerminating <em>Terminating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Terminating</em>' attribute.
+	 * @see #isTerminating()
+	 * @generated
+	 */
+	void setTerminating(boolean value);
 
 } // State

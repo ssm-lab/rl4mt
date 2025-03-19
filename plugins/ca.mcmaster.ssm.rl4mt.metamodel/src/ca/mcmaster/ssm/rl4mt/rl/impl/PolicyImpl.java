@@ -32,21 +32,21 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.PolicyImpl#getEntry <em>Entry</em>}</li>
+ *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.PolicyImpl#getEntries <em>Entries</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	/**
-	 * The cached value of the '{@link #getEntry() <em>Entry</em>}' containment reference list.
+	 * The cached value of the '{@link #getEntries() <em>Entries</em>}' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getEntry()
+	 * @see #getEntries()
 	 * @generated
 	 * @ordered
 	 */
-	protected EList<PolicyEntry> entry;
+	protected EList<PolicyEntry> entries;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -73,11 +73,11 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	 * @generated
 	 */
 	@Override
-	public EList<PolicyEntry> getEntry() {
-		if (entry == null) {
-			entry = new EObjectContainmentEList<PolicyEntry>(PolicyEntry.class, this, rlPackage.POLICY__ENTRY);
+	public EList<PolicyEntry> getEntries() {
+		if (entries == null) {
+			entries = new EObjectContainmentEList<PolicyEntry>(PolicyEntry.class, this, rlPackage.POLICY__ENTRIES);
 		}
-		return entry;
+		return entries;
 	}
 
 	/**
@@ -112,8 +112,8 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-			case rlPackage.POLICY__ENTRY:
-				return ((InternalEList<?>)getEntry()).basicRemove(otherEnd, msgs);
+			case rlPackage.POLICY__ENTRIES:
+				return ((InternalEList<?>)getEntries()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -126,8 +126,8 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-			case rlPackage.POLICY__ENTRY:
-				return getEntry();
+			case rlPackage.POLICY__ENTRIES:
+				return getEntries();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -141,9 +141,9 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-			case rlPackage.POLICY__ENTRY:
-				getEntry().clear();
-				getEntry().addAll((Collection<? extends PolicyEntry>)newValue);
+			case rlPackage.POLICY__ENTRIES:
+				getEntries().clear();
+				getEntries().addAll((Collection<? extends PolicyEntry>)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -157,8 +157,8 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-			case rlPackage.POLICY__ENTRY:
-				getEntry().clear();
+			case rlPackage.POLICY__ENTRIES:
+				getEntries().clear();
 				return;
 		}
 		super.eUnset(featureID);
@@ -172,8 +172,8 @@ public class PolicyImpl extends MinimalEObjectImpl.Container implements Policy {
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-			case rlPackage.POLICY__ENTRY:
-				return entry != null && !entry.isEmpty();
+			case rlPackage.POLICY__ENTRIES:
+				return entries != null && !entries.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

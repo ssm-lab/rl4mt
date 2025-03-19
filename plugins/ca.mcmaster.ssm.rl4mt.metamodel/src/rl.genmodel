@@ -9,7 +9,7 @@
       ecorePackage="rl.ecore#/">
     <genClasses ecoreClass="rl.ecore#//Environment">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/agent"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/state"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/states"/>
       <genOperations ecoreOperation="rl.ecore#//Environment/step">
         <genParameters ecoreParameter="rl.ecore#//Environment/step/action"/>
         <genParameters ecoreParameter="rl.ecore#//Environment/step/currentState"/>
@@ -17,6 +17,7 @@
     </genClasses>
     <genClasses image="false" ecoreClass="rl.ecore#//State">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute rl.ecore#//State/reward"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute rl.ecore#//State/terminating"/>
     </genClasses>
     <genClasses image="false" ecoreClass="rl.ecore#//Action">
       <genOperations ecoreOperation="rl.ecore#//Action/execute">
@@ -30,7 +31,7 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Agent/actions"/>
     </genClasses>
     <genClasses ecoreClass="rl.ecore#//Policy">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Policy/entry"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Policy/entries"/>
       <genOperations ecoreOperation="rl.ecore#//Policy/initializePolicy">
         <genParameters ecoreParameter="rl.ecore#//Policy/initializePolicy/actions"/>
         <genParameters ecoreParameter="rl.ecore#//Policy/initializePolicy/states"/>

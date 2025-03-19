@@ -15,7 +15,7 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.Policy#getEntry <em>Entry</em>}</li>
+ *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.Policy#getEntries <em>Entries</em>}</li>
  * </ul>
  *
  * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getPolicy()
@@ -24,16 +24,16 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface Policy extends EObject {
 	/**
-	 * Returns the value of the '<em><b>Entry</b></em>' containment reference list.
+	 * Returns the value of the '<em><b>Entries</b></em>' containment reference list.
 	 * The list contents are of type {@link ca.mcmaster.ssm.rl4mt.rl.PolicyEntry}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the value of the '<em>Entry</em>' containment reference list.
-	 * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getPolicy_Entry()
+	 * @return the value of the '<em>Entries</em>' containment reference list.
+	 * @see ca.mcmaster.ssm.rl4mt.rl.rlPackage#getPolicy_Entries()
 	 * @model containment="true" required="true"
 	 * @generated
 	 */
-	EList<PolicyEntry> getEntry();
+	EList<PolicyEntry> getEntries();
 
 	/**
 	 * <!-- begin-user-doc -->

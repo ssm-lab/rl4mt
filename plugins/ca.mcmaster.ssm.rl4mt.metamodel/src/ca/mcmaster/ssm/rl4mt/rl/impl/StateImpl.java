@@ -21,6 +21,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * </p>
  * <ul>
  *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.StateImpl#getReward <em>Reward</em>}</li>
+ *   <li>{@link ca.mcmaster.ssm.rl4mt.rl.impl.StateImpl#isTerminating <em>Terminating</em>}</li>
  * </ul>
  *
  * @generated
@@ -45,6 +46,26 @@ public abstract class StateImpl extends MinimalEObjectImpl.Container implements 
 	 * @ordered
 	 */
 	protected double reward = REWARD_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #isTerminating() <em>Terminating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isTerminating()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final boolean TERMINATING_EDEFAULT = false;
+
+	/**
+	 * The cached value of the '{@link #isTerminating() <em>Terminating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isTerminating()
+	 * @generated
+	 * @ordered
+	 */
+	protected boolean terminating = TERMINATING_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -94,10 +115,35 @@ public abstract class StateImpl extends MinimalEObjectImpl.Container implements 
 	 * @generated
 	 */
 	@Override
+	public boolean isTerminating() {
+		return terminating;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setTerminating(boolean newTerminating) {
+		boolean oldTerminating = terminating;
+		terminating = newTerminating;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, rlPackage.STATE__TERMINATING, oldTerminating, terminating));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case rlPackage.STATE__REWARD:
 				return getReward();
+			case rlPackage.STATE__TERMINATING:
+				return isTerminating();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -112,6 +158,9 @@ public abstract class StateImpl extends MinimalEObjectImpl.Container implements 
 		switch (featureID) {
 			case rlPackage.STATE__REWARD:
 				setReward((Double)newValue);
+				return;
+			case rlPackage.STATE__TERMINATING:
+				setTerminating((Boolean)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -128,6 +177,9 @@ public abstract class StateImpl extends MinimalEObjectImpl.Container implements 
 			case rlPackage.STATE__REWARD:
 				setReward(REWARD_EDEFAULT);
 				return;
+			case rlPackage.STATE__TERMINATING:
+				setTerminating(TERMINATING_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -142,6 +194,8 @@ public abstract class StateImpl extends MinimalEObjectImpl.Container implements 
 		switch (featureID) {
 			case rlPackage.STATE__REWARD:
 				return reward != REWARD_EDEFAULT;
+			case rlPackage.STATE__TERMINATING:
+				return terminating != TERMINATING_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -158,6 +212,8 @@ public abstract class StateImpl extends MinimalEObjectImpl.Container implements 
 		StringBuilder result = new StringBuilder(super.toString());
 		result.append(" (reward: ");
 		result.append(reward);
+		result.append(", terminating: ");
+		result.append(terminating);
 		result.append(')');
 		return result.toString();
 	}

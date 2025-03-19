@@ -61,6 +61,7 @@ public class StateItemProvider
 			super.getPropertyDescriptors(object);
 
 			addRewardPropertyDescriptor(object);
+			addTerminatingPropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
 	}
@@ -83,6 +84,28 @@ public class StateItemProvider
 				 false,
 				 false,
 				 ItemPropertyDescriptor.REAL_VALUE_IMAGE,
+				 null,
+				 null));
+	}
+
+	/**
+	 * This adds a property descriptor for the Terminating feature.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void addTerminatingPropertyDescriptor(Object object) {
+		itemPropertyDescriptors.add
+			(createItemPropertyDescriptor
+				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
+				 getResourceLocator(),
+				 getString("_UI_State_terminating_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_State_terminating_feature", "_UI_State_type"),
+				 rlPackage.Literals.STATE__TERMINATING,
+				 true,
+				 false,
+				 false,
+				 ItemPropertyDescriptor.BOOLEAN_VALUE_IMAGE,
 				 null,
 				 null));
 	}
@@ -113,6 +136,7 @@ public class StateItemProvider
 
 		switch (notification.getFeatureID(State.class)) {
 			case rlPackage.STATE__REWARD:
+			case rlPackage.STATE__TERMINATING:
 				fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), false, true));
 				return;
 		}

@@ -4,6 +4,7 @@ package ca.mcmaster.ssm.rl4mt.rl.provider;
 
 
 import ca.mcmaster.ssm.rl4mt.rl.Agent;
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory;
 import ca.mcmaster.ssm.rl4mt.rl.rlPackage;
 
 import java.util.Collection;
@@ -161,6 +162,11 @@ public class AgentItemProvider
 	@Override
 	protected void collectNewChildDescriptors(Collection<Object> newChildDescriptors, Object object) {
 		super.collectNewChildDescriptors(newChildDescriptors, object);
+
+		newChildDescriptors.add
+			(createChildParameter
+				(rlPackage.Literals.AGENT__POLICY,
+				 rlFactory.eINSTANCE.createPolicy()));
 	}
 
 	/**

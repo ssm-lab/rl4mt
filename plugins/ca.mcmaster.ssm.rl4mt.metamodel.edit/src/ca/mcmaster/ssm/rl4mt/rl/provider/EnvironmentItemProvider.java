@@ -77,7 +77,7 @@ public class EnvironmentItemProvider
 		if (childrenFeatures == null) {
 			super.getChildrenFeatures(object);
 			childrenFeatures.add(rlPackage.Literals.ENVIRONMENT__AGENT);
-			childrenFeatures.add(rlPackage.Literals.ENVIRONMENT__STATE);
+			childrenFeatures.add(rlPackage.Literals.ENVIRONMENT__STATES);
 		}
 		return childrenFeatures;
 	}
@@ -131,7 +131,7 @@ public class EnvironmentItemProvider
 
 		switch (notification.getFeatureID(Environment.class)) {
 			case rlPackage.ENVIRONMENT__AGENT:
-			case rlPackage.ENVIRONMENT__STATE:
+			case rlPackage.ENVIRONMENT__STATES:
 				fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), true, false));
 				return;
 		}
