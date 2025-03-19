@@ -62,6 +62,7 @@ class LakeTransformations2 {
 
 	val agentOnFrozenRule = createRule(agentOnFrozen).name("AgentOnFrozenRule").action [
 		val action = truck.chooseRandomAction(lake)
+		// new StepTaken = action, 
 		action.execute(truck)
 	].build
 

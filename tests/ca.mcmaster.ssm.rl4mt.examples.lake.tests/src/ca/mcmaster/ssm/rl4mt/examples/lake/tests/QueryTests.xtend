@@ -20,6 +20,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
+import ca.mcmaster.ssm.rl4mt.examples.lake.agent.StateRecordingTruckAgent
+import ca.mcmaster.ssm.rl4mt.rl.StepTaken
 
 class QueryTests {
 
@@ -70,7 +72,7 @@ class QueryTests {
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 
-		val agent = LakeFactory.eINSTANCE.createTruck
+		val agent = new StateRecordingTruckAgent
 		lake.agent = agent
 
 		val policy = rlFactory.eINSTANCE.createPolicy
@@ -86,5 +88,9 @@ class QueryTests {
 		agent.currentState = lake.state.head
 
 		assertEquals(actions.length * lake.state.size, policy.entry.size)
+		
+		policyTools.chooseAction(agent.currentState)
+		
+		
+		}
 	}
-}
