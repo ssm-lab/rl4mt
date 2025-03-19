@@ -55,6 +55,6 @@ class RuntimeTransformations {
 
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [
 		println('''Agent is terminated! Saving state trajectory data and starting a new episode. And this is printed in a model transformation.''')
-	// TODO explorationStrategy.terminateAgent(agent) -- should come here and therefore, this is not a good name. Let's figure it out.
+		agent.terminateEpisode
 	].build
 }
