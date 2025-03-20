@@ -8,6 +8,10 @@ import org.apache.log4j.Logger
 class RandomExploration extends ExplorationStrategy {
 	extension Logger logger = Logger.getLogger(RandomExploration)
 
+	new(int maxEpisodes) {
+		super(maxEpisodes)
+	}
+
 	override Action chooseAction(Agent agent) {
 		val random = new Random().nextInt(agent.actions.length)
 		val chosenAction = agent.actions.get(random)
@@ -16,4 +20,10 @@ class RandomExploration extends ExplorationStrategy {
 
 		return chosenAction
 	}
+
+	override executeConcreteTermination(Agent agent) {
+		debug('''TODO: Re-initializing agent and environment''')
+		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
+	}
+
 }

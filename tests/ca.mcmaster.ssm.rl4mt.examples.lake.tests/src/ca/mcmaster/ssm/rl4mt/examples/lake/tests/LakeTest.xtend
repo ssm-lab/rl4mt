@@ -4,7 +4,8 @@ import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
 import ca.mcmaster.ssm.rl4mt.examples.lake.agent.TruckAgent
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
+import ca.mcmaster.ssm.rl4mt.rl.PolicyTools
+import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
 import java.util.Collections
@@ -20,12 +21,13 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
-import ca.mcmaster.ssm.rl4mt.rl.PolicyTools
 
 class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
-
+	
+	val MAX_EPISODES = 10
+	
 	Resource resource
 	Lake lake
 
@@ -33,11 +35,11 @@ class LakeTest {
 
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.DEBUG)
+		Logger.getRootLogger().setLevel(Level.INFO) 
 
 		lake = mapTools.generateMap()
 		createResource(lake)
-		new RuntimeTransformations(resource, new RandomExploration())
+		new RuntimeTransformations(resource, new PolicyBasedExploration(this.MAX_EPISODES)) 
 	}
 
 	@AfterEach
@@ -104,11 +106,9 @@ class LakeTest {
 		
 		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
 		agent.currentStateTrajectory = stateTrajectoryData
-
+		
+		
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
-
-		policyTools.chooseAction(agent.currentState)
-
 	}
 }

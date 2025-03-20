@@ -4,8 +4,8 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" y="3"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" y="4"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" y="5"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" y="4"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" y="6"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" y="8"/>
@@ -16,14 +16,14 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="1" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="1" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="1" y="3"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="1" y="4"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="1" y="5"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="1" y="4"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="1" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="1" y="6"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="1" y="7"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="1" y="8"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="1" y="9"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="1" y="7"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="1" y="8"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="1" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="1" y="10"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="1" y="11"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="1" y="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="2"/>
@@ -31,19 +31,19 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="6"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="2" y="7"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="2" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="10"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="2" y="11"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="3"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="3"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="3"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="6"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="3" y="7"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="3" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="3" y="10"/>
@@ -52,12 +52,12 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="3"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="4" y="4"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="4" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="6"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="8"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="4" y="9"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="4" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="10"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="4" y="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5"/>
@@ -65,7 +65,7 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5" y="3"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5" y="4"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="5" y="5"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="5" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5" y="6"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="5" y="8"/>
@@ -75,19 +75,19 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="2"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="6" y="3"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="6" y="4"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="6" y="5"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="6" y="3"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="6" y="4"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="6" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="6"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="6" y="7"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="6" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="10"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="6" y="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="7"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="7" y="1"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="7" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="7" y="2"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="7" y="3"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="7" y="3"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="7" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="7" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="7" y="6"/>
@@ -99,7 +99,7 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="2"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="8" y="3"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="8" y="3"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="6"/>
@@ -109,29 +109,29 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="10"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="8" y="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="9" y="1"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="9" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="3"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="9" y="4"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="9" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="5"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="9" y="6"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="9" y="6"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="10"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="9" y="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="10" y="1"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="10" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="2"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="3"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="10" y="4"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="10" y="4"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="5"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="6"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="9"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="10"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="10" y="11"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" reward="25.0" x="10" y="10"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" reward="25.0" x="10" y="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="1"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="2"/>
@@ -142,6 +142,6 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="7"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="9"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" terminating="true" x="11" y="10"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:GoalTile" terminating="true" x="11" y="11"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:HoleTile" reward="-10.0" terminating="true" x="11" y="10"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:GoalTile" reward="100.0" terminating="true" x="11" y="11"/>
 </ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:Lake>

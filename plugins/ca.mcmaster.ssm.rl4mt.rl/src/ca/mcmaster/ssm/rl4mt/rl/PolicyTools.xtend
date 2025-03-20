@@ -50,10 +50,11 @@ class PolicyTools {
 	}
 
 	def Action chooseAction(State currentState) {
-		val thetas = this.policy.entries.filter[it.state == currentState] // TODO check this returns thetas in the same order of actions everytime...
-		val probabilities = computeProbability(thetas)
-		val action = thetas.get(probabilities.indexOf(probabilities.max)).action
-
+		val policyEntries = this.policy.entries.filter[it.state == currentState]
+		val probabilities = computeProbability(policyEntries)
+		
+		val action = policyEntries.get(probabilities.indexOf(probabilities.max)).action
+		
 		return action
 	}
 

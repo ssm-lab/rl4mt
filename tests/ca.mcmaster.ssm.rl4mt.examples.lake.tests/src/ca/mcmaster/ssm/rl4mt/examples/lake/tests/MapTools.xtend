@@ -53,20 +53,26 @@ class MapTools {
 					// create goal
 					tile = createGoalTile
 					tile.terminating = true
+					tile.reward = 100.0
 				} else if (holeCoordinates.contains(#[x, y])) {
 					// create hole
 					tile = createHoleTile
 					tile.terminating = true
+					tile.reward = -10.0
 				} else {
 					// create frozen
 					tile = createFrozenTile
 					tile.terminating = false
+					if (x > 9 && y > 9) {
+						tile.reward = 25.0
+					}
 				}
 				tile.x = x
 				tile.y = y
 				lake.states.add(tile)
 			}
 		}
+
 		return lake
 	}
 

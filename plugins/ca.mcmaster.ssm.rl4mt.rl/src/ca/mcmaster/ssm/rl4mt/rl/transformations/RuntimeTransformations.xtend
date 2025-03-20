@@ -1,7 +1,9 @@
 package ca.mcmaster.ssm.rl4mt.rl.transformations
 
+import ca.mcmaster.ssm.rl4mt.rl.Environment
 import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
 import ca.mcmaster.ssm.rl4mt.rl.queries.RuntimeQueries
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import org.apache.log4j.Logger
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.viatra.query.runtime.api.ViatraQueryEngine
@@ -11,7 +13,6 @@ import org.eclipse.viatra.transformation.runtime.emf.modelmanipulation.SimpleMod
 import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransformationRuleGroup
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRuleFactory
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation
-import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 
 class RuntimeTransformations {
 	extension Logger logger = Logger.getLogger(RuntimeTransformations)
@@ -48,11 +49,11 @@ class RuntimeTransformations {
 		action [
 			info('''Agent in non terminating state. Continuing exploration.''')
 			val action = agent.chooseAction();
-			
+
 			debug('''Executing action.''')
 			val newState = action.execute(agent)
 			debug('''Executed action.''')
-			
+
 			debug('''Preparing step data.''')
 			val step = rlFactory.eINSTANCE.createStepTaken
 			step.state = state
@@ -68,5 +69,10 @@ class RuntimeTransformations {
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [
 		info('''Agent in terminating state. Saving state trajectory data and starting a new episode.''')
 		agent.terminateEpisode
+		if (remainingEpisodes > 0) {
+			info('''=============Remaining Episodes «remainingEpisodes»===============''')
+			val initState = (agent.eContainer as Environment).states.head
+			agent.currentState = initState
+		}
 	].build
 }
