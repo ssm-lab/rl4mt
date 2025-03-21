@@ -92,31 +92,6 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		return normalizedProbabilities
 	}
 
-	def List<Double> computeProbability(Iterable<PolicyEntry> policyEntries) {
-
-		val List<Double> logits = newArrayList()
-		for (entry : policyEntries) {
-			logits.add(entry.theta)
-		}
-
-		val double maxLogit = logits.max
-
-		val int numActions = logits.size
-		val probs = newArrayOfSize(numActions)
-
-		var double sumExp = 0.0
-		for (var i = 0; i < numActions; i++) {
-			probs.set(i, Math.exp(logits.get(i) - maxLogit))
-			sumExp += probs.get(i)
-		}
-
-		for (var i = 0; i < numActions; i++) {
-			probs.set(i, probs.get(i) / sumExp)
-		}
-
-		return probs
-	}
-
 	def void updatePolicy(Agent agent) {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
 		debug('''Updating Policy...''')
@@ -140,7 +115,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			val step = stepsTaken.get(i)
 			val state = step.state
 			val policyEntries = agent.policy.entries.filter[it.state == state]
-			val probabilities = computeProbability(policyEntries)
+			val probabilities = computeProbability2(policyEntries.toList)
 
 			val actionProbPairs = newArrayList()
 			for (var j = 0; j < policyEntries.size; j++) {
