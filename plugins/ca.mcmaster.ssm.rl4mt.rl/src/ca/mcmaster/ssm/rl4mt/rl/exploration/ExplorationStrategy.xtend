@@ -3,8 +3,6 @@ package ca.mcmaster.ssm.rl4mt.rl.exploration
 import ca.mcmaster.ssm.rl4mt.rl.Action
 import ca.mcmaster.ssm.rl4mt.rl.Agent
 import java.io.FileWriter
-import java.io.IOException
-import java.io.PrintWriter
 import java.util.ArrayList
 import java.util.List
 import java.util.stream.Collectors
@@ -34,18 +32,13 @@ abstract class ExplorationStrategy {
 
 	def void serializeRewardData() {
 		debug('''Serializing reward data''')
+
 		val writer = new FileWriter(REWARD_FILE_PATH)
 		val collect = this.episodeRewards.stream().map[it.toString].collect(Collectors.joining(","))
+
 		writer.write(collect)
 		writer.close()
 
-		try (val pw = new PrintWriter(new FileWriter(REWARD_FILE_PATH))) {
-			for (Double num : episodeRewards) {
-				pw.println(num);
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
 		debug('''Reward data serialized''')
 	}
 
