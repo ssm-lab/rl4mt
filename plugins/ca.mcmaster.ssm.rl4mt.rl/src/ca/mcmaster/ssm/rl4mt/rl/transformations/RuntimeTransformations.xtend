@@ -1,5 +1,6 @@
 package ca.mcmaster.ssm.rl4mt.rl.transformations
 
+import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.Environment
 import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
 import ca.mcmaster.ssm.rl4mt.rl.queries.RuntimeQueries
@@ -47,32 +48,40 @@ class RuntimeTransformations {
 		)
 	}
 
-	val MAX_STEPS = 10
 	var currentSteps = 0
 
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
-			currentSteps += 1
-			info('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
-			val action = agent.chooseAction
+			if (MAX_STEPS > currentSteps) {
+				currentSteps += 1
+				info('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
+				val action = agent.chooseAction
 
-			debug('''Executing action.''')
-			val newState = action.execute(agent)
-			debug('''Executed action.''')
+				debug('''Executing action.''')
+				val newState = action.execute(agent)
+				debug('''Executed action.''')
 
-			debug('''Preparing step data.''')
-			val step = rlFactory.eINSTANCE.createStepTaken
-			step.state = state
-			step.action = action
-			step.reward = newState.reward
-			debug('''Prepared step data.''')
-			debug('''Assigning step data to the agent's current state trajectory.''')
-			agent.currentStateTrajectory.stepsTakenInEpisode.add(step)
-			debug('''Step data assigned.''')
-			debug('''Leaving this MT rule.''')
+				debug('''Preparing step data.''')
+				val step = rlFactory.eINSTANCE.createStepTaken
+				step.state = state
+				step.action = action
+				step.reward = newState.reward
+				debug('''Prepared step data.''')
+				debug('''Assigning step data to the agent's current state trajectory.''')
+				agent.currentStateTrajectory.stepsTakenInEpisode.add(step)
+				debug('''Step data assigned.''')
+				debug('''Leaving this MT rule.''')
+			} else {
+				currentSteps = 0
+				agent.termination
+			}
 		].build
 
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [
+		agent.termination
+	].build
+
+	def void termination(Agent agent) {
 		info('''Agent in terminating state. Saving state trajectory data.''')
 		agent.saveStateTrajectoryData
 
@@ -91,5 +100,5 @@ class RuntimeTransformations {
 		} else {
 			serializeRewardData
 		}
-	].build
+	}
 }

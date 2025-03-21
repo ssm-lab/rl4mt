@@ -8,8 +8,8 @@ import org.apache.log4j.Logger
 class RandomExploration extends ExplorationStrategy {
 	extension Logger logger = Logger.getLogger(RandomExploration)
 
-	new(int maxEpisodes) {
-		super(maxEpisodes)
+	new(int maxEpisodes, int maxSteps) {
+		super(maxEpisodes, maxSteps)
 	}
 
 	override Action chooseAction(Agent agent) {

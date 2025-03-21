@@ -15,11 +15,13 @@ abstract class ExplorationStrategy {
 	val REWARD_FILE_PATH = "data//policyExplorationReward.csv"
 
 	@Accessors val int MAX_EPISODES
+	@Accessors val int MAX_STEPS
 	@Accessors var int currentEpisodeNumber = 1
 	@Accessors val List<Double> episodeRewards = new ArrayList
 
-	new(int maxEpisodes) {
+	new(int maxEpisodes, int maxSteps) {
 		this.MAX_EPISODES = maxEpisodes
+		this.MAX_STEPS = maxSteps
 	}
 
 	def abstract Action chooseAction(Agent agent)
