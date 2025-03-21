@@ -10,11 +10,15 @@ import java.util.List
 import java.util.Map
 import java.util.Random
 import org.apache.log4j.Logger
+import java.io.File
+import java.io.FileWriter
+import java.util.stream.Collectors
 
 class PolicyBasedExploration extends ExplorationStrategy {
 	val ALPHA = 0.01
 	val GAMMA = 0.9
 	val DEFAULT_THETA = 0.0
+	val REWARD_FILE_PATH = "data\\policyExplorationReward.csv"
 
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
 
@@ -185,7 +189,10 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	}
 	
 	override serializeRewardData(Agent agent) {
-		throw new UnsupportedOperationException("TODO: auto-generated method stub")
+		val FileWriter writer = new FileWriter(REWARD_FILE_PATH)
+		val collect = this.episodeRewards.stream().map[it.toString].collect(Collectors.joining(","))
+		writer.write(collect)
+		writer.close()
 	}
 	
 }
