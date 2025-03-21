@@ -10,6 +10,7 @@ import java.util.List
 import java.util.Map
 import java.util.Random
 import org.apache.log4j.Logger
+import org.eclipse.emf.ecore.util.EcoreUtil
 
 class PolicyBasedExploration extends ExplorationStrategy {
 	val ALPHA = 0.01
@@ -95,6 +96,8 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	def void updatePolicy(Agent agent) {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
 		debug('''Updating Policy...''')
+		
+		val policySnapshot = EcoreUtil.copy(agent.policy)
 
 		// calculate return
 		val returns = newArrayList()
