@@ -23,15 +23,15 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	}
 
 	def void initializePolicy(Policy policy, List<Action> actions, List<State> states) {
-		for (state : states) {
-			for (action : actions) {
+		states.forEach [ state |
+			actions.forEach [ action |
 				val PolicyEntry policyEntry = rlFactory.eINSTANCE.createPolicyEntry
-				policyEntry.action = action
 				policyEntry.state = state
+				policyEntry.action = action
 				policyEntry.theta = DEFAULT_THETA
 				policy.entries.add(policyEntry)
-			}
-		}
+			]
+		]
 
 		debug('''actions.length=«actions.length»''')
 		debug('''states.length=«states.length»''')
