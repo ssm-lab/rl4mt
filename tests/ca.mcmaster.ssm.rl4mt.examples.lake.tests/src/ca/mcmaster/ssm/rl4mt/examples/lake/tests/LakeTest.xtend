@@ -1,10 +1,8 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
-import ca.mcmaster.ssm.rl4mt.examples.lake.agent.TruckAgent
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.rl.PolicyTools
 import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
@@ -25,21 +23,21 @@ import static org.junit.Assert.assertEquals
 class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
-	
+	extension MapTools mapTools = new MapTools()
+
 	val MAX_EPISODES = 1000
-	
+	val explorationStrategy = new PolicyBasedExploration(this.MAX_EPISODES)
+
 	Resource resource
 	Lake lake
 
-	val mapTools = new MapTools()
-
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.DEBUG) 
+		Logger.getRootLogger().setLevel(Level.DEBUG)
 
-		lake = mapTools.generateMap()
+		lake = generateMap
 		createResource(lake)
-		new RuntimeTransformations(resource, new PolicyBasedExploration(this.MAX_EPISODES)) 
+		new RuntimeTransformations(resource, explorationStrategy)
 	}
 
 	@AfterEach
@@ -78,9 +76,8 @@ class LakeTest {
 		val policy = rlFactory.eINSTANCE.createPolicy
 		agent.policy = policy
 
-		val policyTools = new PolicyTools(policy)
-		policyTools.initializePolicy(actions, lake.states)
-		
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
+
 		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
 		agent.currentStateTrajectory = stateTrajectoryData
 
@@ -93,7 +90,7 @@ class LakeTest {
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 
-		val agent = new TruckAgent
+		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
 		val policy = rlFactory.eINSTANCE.createPolicy
@@ -101,13 +98,11 @@ class LakeTest {
 
 		val actions = new ActionFactory().allActions(agent)
 
-		val policyTools = new PolicyTools(policy)
-		policyTools.initializePolicy(actions, lake.states)
-		
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
+
 		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
 		agent.currentStateTrajectory = stateTrajectoryData
-		
-		
+
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
 	}

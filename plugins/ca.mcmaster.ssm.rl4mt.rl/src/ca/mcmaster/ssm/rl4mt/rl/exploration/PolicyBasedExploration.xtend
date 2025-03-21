@@ -2,17 +2,41 @@ package ca.mcmaster.ssm.rl4mt.rl.exploration
 
 import ca.mcmaster.ssm.rl4mt.rl.Action
 import ca.mcmaster.ssm.rl4mt.rl.Agent
+import ca.mcmaster.ssm.rl4mt.rl.Policy
 import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry
+import ca.mcmaster.ssm.rl4mt.rl.State
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import java.util.List
 import java.util.Map
 import java.util.Random
 import org.apache.log4j.Logger
 
 class PolicyBasedExploration extends ExplorationStrategy {
+	val DEFAULT_THETA = 0.0
+
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
 
 	new(int maxEpisodes) {
 		super(maxEpisodes)
+	}
+
+	def void initializePolicy(Policy policy, List<Action> actions, List<State> states) {
+		for (state : states) {
+			for (action : actions) {
+				val PolicyEntry policyEntry = rlFactory.eINSTANCE.createPolicyEntry
+				policyEntry.action = action
+				policyEntry.state = state
+				policyEntry.theta = DEFAULT_THETA
+				policy.entries.add(policyEntry)
+			}
+		}
+
+		debug('''actions.length=«actions.length»''')
+		debug('''states.length=«states.length»''')
+		debug('''this.policy.entries.size=«policy.entries.size»''')
+
+		if (policy.entries.size != actions.length * states.length)
+			throw new IllegalStateException("Incorrect policy dimensions")
 	}
 
 	override Action chooseAction(Agent agent) {
