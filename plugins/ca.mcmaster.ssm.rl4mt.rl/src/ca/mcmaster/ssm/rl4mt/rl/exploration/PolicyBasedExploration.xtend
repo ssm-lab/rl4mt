@@ -18,8 +18,8 @@ class PolicyBasedExploration extends ExplorationStrategy {
 
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
 
-	new(int maxEpisodes) {
-		super(maxEpisodes)
+	new(int maxEpisodes, int maxSteps) {
+		super(maxEpisodes, maxSteps)
 	}
 
 	def void initializePolicy(Policy policy, List<Action> actions, List<State> states) {
