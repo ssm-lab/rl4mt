@@ -12,6 +12,8 @@ import java.util.Random
 import org.apache.log4j.Logger
 
 class PolicyBasedExploration extends ExplorationStrategy {
+	val ALPHA = 0.01
+	val GAMMA = 0.9
 	val DEFAULT_THETA = 0.0
 
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
@@ -35,8 +37,9 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		debug('''states.length=«states.length»''')
 		debug('''this.policy.entries.size=«policy.entries.size»''')
 
-		if (policy.entries.size != actions.length * states.length)
+		if (policy.entries.size != actions.length * states.length) {
 			throw new IllegalStateException("Incorrect policy dimensions")
+		}
 	}
 
 	override Action chooseAction(Agent agent) {
@@ -55,14 +58,14 @@ class PolicyBasedExploration extends ExplorationStrategy {
 
 		var cumulativeProbability = 0.0
 		var i = 0
-
 		val iterator = probabilities.entrySet.iterator
 		while (iterator.hasNext && random >= cumulativeProbability) {
 			cumulativeProbability += iterator.next.value
 			i++
 		}
 
-		return probabilities.keySet.get(i - 1)
+		val finalIndex = i - 1 // Choosing the index at which the cumulative probability crosses the random threshold
+		return probabilities.keySet.get(finalIndex)
 	}
 
 	def List<Double> computeProbability2(List<PolicyEntry> policyEntries) {
@@ -117,10 +120,8 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	def void updatePolicy(Agent agent) {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
 		debug('''Updating Policy...''')
-		val ALPHA = 0.01
 
 		// calculate return
-		val GAMMA = 0.9
 		val returns = newArrayList()
 
 		var double G = 0.0
