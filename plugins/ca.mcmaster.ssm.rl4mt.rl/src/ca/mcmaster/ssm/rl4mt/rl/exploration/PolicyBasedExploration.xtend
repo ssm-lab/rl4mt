@@ -178,6 +178,8 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		]
 		info('''Episode reward: «episodeReward»''')
 
+		this.episodeRewards.add(episodeReward)
+
 		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
