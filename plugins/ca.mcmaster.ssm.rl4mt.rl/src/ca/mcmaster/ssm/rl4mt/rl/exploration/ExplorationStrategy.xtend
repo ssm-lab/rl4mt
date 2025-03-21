@@ -25,5 +25,7 @@ abstract class ExplorationStrategy {
 	}
 
 	def abstract void saveStateTrajectoryData(Agent agent)
+	
+	def abstract void serializeRewardData(Agent agent)
 
 }

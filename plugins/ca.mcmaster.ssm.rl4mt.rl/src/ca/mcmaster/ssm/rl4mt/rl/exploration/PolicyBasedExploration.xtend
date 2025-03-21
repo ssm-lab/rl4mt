@@ -183,4 +183,9 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
+	
+	override serializeRewardData(Agent agent) {
+		throw new UnsupportedOperationException("TODO: auto-generated method stub")
+	}
+	
 }

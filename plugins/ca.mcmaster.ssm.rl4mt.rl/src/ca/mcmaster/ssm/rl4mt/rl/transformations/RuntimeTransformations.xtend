@@ -82,5 +82,7 @@ class RuntimeTransformations {
 			val initState = (agent.eContainer as Environment).states.head
 			agent.currentState = initState
 		}
+		
+		agent.serializeRewardData
 	].build
 }
