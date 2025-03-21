@@ -88,7 +88,8 @@ class RuntimeTransformations {
 			debug('''Current episode will be: «currentEpisodeNumber»''')
 			val initState = (agent.eContainer as Environment).states.head
 			agent.currentState = initState
+		} else {
+			serializeRewardData
 		}
-		serializeRewardData
 	].build
 }
