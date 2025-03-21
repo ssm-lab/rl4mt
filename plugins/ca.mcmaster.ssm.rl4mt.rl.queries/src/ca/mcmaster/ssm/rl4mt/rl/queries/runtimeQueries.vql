@@ -17,5 +17,3 @@ pattern agentInTerminatingState(agent: Agent, state: State){
 	State.terminating(state, terminating);
 	terminating == true;
 }
-
-//pattern agentInInitialState(agent: Agent, state: State){}

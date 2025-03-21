@@ -23,9 +23,11 @@ class RuntimeTransformations {
 
 	extension ExplorationStrategy explorationStrategy
 
+	var ViatraQueryEngine engine
+
 	new(Resource resource, ExplorationStrategy explorationStrategy) {
 		val scope = new EMFScope(resource)
-		val engine = ViatraQueryEngine.on(scope)
+		engine = ViatraQueryEngine.on(scope)
 
 		this.manipulation = new SimpleModelManipulations(engine)
 
@@ -45,9 +47,13 @@ class RuntimeTransformations {
 		)
 	}
 
+	val MAX_STEPS = 10
+	var currentSteps = 0
+
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
-			info('''Agent in non terminating state. Continuing exploration.''')
+			currentSteps += 1
+			info('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
 			val action = agent.chooseAction
 
 			debug('''Executing action.''')
@@ -69,20 +75,20 @@ class RuntimeTransformations {
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [
 		info('''Agent in terminating state. Saving state trajectory data.''')
 		agent.saveStateTrajectoryData
-		
+
 		if (MAX_EPISODES > currentEpisodeNumber) {
 			info('''========================================================
 			
 			''')
-			
+
 			debug('''Preparing next episode''')
 			agent.prepareNextEpisode
-			
+			currentSteps = 0
+
 			debug('''Current episode will be: «currentEpisodeNumber»''')
 			val initState = (agent.eContainer as Environment).states.head
 			agent.currentState = initState
 		}
-		
-		agent.serializeRewardData
+		serializeRewardData
 	].build
 }

@@ -23,19 +23,14 @@ class RandomExploration extends ExplorationStrategy {
 
 	override void saveStateTrajectoryData(Agent agent) {
 		debug('''Saving state trajectory data in episode «currentEpisodeNumber»''')
-		
+
 		val episodeReward = agent.currentStateTrajectory.stepsTakenInEpisode.fold(0.0) [ reward, step |
 			reward + step.reward
 		]
-		
+
 		this.episodeRewards.add(episodeReward)
-		
+
 		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
-	
-	override serializeRewardData(Agent agent) {
-		throw new UnsupportedOperationException("TODO: auto-generated method stub")
-	}
-	
 }
