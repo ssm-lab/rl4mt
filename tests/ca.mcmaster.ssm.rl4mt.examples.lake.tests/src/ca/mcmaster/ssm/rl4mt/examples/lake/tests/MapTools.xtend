@@ -63,8 +63,12 @@ class MapTools {
 					// create frozen
 					tile = createFrozenTile
 					tile.terminating = false
-					if (x > 9 && y > 9) {
-						tile.reward = 25.0
+					if (x > 2 || y > 2) {
+						tile.reward = 5.0
+					} else if (x > 4 || y > 4) {
+						tile.reward = 10.0
+					} else if (x > 6 || y > 6) {
+						tile.reward = 15.0
 					}
 				}
 				tile.x = x

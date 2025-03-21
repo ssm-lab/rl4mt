@@ -26,7 +26,7 @@ class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
 	
-	val MAX_EPISODES = 10
+	val MAX_EPISODES = 1000
 	
 	Resource resource
 	Lake lake
@@ -35,7 +35,7 @@ class LakeTest {
 
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.INFO) 
+		Logger.getRootLogger().setLevel(Level.DEBUG) 
 
 		lake = mapTools.generateMap()
 		createResource(lake)

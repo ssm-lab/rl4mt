@@ -48,7 +48,7 @@ class RuntimeTransformations {
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
 			info('''Agent in non terminating state. Continuing exploration.''')
-			val action = agent.chooseAction();
+			val action = agent.chooseAction
 
 			debug('''Executing action.''')
 			val newState = action.execute(agent)
@@ -67,10 +67,18 @@ class RuntimeTransformations {
 		].build
 
 	val agentInTerminatingStateRule = createRule(agentInTerminatingState).name("AgentInTerminatingStateRule").action [
-		info('''Agent in terminating state. Saving state trajectory data and starting a new episode.''')
-		agent.terminateEpisode
-		if (remainingEpisodes > 0) {
-			info('''=============Remaining Episodes «remainingEpisodes»===============''')
+		info('''Agent in terminating state. Saving state trajectory data.''')
+		agent.saveStateTrajectoryData
+		
+		if (MAX_EPISODES > currentEpisodeNumber) {
+			info('''========================================================
+			
+			''')
+			
+			debug('''Preparing next episode''')
+			agent.prepareNextEpisode
+			
+			debug('''Current episode will be: «currentEpisodeNumber»''')
 			val initState = (agent.eContainer as Environment).states.head
 			agent.currentState = initState
 		}

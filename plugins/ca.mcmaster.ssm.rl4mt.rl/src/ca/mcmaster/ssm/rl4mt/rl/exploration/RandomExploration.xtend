@@ -21,9 +21,9 @@ class RandomExploration extends ExplorationStrategy {
 		return chosenAction
 	}
 
-	override executeConcreteTermination(Agent agent) {
-		debug('''TODO: Re-initializing agent and environment''')
+	override void saveStateTrajectoryData(Agent agent) {
+		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
-
+	
 }

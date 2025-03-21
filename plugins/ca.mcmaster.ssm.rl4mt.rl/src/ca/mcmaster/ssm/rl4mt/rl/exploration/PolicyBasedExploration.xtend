@@ -4,6 +4,7 @@ import ca.mcmaster.ssm.rl4mt.rl.Action
 import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry
 import java.util.List
+import java.util.Map
 import java.util.Random
 import org.apache.log4j.Logger
 
@@ -15,22 +16,53 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	}
 
 	override Action chooseAction(Agent agent) {
-		debug('''Acting according to policy''')
-		val policyEntries = agent.policy.entries.filter[it.state == agent.currentState]
-		val probabilities = computeProbability(policyEntries)
-		val randomNum = new Random().nextDouble()
-		var cumulative = 0.0
+		debug('''Choosing action from the policy''')
+		val policyEntries = agent.policy.entries.filter[it.state == agent.currentState].toList
+		val probabilities = computeProbability3(policyEntries)
+
+		val policyEntry = getPolicyEntry(probabilities)
+		val action = policyEntry.action
+
+		return action
+	}
+
+	def PolicyEntry getPolicyEntry(Map<PolicyEntry, Double> probabilities) {
+		val random = new Random().nextDouble()
+
+		var cumulativeProbability = 0.0
 		var i = 0
 
-		while (i < probabilities.size && randomNum >= cumulative) {
-			cumulative += probabilities.get(i)
+		val iterator = probabilities.entrySet.iterator
+		while (iterator.hasNext && random >= cumulativeProbability) {
+			cumulativeProbability += iterator.next.value
 			i++
 		}
 
-		val chosenIndex = i - 1
-		val action = policyEntries.get(chosenIndex).action
+		return probabilities.keySet.get(i - 1)
+	}
 
-		return action
+	def List<Double> computeProbability2(List<PolicyEntry> policyEntries) {
+		val logits = policyEntries.map[it.theta]
+		val maxLogit = logits.max
+
+		val probabilities = logits.map[Math.exp(it - maxLogit)]
+		val sumExp = probabilities.fold(0.0)[sum, logit|sum + logit]
+
+		val normalizedProbabilities = probabilities.map[it / sumExp]
+
+		return normalizedProbabilities
+	}
+
+	def Map<PolicyEntry, Double> computeProbability3(List<PolicyEntry> policyEntries) {
+		val logits = policyEntries.map[it.theta]
+		val maxLogit = logits.max
+
+		val probabilities = newImmutableMap(policyEntries.map[it -> Math.exp(it.theta - maxLogit)])
+		val sumExp = probabilities.values.fold(0.0)[sum, logit|sum + logit]
+
+		val normalizedProbabilities = newImmutableMap(probabilities.entrySet.map[it.key -> it.value / sumExp])
+
+		return normalizedProbabilities
 	}
 
 	def List<Double> computeProbability(Iterable<PolicyEntry> policyEntries) {
@@ -75,7 +107,9 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			returns.add(0, G)
 		}
 
+		debug('''Updating Policy -- get actionProbs...''')
 		// get actionProbs 
+		// TODO this is very computation-heavy and will need to be cleaned up
 		val actionProbs = newArrayList()
 		for (var i = 0; i < stepsTaken.size; i++) {
 			val step = stepsTaken.get(i)
@@ -90,6 +124,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			actionProbs.add(actionProbPairs)
 		}
 
+		debug('''Updating Policy -- update policy...''')
 		// update policy
 		for (var i = 0; i < stepsTaken.size; i++) {
 			val step = stepsTaken.get(i)
@@ -110,14 +145,15 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		}
 	}
 
-	override void executeConcreteTermination(Agent agent) {
-		debug('''Saving state transition data''')
+	override void saveStateTrajectoryData(Agent agent) {
+		debug('''Saving state trajectory data in episode «currentEpisodeNumber»''')
 		updatePolicy(agent)
 		val episodeReward = agent.currentStateTrajectory.stepsTakenInEpisode.fold(0.0) [ reward, step |
 			reward + step.reward
 		]
-		info('''Episode Reward  «episodeReward»''')
-		debug('''TODO: Re-initializing agent and environment''')
+		info('''Episode reward: «episodeReward»''')
+
+		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
 }
