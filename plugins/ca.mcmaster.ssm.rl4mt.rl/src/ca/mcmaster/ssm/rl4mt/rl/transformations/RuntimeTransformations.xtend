@@ -33,7 +33,8 @@ class RuntimeTransformations {
 		this.manipulation = new SimpleModelManipulations(engine)
 
 		debug('''Initialize event-driven transformations''')
-		EventDrivenTransformation.forEngine(engine).addRules(rules).build
+		EventDrivenTransformation.forEngine(engine).addRules(rules)// .setConflictResolver(new PolicyBasedTransformationResolver)
+		.build
 		debug('''Successfully initialized event-driven transformations''')
 
 		debug('''Initialize exploration strategy''')
@@ -45,10 +46,15 @@ class RuntimeTransformations {
 		new EventDrivenTransformationRuleGroup(
 			agentInNonTerminatingStateRule,
 			agentInTerminatingStateRule
+			//agentMoveRightRule
 		)
 	}
 
 	var currentSteps = 0
+
+	//val agentMoveRightRule = createRule(agentInNonTerminatingState).name("AgentMoveRightRule").action [
+	//	print('''Will move right''')
+	//].build
 
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [

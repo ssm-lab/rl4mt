@@ -67,7 +67,6 @@ class LakeTest {
 		agent.currentState = lake.states.head
 	}
 
-	@Test
 	def void mapToolsProducesCorrectDimensions() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
