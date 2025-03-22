@@ -12,7 +12,7 @@ class LakeEnvironment extends LakeImpl {
 
 	override getNeighboringStates(State state) {
 		val tile = state as Tile
-		val neighbors = #[tile.navigateLeft, tile.navigateRight, tile.navigateUp, tile.navigateDown]
+		val neighbors = #[tile.navigateLeft, tile.navigateRight, tile.navigateUp, tile.navigateDown].filter[it | it !== null]
 
 		val list = new BasicEList<State>()
 		list.addAll(neighbors)

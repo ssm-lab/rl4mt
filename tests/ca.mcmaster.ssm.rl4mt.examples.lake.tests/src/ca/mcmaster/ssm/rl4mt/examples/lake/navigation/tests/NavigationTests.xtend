@@ -20,6 +20,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
+import static org.junit.Assert.assertTrue
+import static org.junit.Assert.assertNotNull
 
 class NavigationTests {
 	extension MapTools mapTools = new MapTools()
@@ -65,6 +67,66 @@ class NavigationTests {
 		agent.actions.filter[it instanceof MoveRightAction].head.execute(agent)
 
 		assertEquals(rightTile, agent.currentState)
+	}
+
+	@Test
+	def void neightborsTestInMiddleCell() {
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+
+		val tile11 = lake.states.findFirst[(it as Tile).x == 1 && (it as Tile).y == 1]
+		val tile11Neighbors = lake.getNeighboringStates(tile11)
+
+		assertEquals(4, tile11Neighbors.size)
+		
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 0])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 2])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 1])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 2 && (it as Tile).y == 1])
+	}
+	
+	@Test
+	def void neightborsTestInHorizontalEdgeCell() {
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+
+		val tile11 = lake.states.findFirst[(it as Tile).x == 1 && (it as Tile).y == 0]
+		val tile11Neighbors = lake.getNeighboringStates(tile11)
+
+		assertEquals(3, tile11Neighbors.size)
+		
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 2 && (it as Tile).y == 0])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 1])
+	}
+	
+	@Test
+	def void neightborsTestInVerticalEdgeCell() {
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+
+		val tile11 = lake.states.findFirst[(it as Tile).x == 0 && (it as Tile).y == 1]
+		val tile11Neighbors = lake.getNeighboringStates(tile11)
+
+		assertEquals(3, tile11Neighbors.size)
+		
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 2])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 1])
+	}
+	
+	@Test
+	def void neightborsTestInCornerCell() {
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+
+		val tile11 = lake.states.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0]
+		val tile11Neighbors = lake.getNeighboringStates(tile11)
+
+		assertEquals(2, tile11Neighbors.size)
+		
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 1])
+		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 0])
 	}
 
 	@Test

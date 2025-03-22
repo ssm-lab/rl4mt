@@ -3,6 +3,7 @@ package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import java.util.List
+import ca.mcmaster.ssm.rl4mt.examples.lake.environment.LakeEnvironment
 
 class MapTools {
 	extension LakeFactory lakeFactory = LakeFactory.eINSTANCE
@@ -70,7 +71,8 @@ class MapTools {
 	val holeCoordinates = holeCoordinates12
 		
 	def generateMap() {
-		val lake = createLake
+		//val lake = createLake
+		val lake = new LakeEnvironment()
 
 		for (var x = 0; x < size; x++) {
 			for (var y = 0; y < size; y++) {
