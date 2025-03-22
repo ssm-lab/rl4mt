@@ -25,8 +25,8 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val MAX_EPISODES = 4
-	val MAX_STEPS = 5
+	val MAX_EPISODES = 10000
+	val MAX_STEPS = 200
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 
 	Resource resource

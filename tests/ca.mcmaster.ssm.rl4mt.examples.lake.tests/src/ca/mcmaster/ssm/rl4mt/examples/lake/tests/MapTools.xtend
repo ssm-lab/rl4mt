@@ -9,36 +9,66 @@ class MapTools {
 
 	val size = 12
 
-	val List<List<Integer>> holeCoordinates = #[
-		#[0, 4],
-		#[0, 5],
-		#[1, 4],
-		#[1, 5],
+	val List<List<Integer>> holeCoordinates12 = #[
+		#[4, 0],
+		#[5, 0],
+		#[4, 1],
+		#[5, 1],
+		#[7, 1],
+		#[8, 1],
+		#[9, 1],
+		#[11, 1],
+		#[7, 2],
+		#[0, 3],
+		#[7, 3],
+		#[4, 4],
+		#[9, 4],
+		#[5, 5],
+		#[3, 6],
+		#[4, 6],
+		#[5, 6],
+		#[7, 6],
 		#[1, 7],
-		#[1, 8],
+		#[3, 7],
+		#[3, 8],
 		#[1, 9],
-		#[1, 11],
+		#[4, 9],
+		#[6, 9],
+		#[1, 10],
+		#[4, 10],
+		#[10, 11]
+	]
+	
+	val List<List<Integer>> holeCoordinates8 = #[
+		#[0, 5],
+		#[0, 6],
+		#[7, 5],
+		#[1, 0],
+		#[1, 7],
+		#[2, 0],
 		#[2, 7],
 		#[3, 0],
-		#[3, 7],
-		#[4, 4],
-		#[4, 9],
-		#[5, 5],
-		#[6, 3],
-		#[6, 4],
-		#[6, 5],
 		#[6, 7],
-		#[7, 1],
-		#[7, 3],
-		#[8, 3],
-		#[9, 1],
-		#[9, 4],
-		#[9, 6],
-		#[10, 1],
-		#[10, 4],
-		#[11, 10]
+		#[4, 1],
+		#[4, 3],
+		#[5, 4],
+		#[6, 5]
 	]
-
+	
+	val List<List<Integer>> holeCoordinates4EZ = #[
+		#[3, 0],
+		#[1, 2],
+		#[1, 3]
+	]
+	
+	val List<List<Integer>> holeCoordinates4EXPERT = #[
+		#[2, 0],
+		#[2, 2],
+		#[2, 3]
+	]
+	
+	val holeCoordinates = holeCoordinates12
+		
 	def generateMap() {
 		val lake = createLake
 
@@ -58,11 +88,13 @@ class MapTools {
 					// create hole
 					tile = createHoleTile
 					tile.terminating = true
-					tile.reward = -10.0
+					tile.reward = 0.0
 				} else {
 					// create frozen
 					tile = createFrozenTile
 					tile.terminating = false
+					tile.reward = 0.0
+					/* 
 					if (x > 2 || y > 2) {
 						tile.reward = 5.0
 					} else if (x > 4 || y > 4) {
@@ -70,13 +102,15 @@ class MapTools {
 					} else if (x > 6 || y > 6) {
 						tile.reward = 15.0
 					}
+					* 
+					*/
 				}
 				tile.x = x
 				tile.y = y
 				lake.states.add(tile)
 			}
 		}
-
+		lake.size = this.size
 		return lake
 	}
 

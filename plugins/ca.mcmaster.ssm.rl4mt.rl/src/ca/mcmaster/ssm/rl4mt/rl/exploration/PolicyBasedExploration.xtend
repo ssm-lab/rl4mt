@@ -73,7 +73,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		val logits = policyEntries.map[it.theta]
 		val maxLogit = logits.max
 
-		val probabilities = logits.map[Math.exp(it - maxLogit)]
+		val probabilities = logits.map[Math.exp(it)]
 		val sumExp = probabilities.fold(0.0)[sum, logit|sum + logit]
 
 		val normalizedProbabilities = probabilities.map[it / sumExp]
@@ -85,7 +85,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		val logits = policyEntries.map[it.theta]
 		val maxLogit = logits.max
 
-		val probabilities = newImmutableMap(policyEntries.map[it -> Math.exp(it.theta - maxLogit)])
+		val probabilities = newImmutableMap(policyEntries.map[it -> Math.exp(it.theta)])
 		val sumExp = probabilities.values.fold(0.0)[sum, logit|sum + logit]
 
 		val normalizedProbabilities = newImmutableMap(probabilities.entrySet.map[it.key -> it.value / sumExp])
