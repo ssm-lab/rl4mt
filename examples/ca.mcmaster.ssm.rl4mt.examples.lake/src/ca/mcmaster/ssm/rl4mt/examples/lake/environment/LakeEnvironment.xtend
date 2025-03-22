@@ -1,6 +1,5 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.environment
 
-import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.Direction
 import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import ca.mcmaster.ssm.rl4mt.lake.lake.impl.LakeImpl
@@ -17,17 +16,18 @@ class LakeEnvironment extends LakeImpl {
 		val policy = this.agent.policy
 		val tile = state as Tile
 
-		val neighboringStatesPolicyEntries = #[tile.navigate(Direction.LEFT), tile.navigate(Direction.RIGHT),
-			tile.navigate(Direction.UP), tile.navigate(Direction.DOWN)].filter [ it |
-			it !== null
+		val neighbors = this.states.filter[(it as Tile).neighborTileOf(tile)]
+
+		val policyEntriesOfInterest = policy.entries.filter [
+			neighbors.contains(it.state)
+		].filter [
+			it.navigatesToState(state)
 		]
 
-		val list = new BasicEList<State>()
-		list.addAll(neighboringStatesPolicyEntries)
+		val list = new BasicEList<PolicyEntry>()
+		list.addAll(policyEntriesOfInterest)
 
-		return null
-
-	// TODO: this should return (state, action) pairs that lead to the advised state!
+		return list
 	}
 
 }

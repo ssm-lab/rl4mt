@@ -1,14 +1,16 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
+import ca.mcmaster.ssm.rl4mt.examples.lake.environment.LakeEnvironment
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import java.util.List
-import ca.mcmaster.ssm.rl4mt.examples.lake.environment.LakeEnvironment
 
 class MapTools {
 	extension LakeFactory lakeFactory = LakeFactory.eINSTANCE
 
 	val size = 12
+
+	val List<List<Integer>> holeCoordinates3 = #[]
 
 	val List<List<Integer>> holeCoordinates12 = #[
 		#[4, 0],
@@ -39,7 +41,7 @@ class MapTools {
 		#[4, 10],
 		#[10, 11]
 	]
-	
+
 	val List<List<Integer>> holeCoordinates8 = #[
 		#[0, 5],
 		#[0, 6],
@@ -55,23 +57,23 @@ class MapTools {
 		#[5, 4],
 		#[6, 5]
 	]
-	
+
 	val List<List<Integer>> holeCoordinates4EZ = #[
 		#[3, 0],
 		#[1, 2],
 		#[1, 3]
 	]
-	
+
 	val List<List<Integer>> holeCoordinates4EXPERT = #[
 		#[2, 0],
 		#[2, 2],
 		#[2, 3]
 	]
-	
+
 	val holeCoordinates = holeCoordinates12
-		
+
 	def generateMap() {
-		//val lake = createLake
+		// val lake = createLake
 		val lake = new LakeEnvironment()
 
 		for (var x = 0; x < size; x++) {
@@ -96,16 +98,16 @@ class MapTools {
 					tile = createFrozenTile
 					tile.terminating = false
 					tile.reward = 0.0
-					/* 
-					if (x > 2 || y > 2) {
-						tile.reward = 5.0
-					} else if (x > 4 || y > 4) {
-						tile.reward = 10.0
-					} else if (x > 6 || y > 6) {
-						tile.reward = 15.0
-					}
-					* 
-					*/
+				/* 
+				 * if (x > 2 || y > 2) {
+				 * 	tile.reward = 5.0
+				 * } else if (x > 4 || y > 4) {
+				 * 	tile.reward = 10.0
+				 * } else if (x > 6 || y > 6) {
+				 * 	tile.reward = 15.0
+				 * }
+				 * 
+				 */
 				}
 				tile.x = x
 				tile.y = y

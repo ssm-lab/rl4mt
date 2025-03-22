@@ -8,6 +8,12 @@
   <foreignModel>lake.ecore</foreignModel>
   <genPackages prefix="Lake" basePackage="ca.mcmaster.ssm.rl4mt.lake" disposableProviderFactory="true"
       ecorePackage="lake.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="lake.ecore#//Direction">
+      <genEnumLiterals ecoreEnumLiteral="lake.ecore#//Direction/LEFT"/>
+      <genEnumLiterals ecoreEnumLiteral="lake.ecore#//Direction/RIGHT"/>
+      <genEnumLiterals ecoreEnumLiteral="lake.ecore#//Direction/UP"/>
+      <genEnumLiterals ecoreEnumLiteral="lake.ecore#//Direction/DOWN"/>
+    </genEnums>
     <genClasses ecoreClass="lake.ecore#//Lake">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute lake.ecore#//Lake/size"/>
     </genClasses>
@@ -20,7 +26,9 @@
     <genClasses ecoreClass="lake.ecore#//StartTile"/>
     <genClasses ecoreClass="lake.ecore#//HoleTile"/>
     <genClasses ecoreClass="lake.ecore#//Truck"/>
-    <genClasses ecoreClass="lake.ecore#//Move"/>
+    <genClasses ecoreClass="lake.ecore#//Move">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute lake.ecore#//Move/direction"/>
+    </genClasses>
     <genClasses ecoreClass="lake.ecore#//MoveLeft"/>
     <genClasses image="false" ecoreClass="lake.ecore#//MoveRight"/>
     <genClasses ecoreClass="lake.ecore#//MoveUp"/>

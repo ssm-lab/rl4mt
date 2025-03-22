@@ -13,9 +13,17 @@
   <eClassifiers xsi:type="ecore:EClass" name="StartTile" eSuperTypes="#//FrozenTile"/>
   <eClassifiers xsi:type="ecore:EClass" name="HoleTile" eSuperTypes="#//Tile"/>
   <eClassifiers xsi:type="ecore:EClass" name="Truck" eSuperTypes="../../ca.mcmaster.ssm.rl4mt.metamodel/models/rl.ecore#//Agent"/>
-  <eClassifiers xsi:type="ecore:EClass" name="Move" abstract="true" eSuperTypes="../../ca.mcmaster.ssm.rl4mt.metamodel/models/rl.ecore#//Action"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Move" abstract="true" eSuperTypes="../../ca.mcmaster.ssm.rl4mt.metamodel/models/rl.ecore#//Action">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="direction" eType="#//Direction"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="MoveLeft" abstract="true" eSuperTypes="#//Move"/>
   <eClassifiers xsi:type="ecore:EClass" name="MoveRight" abstract="true" eSuperTypes="#//Move"/>
   <eClassifiers xsi:type="ecore:EClass" name="MoveUp" abstract="true" eSuperTypes="#//Move"/>
   <eClassifiers xsi:type="ecore:EClass" name="MoveDown" abstract="true" eSuperTypes="#//Move"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="Direction">
+    <eLiterals name="LEFT"/>
+    <eLiterals name="RIGHT" value="1"/>
+    <eLiterals name="UP" value="3"/>
+    <eLiterals name="DOWN" value="2"/>
+  </eClassifiers>
 </ecore:EPackage>

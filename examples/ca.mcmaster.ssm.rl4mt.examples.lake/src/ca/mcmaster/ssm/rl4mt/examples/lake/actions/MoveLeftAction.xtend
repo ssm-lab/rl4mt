@@ -1,7 +1,7 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.actions
 
-import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.Direction
 import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
+import ca.mcmaster.ssm.rl4mt.lake.lake.Direction
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import ca.mcmaster.ssm.rl4mt.lake.lake.impl.MoveLeftImpl
@@ -12,6 +12,10 @@ class MoveLeftAction extends MoveLeftImpl {
 	extension Logger logger = Logger.getLogger(MoveLeftAction)
 	extension StateNavigation stateNavigation
 
+	new() {
+		this.direction = Direction.LEFT
+	}
+
 	override execute(Agent agent) {
 		val lake = (agent.eContainer as Lake)
 		val tile = (agent.currentState as Tile)
@@ -21,7 +25,7 @@ class MoveLeftAction extends MoveLeftImpl {
 		val previousState = agent.currentState
 
 		debug('''Agent is moving left from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		var newState = tile.navigate(Direction.LEFT)
+		var newState = tile.navigate(this.direction)
 
 		if (newState === null) {
 			newState = agent.currentState

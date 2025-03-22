@@ -1,16 +1,20 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.actions
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
+import ca.mcmaster.ssm.rl4mt.lake.lake.Direction
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import ca.mcmaster.ssm.rl4mt.lake.lake.impl.MoveDownImpl
 import ca.mcmaster.ssm.rl4mt.rl.Agent
 import org.apache.log4j.Logger
-import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.Direction
 
 class MoveDownAction extends MoveDownImpl {
 	extension Logger logger = Logger.getLogger(MoveDownAction)
 	extension StateNavigation stateNavigation
+
+	new() {
+		this.direction = Direction.DOWN
+	}
 
 	override execute(Agent agent) {
 		val lake = (agent.eContainer as Lake)
@@ -21,7 +25,7 @@ class MoveDownAction extends MoveDownImpl {
 		val previousState = agent.currentState
 
 		debug('''Agent is moving down from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		var newState = tile.navigate(Direction.DOWN)
+		var newState = tile.navigate(this.direction)
 
 		if (newState === null) {
 			newState = agent.currentState

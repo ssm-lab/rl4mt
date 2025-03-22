@@ -4,9 +4,13 @@ import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveDownAction
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.MoveRightAction
 import ca.mcmaster.ssm.rl4mt.examples.lake.tests.MapTools
+import ca.mcmaster.ssm.rl4mt.lake.lake.Direction
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
+import ca.mcmaster.ssm.rl4mt.lake.lake.Move
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
+import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import java.util.Collections
 import org.apache.log4j.Level
 import org.apache.log4j.Logger
@@ -20,11 +24,14 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
-import static org.junit.Assert.assertTrue
 import static org.junit.Assert.assertNotNull
 
 class NavigationTests {
 	extension MapTools mapTools = new MapTools()
+
+	val MAX_EPISODES = 10000
+	val MAX_STEPS = 200
+	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 
 	Resource resource
 	Lake lake
@@ -70,63 +77,147 @@ class NavigationTests {
 	}
 
 	@Test
-	def void neightborsTestInMiddleCell() {
+	def void testPolicyEntriesForMiddleCell() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
+
+		val actions = new ActionFactory().allActions(agent)
+
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
 
 		val tile11 = lake.states.findFirst[(it as Tile).x == 1 && (it as Tile).y == 1]
-		val tile11Neighbors = lake.getNeighboringStates(tile11)
+		val policyEntriesOfInterest = lake.getNeighboringStatesPolicyEntries(tile11)
 
-		assertEquals(4, tile11Neighbors.size)
-		
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 0])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 2])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 1])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 2 && (it as Tile).y == 1])
+		assertEquals(4, policyEntriesOfInterest.size)
+
+		assertNotNull(policyEntriesOfInterest.findFirst [
+			((it.state as Tile).x == 1 && (it.state as Tile).y == 0) &&
+				(it.action as Move).direction.equals(Direction.DOWN)
+		])
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 1 && (it.state as Tile).y == 2) &&
+					(it.action as Move).direction.equals(Direction.UP)
+			]
+		)
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 0 && (it.state as Tile).y == 1) &&
+					(it.action as Move).direction.equals(Direction.RIGHT)
+			]
+		)
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 2 && (it.state as Tile).y == 1) &&
+					(it.action as Move).direction.equals(Direction.LEFT)
+			]
+		)
 	}
-	
+
 	@Test
-	def void neightborsTestInHorizontalEdgeCell() {
+	def void testPolicyEntriesForHorizontalEdgeCell() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
+
+		val actions = new ActionFactory().allActions(agent)
+
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
 
 		val tile11 = lake.states.findFirst[(it as Tile).x == 1 && (it as Tile).y == 0]
-		val tile11Neighbors = lake.getNeighboringStates(tile11)
+		val policyEntriesOfInterest = lake.getNeighboringStatesPolicyEntries(tile11)
 
-		assertEquals(3, tile11Neighbors.size)
-		
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 2 && (it as Tile).y == 0])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 1])
+		assertEquals(3, policyEntriesOfInterest.size)
+
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 1 && (it.state as Tile).y == 1) &&
+					(it.action as Move).direction.equals(Direction.UP)
+			]
+		)
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 0 && (it.state as Tile).y == 0) &&
+					(it.action as Move).direction.equals(Direction.RIGHT)
+			]
+		)
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 2 && (it.state as Tile).y == 0) &&
+					(it.action as Move).direction.equals(Direction.LEFT)
+			]
+		)
 	}
-	
+
 	@Test
-	def void neightborsTestInVerticalEdgeCell() {
+	def void testPolicyEntriesForVerticalEdgeCell() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
+
+		val actions = new ActionFactory().allActions(agent)
+
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
 
 		val tile11 = lake.states.findFirst[(it as Tile).x == 0 && (it as Tile).y == 1]
-		val tile11Neighbors = lake.getNeighboringStates(tile11)
+		val policyEntriesOfInterest = lake.getNeighboringStatesPolicyEntries(tile11)
 
-		assertEquals(3, tile11Neighbors.size)
-		
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 2])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 1])
+		assertEquals(3, policyEntriesOfInterest.size)
+
+		assertNotNull(policyEntriesOfInterest.findFirst [
+			((it.state as Tile).x == 0 && (it.state as Tile).y == 0) &&
+				(it.action as Move).direction.equals(Direction.DOWN)
+		])
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 0 && (it.state as Tile).y == 2) &&
+					(it.action as Move).direction.equals(Direction.UP)
+			]
+		)
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 1 && (it.state as Tile).y == 1) &&
+					(it.action as Move).direction.equals(Direction.LEFT)
+			]
+		)
 	}
-	
+
 	@Test
-	def void neightborsTestInCornerCell() {
+	def void testPolicyEntriesForCornerCell() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
 
-		val tile11 = lake.states.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0]
-		val tile11Neighbors = lake.getNeighboringStates(tile11)
+		val actions = new ActionFactory().allActions(agent)
 
-		assertEquals(2, tile11Neighbors.size)
-		
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 0 && (it as Tile).y == 1])
-		assertNotNull(tile11Neighbors.findFirst[(it as Tile).x == 1 && (it as Tile).y == 0])
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
+
+		val tile11 = lake.states.findFirst[(it as Tile).x == 0 && (it as Tile).y == 0]
+		val policyEntriesOfInterest = lake.getNeighboringStatesPolicyEntries(tile11)
+
+		assertEquals(2, policyEntriesOfInterest.size)
+
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 0 && (it.state as Tile).y == 1) &&
+					(it.action as Move).direction.equals(Direction.UP)
+			]
+		)
+		assertNotNull(
+			policyEntriesOfInterest.findFirst [
+				((it.state as Tile).x == 1 && (it.state as Tile).y == 0) &&
+					(it.action as Move).direction.equals(Direction.LEFT)
+			]
+		)
 	}
 
 	@Test
@@ -145,5 +236,4 @@ class NavigationTests {
 
 		assertEquals(downTile, agent.currentState)
 	}
-
 }
