@@ -10,8 +10,8 @@
     <genClasses ecoreClass="rl.ecore#//Environment">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/agent"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference rl.ecore#//Environment/states"/>
-      <genOperations ecoreOperation="rl.ecore#//Environment/getNeighboringStates">
-        <genParameters ecoreParameter="rl.ecore#//Environment/getNeighboringStates/state"/>
+      <genOperations ecoreOperation="rl.ecore#//Environment/getNeighboringStatesPolicyEntries">
+        <genParameters ecoreParameter="rl.ecore#//Environment/getNeighboringStatesPolicyEntries/state"/>
       </genOperations>
     </genClasses>
     <genClasses image="false" ecoreClass="rl.ecore#//State">

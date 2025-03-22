@@ -1,5 +1,6 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.actions
 
+import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.Direction
 import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
@@ -20,7 +21,7 @@ class MoveRightAction extends MoveRightImpl {
 		val previousState = agent.currentState
 
 		debug('''Agent is moving right from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		var newState = tile.navigateRight
+		var newState = tile.navigate(Direction.RIGHT)
 
 		if (newState === null) {
 			newState = agent.currentState

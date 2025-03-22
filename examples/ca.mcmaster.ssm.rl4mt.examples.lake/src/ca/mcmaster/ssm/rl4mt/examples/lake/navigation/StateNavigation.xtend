@@ -11,20 +11,13 @@ class StateNavigation {
 		this.environment = environment
 	}
 
-	def navigateLeft(Tile tile) {
-		return states.findFirst[(it as Tile).x == tile.x - 1 && (it as Tile).y == tile.y]
+	def navigate(Tile tile, Direction direction) {
+		switch direction {
+			case Direction.LEFT: return states.findFirst[(it as Tile).x == tile.x - 1 && (it as Tile).y == tile.y]
+			case Direction.RIGHT: return states.findFirst[(it as Tile).x == tile.x + 1 && (it as Tile).y == tile.y]
+			case Direction.UP: return states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y - 1]
+			case Direction.DOWN: return states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y + 1]
+			default: throw new IllegalArgumentException("Illegal direction")
+		}
 	}
-
-	def navigateRight(Tile tile) {
-		return states.findFirst[(it as Tile).x == tile.x + 1 && (it as Tile).y == tile.y]
-	}
-
-	def navigateUp(Tile tile) {
-		return states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y - 1]
-	}
-
-	def navigateDown(Tile tile) {
-		return states.findFirst[(it as Tile).x == tile.x && (it as Tile).y == tile.y + 1]
-	}
-
 }

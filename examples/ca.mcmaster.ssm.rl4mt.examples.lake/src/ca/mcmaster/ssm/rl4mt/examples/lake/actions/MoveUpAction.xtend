@@ -1,5 +1,6 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.actions
 
+import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.Direction
 import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
@@ -20,7 +21,7 @@ class MoveUpAction extends MoveUpImpl {
 		val previousState = agent.currentState
 
 		debug('''Agent is moving up from tile («(previousState as Tile).x», «(previousState as Tile).y»).''')
-		var newState = tile.navigateUp
+		var newState = tile.navigate(Direction.UP)
 
 		if (newState === null) {
 			newState = agent.currentState
