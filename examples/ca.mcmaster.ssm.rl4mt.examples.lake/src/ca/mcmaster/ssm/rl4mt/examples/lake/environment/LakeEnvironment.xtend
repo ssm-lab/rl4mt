@@ -1,13 +1,23 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.environment
 
+import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import ca.mcmaster.ssm.rl4mt.lake.lake.impl.LakeImpl
 import ca.mcmaster.ssm.rl4mt.rl.State
+import org.eclipse.emf.common.util.BasicEList
 
-class LakeEnvironment extends LakeImpl{
-	
+class LakeEnvironment extends LakeImpl {
+
+	extension StateNavigation = new StateNavigation(this)
+
 	override getNeighboringStates(State state) {
-		return this.states // TODO istvan 
+		val tile = state as Tile
+		val neighbors = #[tile.navigateLeft, tile.navigateRight, tile.navigateUp, tile.navigateDown]
+
+		val list = new BasicEList<State>()
+		list.addAll(neighbors)
+
+		return list
 	}
-	
+
 }
