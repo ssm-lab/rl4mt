@@ -8,11 +8,11 @@ class ActionFactory {
 
 	def List<Action> allActions(Agent agent) {
 		val moveLeftAction = new MoveLeftAction
+		val moveDownAction = new MoveDownAction
 		val moveRightAction = new MoveRightAction
 		val moveUpAction = new MoveUpAction
-		val moveDownAction = new MoveDownAction
 
-		val List<Action> allActions = #[moveLeftAction, moveRightAction, moveUpAction, moveDownAction]
+		val List<Action> allActions = #[moveLeftAction, moveDownAction, moveRightAction, moveUpAction]
 
 		agent.actions.addAll(allActions)
 

@@ -93,6 +93,11 @@ class AdviceTests {
 
 	}
 	
+	@Test
+	def void testIllegalOpinionParameters() {
+		
+	}
+	
 	
 
 }

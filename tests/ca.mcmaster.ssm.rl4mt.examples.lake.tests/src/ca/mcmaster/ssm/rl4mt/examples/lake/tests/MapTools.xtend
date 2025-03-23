@@ -58,10 +58,12 @@ class MapTools {
 		#[6, 5]
 	]
 
+	// this is from running example figure
 	val List<List<Integer>> holeCoordinates4EZ = #[
-		#[3, 0],
-		#[1, 2],
-		#[1, 3]
+		#[1, 1],
+		#[3, 1],
+		#[3, 2], 
+		#[0, 3]
 	]
 
 	val List<List<Integer>> holeCoordinates4EXPERT = #[

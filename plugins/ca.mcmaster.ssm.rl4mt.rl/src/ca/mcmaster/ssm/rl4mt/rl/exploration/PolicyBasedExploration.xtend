@@ -11,6 +11,8 @@ import java.util.Map
 import java.util.Random
 import org.apache.log4j.Logger
 import org.eclipse.emf.ecore.util.EcoreUtil
+import ca.mcmaster.ssm.rl4mt.rl.policy.PolicyTools
+import ca.mcmaster.ssm.rl4mt.rl.Environment
 
 class PolicyBasedExploration extends ExplorationStrategy {
 	val ALPHA = 0.01
@@ -18,6 +20,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	val DEFAULT_THETA = 0.0
 
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
+	extension PolicyTools policyTools = new PolicyTools()
 
 	new(int maxEpisodes, int maxSteps) {
 		super(maxEpisodes, maxSteps)
@@ -42,11 +45,15 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			throw new IllegalStateException("Incorrect policy dimensions")
 		}
 	}
+	
+	def void printPolicyProbabilities(Environment environment){
+		policyTools.printPolicyProbabilities(environment.agent)
+	}
 
 	override Action chooseAction(Agent agent) {
 		debug('''Choosing action from the policy''')
 		val policyEntries = agent.policy.entries.filter[it.state == agent.currentState].toList
-		val probabilities = computeProbability3(policyEntries)
+		val probabilities = computeProbability(policyEntries)
 
 		val policyEntry = getPolicyEntry(probabilities)
 		val action = policyEntry.action
@@ -71,7 +78,6 @@ class PolicyBasedExploration extends ExplorationStrategy {
 
 	def List<Double> computeProbability2(List<PolicyEntry> policyEntries) {
 		val logits = policyEntries.map[it.theta]
-		val maxLogit = logits.max
 
 		val probabilities = logits.map[Math.exp(it)]
 		val sumExp = probabilities.fold(0.0)[sum, logit|sum + logit]
@@ -81,22 +87,10 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		return normalizedProbabilities
 	}
 
-	def Map<PolicyEntry, Double> computeProbability3(List<PolicyEntry> policyEntries) {
-		val logits = policyEntries.map[it.theta]
-		val maxLogit = logits.max
-
-		val probabilities = newImmutableMap(policyEntries.map[it -> Math.exp(it.theta)])
-		val sumExp = probabilities.values.fold(0.0)[sum, logit|sum + logit]
-
-		val normalizedProbabilities = newImmutableMap(probabilities.entrySet.map[it.key -> it.value / sumExp])
-
-		return normalizedProbabilities
-	}
-
 	def void updatePolicy(Agent agent) {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
 		debug('''Updating Policy...''')
-		
+
 		val policySnapshot = EcoreUtil.copy(agent.policy)
 
 		// calculate return
