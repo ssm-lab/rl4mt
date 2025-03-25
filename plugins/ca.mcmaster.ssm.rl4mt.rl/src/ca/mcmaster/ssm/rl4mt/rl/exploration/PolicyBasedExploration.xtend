@@ -61,7 +61,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		return action
 	}
 
-	def PolicyEntry getPolicyEntry(Map<PolicyEntry, Double> probabilities) {
+	def PolicyEntry getPolicyEntry(Map<PolicyEntry, Double> probabilities) {		
 		val random = new Random().nextDouble()
 
 		var cumulativeProbability = 0.0
