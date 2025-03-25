@@ -32,7 +32,7 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val MAX_EPISODES = 40000
+	val MAX_EPISODES = 20000
 	val MAX_STEPS = 1000
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
@@ -114,6 +114,7 @@ class LakeTest {
 		agent.currentState = lake.states.head
 	}
 	
+	@Test
 	def void advisedPolicyBasedWalkHolesAndGoal() {
 		info("Starting advised policy-based walk advising about holes and goal")
 		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
@@ -153,13 +154,13 @@ class LakeTest {
 
 			// debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
 			// 4 AGENT STARTS EXPLORATION
-			debug('''Agent starts on tile (0, 0).''')
+			//debug('''Agent starts on tile (0, 0).''')
 			agent.currentState = lake.states.head
 		}
 		info('''DONE RUNNING EXPERIMENTS''')
 
 	}
-	@Test
+	
 	def void advisedPolicyBasedWalkHuman5Percent() {
 		info("Starting advised policy-based walk advising about 5% of tiles")
 		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
@@ -200,7 +201,7 @@ class LakeTest {
 			// debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
 			lake.shapePolicy(opinionListHuman5)
 
-			// debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
 			// 4 AGENT STARTS EXPLORATION
 			debug('''Agent starts on tile (0, 0).''')
 			agent.currentState = lake.states.head

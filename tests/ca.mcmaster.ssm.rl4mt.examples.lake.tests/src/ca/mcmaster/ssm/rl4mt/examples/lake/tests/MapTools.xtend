@@ -89,7 +89,7 @@ class MapTools {
 					// create goal
 					tile = createGoalTile
 					tile.terminating = true
-					tile.reward = 100.0
+					tile.reward = 1.0
 				} else if (holeCoordinates.contains(#[x, y])) {
 					// create hole
 					tile = createHoleTile

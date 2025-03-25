@@ -143,5 +143,5 @@
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="8"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="9"/>
   <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:FrozenTile" x="11" y="10"/>
-  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:GoalTile" reward="100.0" terminating="true" x="11" y="11"/>
+  <states xsi:type="ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:GoalTile" reward="1.0" terminating="true" x="11" y="11"/>
 </ca.mcmaster.ssm.rl4mt.examples.lake.metamodel:Lake>
