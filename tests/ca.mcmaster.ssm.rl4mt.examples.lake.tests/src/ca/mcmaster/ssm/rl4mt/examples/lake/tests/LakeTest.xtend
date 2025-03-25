@@ -25,23 +25,24 @@ import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
+import ca.mcmaster.ssm.rl4mt.lake.lake.HoleTile
 
 class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val MAX_EPISODES = 10000
-	val MAX_STEPS = 800
+	val MAX_EPISODES = 40000
+	val MAX_STEPS = 1000
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
-	val opinionTools = new OpinionTools()
+	extension OpinionTools opinionTools = new OpinionTools()
 
 	Resource resource
 	Lake lake
 
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.DEBUG)
+		Logger.getRootLogger().setLevel(Level.INFO)
 
 		lake = generateMap
 		createResource(lake)
@@ -112,47 +113,99 @@ class LakeTest {
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
 	}
+	
+	def void advisedPolicyBasedWalkHolesAndGoal() {
+		info("Starting advised policy-based walk advising about holes and goal")
+		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
 
+		for (uncertainty : uncertaintyList) {
+			info('''========================================================''')
+			info('''RUNNING EXPERIMENT AT U= «uncertainty» FOR «MAX_EPISODES» EPISODES''')
+			// 1 SET UP RL AGENT
+			val agent = LakeFactory.eINSTANCE.createTruck
+			lake.agent = agent
+
+			val policy = rlFactory.eINSTANCE.createPolicy
+			agent.policy = policy
+
+			val actions = new ActionFactory().allActions(agent)
+
+			explorationStrategy.initializePolicy(policy, actions, lake.states)
+
+			val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
+			agent.currentStateTrajectory = stateTrajectoryData
+
+			// 2 SET UP COMPILE ADVICE 2 OPINIONS
+			// create advice
+			val holeStates = lake.states.filter[state|state instanceof HoleTile]
+			val holeAdvice = holeStates.map[state|new Advice(state, -2)].toList
+
+			val goalState = lake.states.last
+			val goalAdvice = new Advice(goalState, 2)
+			val adviceListHolesAndGoal = (holeAdvice + #[goalAdvice]).toList
+
+			// compile advice into opinions
+			val opinionListHolesAndGoal = adviceListHolesAndGoal.compileAllAdviceToOpinions(uncertainty, lake)
+
+			// 3 SHAPE POLICY
+			// debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			lake.shapePolicy(opinionListHolesAndGoal)
+
+			// debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			// 4 AGENT STARTS EXPLORATION
+			debug('''Agent starts on tile (0, 0).''')
+			agent.currentState = lake.states.head
+		}
+		info('''DONE RUNNING EXPERIMENTS''')
+
+	}
 	@Test
-	def void advisedPolicyBasedWalk() {
-		debug("Starting advised policy-based walk")
+	def void advisedPolicyBasedWalkHuman5Percent() {
+		info("Starting advised policy-based walk advising about 5% of tiles")
+		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
 
-		val agent = LakeFactory.eINSTANCE.createTruck
-		lake.agent = agent
+		for (uncertainty : uncertaintyList) {
+			info('''========================================================''')
+			info('''RUNNING EXPERIMENT AT U= «uncertainty» FOR «MAX_EPISODES» EPISODES''')
+			// 1 SET UP RL AGENT
+			val agent = LakeFactory.eINSTANCE.createTruck
+			lake.agent = agent
 
-		val policy = rlFactory.eINSTANCE.createPolicy
-		agent.policy = policy
+			val policy = rlFactory.eINSTANCE.createPolicy
+			agent.policy = policy
 
-		val actions = new ActionFactory().allActions(agent)
+			val actions = new ActionFactory().allActions(agent)
 
-		explorationStrategy.initializePolicy(policy, actions, lake.states)
+			explorationStrategy.initializePolicy(policy, actions, lake.states)
 
-		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
-		agent.currentStateTrajectory = stateTrajectoryData
+			val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
+			agent.currentStateTrajectory = stateTrajectoryData
 
-		// OPINION STUFF
-		val terminatingStates = lake.states.filter[state|state.isTerminating]
+			// 2 SET UP COMPILE ADVICE 2 OPINIONS
+			// create advice
+			val advice1 = new Advice(lake.states.findFirst[state | (state as Tile).x == 4 && (state as Tile).y == 1], -2)
+			val advice2 = new Advice(lake.states.findFirst[state | (state as Tile).x == 7 && (state as Tile).y == 3], -2)
+			val advice3 = new Advice(lake.states.findFirst[state | (state as Tile).x == 4 && (state as Tile).y == 4], -2)
+			val advice4 = new Advice(lake.states.findFirst[state | (state as Tile).x == 5 && (state as Tile).y == 5], -2)
+			val advice5 = new Advice(lake.states.findFirst[state | (state as Tile).x == 7 && (state as Tile).y == 6], -2)
+			val advice6 = new Advice(lake.states.findFirst[state | (state as Tile).x == 11 && (state as Tile).y == 10], -2)
+			val advice7 = new Advice(lake.states.findFirst[state | (state as Tile).x == 11 && (state as Tile).y == 11], 2)
+			
+			val adviceListHuman5 = (#[advice1] + #[advice2] + #[advice3] + #[advice4] + #[advice5] + #[advice6] + #[advice7]).toList
+			
+			// compile advice into opinions
+			val opinionListHuman5 = adviceListHuman5.compileAllAdviceToOpinions(uncertainty, lake)
 
-		val baseAdvice = terminatingStates.map[state|new Advice(state, -2)].toList
+			// 3 SHAPE POLICY
+			// debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			lake.shapePolicy(opinionListHuman5)
 
-		val goalState = lake.states.last
-		val goalAdvice = new Advice(goalState, 2)
-
-		val adviceList = (baseAdvice + #[goalAdvice]).toList
-
-		val double uncertainty = 0.2
-
-		// compile adviceList into a list of opinions
-		val opinionList = opinionTools.compileAllAdviceToOpinions(adviceList, uncertainty, lake)
-		debug('''POLICY BEFORE SHAPING 
-		 «explorationStrategy.printPolicyProbabilities(lake)»''')
-		opinionTools.shapePolicy(lake, opinionList)
-		debug('''POLICY AFTER SHAPING 
-		  «explorationStrategy.printPolicyProbabilities(lake)»''')
-
-		// AGENT STARTS EXPLORATION
-		debug('''Agent starts on tile (0, 0).''')
-		agent.currentState = lake.states.head
+			// debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			// 4 AGENT STARTS EXPLORATION
+			debug('''Agent starts on tile (0, 0).''')
+			agent.currentState = lake.states.head
+		}
+		info('''DONE RUNNING EXPERIMENTS''')
 
 	}
 }

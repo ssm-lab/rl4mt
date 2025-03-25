@@ -38,7 +38,7 @@ class PolicyTools {
 		val allActions = policyEntries.map[it.action].toSet.sortBy[it.toString]
 		val entriesByState = policyEntries.groupBy[it.state]
 
-		print("State\t")
+		print("State\t\t")
 		allActions.forEach[action|print(action + "\t")]
 		println()
 

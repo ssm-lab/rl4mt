@@ -32,16 +32,24 @@ abstract class ExplorationStrategy {
 
 	def abstract void saveStateTrajectoryData(Agent agent)
 
+	def void resetExplorationStrategyData() {
+		this.episodeRewards.clear()
+		this.currentEpisodeNumber = 1
+
+	}
+
 	def void serializeRewardData() {
 		debug('''Serializing reward data''')
 
-		val writer = new FileWriter(REWARD_FILE_PATH)
+		val writer = new FileWriter(REWARD_FILE_PATH, true)
 		val collect = this.episodeRewards.stream().map[it.toString].collect(Collectors.joining(","))
 
-		writer.write(collect)
+		writer.write(collect + "\n")
+
 		writer.close()
 
 		debug('''Reward data serialized''')
+		resetExplorationStrategyData()
 	}
 
 }

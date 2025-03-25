@@ -14,8 +14,9 @@ class Opinion {
 		this.action = action
 		this.opinionQuantifier = opinionQuantifier
 	}
-	
+
 	override toString() {
 		'''Opinion on State: «state» Action: «action», OpinionQuantifier: «opinionQuantifier»'''
 	}
+
 }

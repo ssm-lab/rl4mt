@@ -60,7 +60,7 @@ class RuntimeTransformations {
 		action [
 			if (MAX_STEPS > currentSteps) {
 				currentSteps += 1
-				info('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
+				debug('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
 				val action = agent.chooseAction
 
 				debug('''Executing action.''')
@@ -88,11 +88,12 @@ class RuntimeTransformations {
 	].build
 
 	def void termination(Agent agent) {
-		info('''Agent in terminating state. Saving state trajectory data.''')
+		debug('''Agent in terminating state. Saving state trajectory data.''')
 		agent.saveStateTrajectoryData
 
-		if (MAX_EPISODES > currentEpisodeNumber) {
-			info('''========================================================
+		if (MAX_EPISODES >= currentEpisodeNumber) {
+			debug('''Episode: «currentEpisodeNumber»''')
+			debug('''========================================================
 			
 			''')
 

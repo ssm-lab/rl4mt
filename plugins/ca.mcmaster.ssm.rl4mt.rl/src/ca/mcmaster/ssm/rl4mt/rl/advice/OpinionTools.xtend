@@ -40,9 +40,9 @@ class OpinionTools {
 	}
 
 	def List<Opinion> compileAllAdviceToOpinions(List<Advice> adviceList, double uncertainty, Environment environment) {
-		adviceList.flatMap [
+		adviceList.map [
 			compileAdviceToOpinion(it, uncertainty, environment)
-		].toList
+		].flatten.toList
 	}
 
 	def double normalizeForBeliefUncertainty(int value, double uncertainty) {

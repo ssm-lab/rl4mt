@@ -148,7 +148,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		val episodeReward = agent.currentStateTrajectory.stepsTakenInEpisode.fold(0.0) [ reward, step |
 			reward + step.reward
 		]
-		info('''Episode reward: «episodeReward»''')
+		debug('''Episode reward: «episodeReward»''')
 
 		this.episodeRewards.add(episodeReward)
 
