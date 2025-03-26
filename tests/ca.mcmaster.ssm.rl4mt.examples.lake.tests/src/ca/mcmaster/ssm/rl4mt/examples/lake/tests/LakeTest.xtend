@@ -42,7 +42,7 @@ class LakeTest {
 
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.DEBUG)
+		Logger.getRootLogger().setLevel(Level.INFO)
 
 		lake = generateMap
 		createResource(lake)
@@ -150,10 +150,10 @@ class LakeTest {
 			val opinionListHolesAndGoal = adviceListHolesAndGoal.compileAllAdviceToOpinions(uncertainty, lake)
 
 			// 3 SHAPE POLICY
-			// debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
 			lake.shapePolicy(opinionListHolesAndGoal)
 
-			// debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
+			debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
 			// 4 AGENT STARTS EXPLORATION
 			//debug('''Agent starts on tile (0, 0).''')
 			agent.currentState = lake.states.head

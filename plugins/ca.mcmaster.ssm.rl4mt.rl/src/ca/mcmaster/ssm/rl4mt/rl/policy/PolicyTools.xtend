@@ -35,7 +35,7 @@ class PolicyTools {
 
 	def void printPolicyProbabilities(Agent agent) {
 		val policyEntries = agent.policy.entries
-		val allActions = policyEntries.map[it.action].toSet.sortBy[it.toString]
+		val allActions = policyEntries.map[it.action].toSet
 		val entriesByState = policyEntries.groupBy[it.state]
 
 		print("State\t\t")

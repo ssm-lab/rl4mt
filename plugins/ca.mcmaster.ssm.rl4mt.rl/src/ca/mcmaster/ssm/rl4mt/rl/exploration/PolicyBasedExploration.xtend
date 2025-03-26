@@ -10,11 +10,9 @@ import ca.mcmaster.ssm.rl4mt.rl.policy.PolicyTools
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import java.util.List
 import java.util.Map
-import java.util.Random
 import org.apache.commons.math3.distribution.EnumeratedDistribution
 import org.apache.commons.math3.util.Pair
 import org.apache.log4j.Logger
-import org.eclipse.emf.ecore.util.EcoreUtil
 
 class PolicyBasedExploration extends ExplorationStrategy {
 	val ALPHA = 0.9
@@ -63,21 +61,6 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		return action
 	}
 
-	def PolicyEntry getPolicyEntry(Map<PolicyEntry, Double> probabilities) {
-		val random = new Random().nextDouble()
-
-		var cumulativeProbability = 0.0
-		var i = 0
-		val iterator = probabilities.entrySet.iterator
-		while (iterator.hasNext && random >= cumulativeProbability) {
-			cumulativeProbability += iterator.next.value
-			i++
-		}
-
-		val finalIndex = i - 1 // Choosing the index at which the cumulative probability crosses the random threshold
-		return probabilities.keySet.get(finalIndex)
-	}
-
 	def PolicyEntry getPolicyEntry2(Map<PolicyEntry, Double> probabilities) {
 		if (probabilities.size != 4) {
 			throw new IllegalArgumentException
@@ -87,55 +70,39 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			new Pair(e.key, e.value)
 		].toList
 
-		// val int[] numsToGenerate = #[0, 1, 2, 3]
-		// val double[] discreteProbabilities = probabilities.values
-		// val x = new EnumeratedIntegerDistribution(numsToGenerate, discreteProbabilities)
 		val enumeratedDistribution = new EnumeratedDistribution(policyEntriesWithWeights);
 		val policyEntry = enumeratedDistribution.sample(1).head as PolicyEntry
 
 		return policyEntry
 	}
 
-	def List<Double> computeProbability2(List<PolicyEntry> policyEntries) {
-		val logits = policyEntries.map[it.theta]
-
-		val probabilities = logits.map[Math.exp(it)]
-		val sumExp = probabilities.fold(0.0)[sum, logit|sum + logit]
-
-		val normalizedProbabilities = probabilities.map[it / sumExp]
-
-		return normalizedProbabilities
-	}
-
 	def void updatePolicy(Agent agent) {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
-		debug('''Updating Policy...''')
 
 		val rewards = stepsTaken.map[step|step.reward]
 
-		var List<Double> returns = newArrayList()
-		for (var i = 0; i < rewards.size; i++) {
-			returns.add(rewards.take(rewards.size - i).fold(0.0)[sum, item|item + sum])
-		} // TODO add Gamma
+		val returns = rewards.map [ reward |
+			val index = rewards.indexOf(reward)
+			rewards.take(rewards.size - index).fold(0.0)[sum, item|GAMMA * (sum + item )]
+		]
+
 		debug('''Updating Policy -- update policy...''')
-		
-		// update policy
 		for (var i = 0; i < stepsTaken.size; i++) {
-			val step = stepsTaken.get(i)
-			val state = step.state
-			val action = step.action
+			val currentStep = stepsTaken.get(i)
+			val stateInStep = currentStep.state
+			val actionInStep = currentStep.action
 
 			val actionReturn = returns.get(i)
 
-			val policyEntries = agent.policy.entries.filter[it.state == state].toList
+			val policyEntries = agent.policy.entries.filter[it.state == stateInStep].toList
 			val policyEntriesWithProbabilities = policyEntries.computeProbability
 
-			// val actionWithProbabilties = actionProbs.get(i)
-			for (entry : policyEntriesWithProbabilities.entrySet) {
-				val phi = if(entry.key.action === action) 1.0 else 0.0
-				// val actionProb = actionProbPairs.findFirst[it.key == entry.action]?.value ?: 0.0
-				val probability = entry.value
-				entry.key.setTheta(entry.key.getTheta() + ALPHA * actionReturn * (phi - probability))
+			for (policyEntryWithProbability : policyEntriesWithProbabilities.entrySet) {
+				val policyEntry = policyEntryWithProbability.key
+				val probability = policyEntryWithProbability.value
+				val phi = if(policyEntry.action === actionInStep) 1.0 else 0.0
+				val currentTheta = policyEntry.getTheta
+				policyEntry.theta = currentTheta + (ALPHA * actionReturn * (phi - probability))
 			}
 		}
 	}

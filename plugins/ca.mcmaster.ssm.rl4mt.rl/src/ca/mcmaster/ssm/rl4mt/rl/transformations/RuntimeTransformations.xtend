@@ -3,6 +3,7 @@ package ca.mcmaster.ssm.rl4mt.rl.transformations
 import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.Environment
 import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
+import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
 import ca.mcmaster.ssm.rl4mt.rl.queries.RuntimeQueries
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import org.apache.log4j.Logger
@@ -33,7 +34,7 @@ class RuntimeTransformations {
 		this.manipulation = new SimpleModelManipulations(engine)
 
 		debug('''Initialize event-driven transformations''')
-		EventDrivenTransformation.forEngine(engine).addRules(rules)// .setConflictResolver(new PolicyBasedTransformationResolver)
+		EventDrivenTransformation.forEngine(engine).addRules(rules) // .setConflictResolver(new PolicyBasedTransformationResolver)
 		.build
 		debug('''Successfully initialized event-driven transformations''')
 
@@ -46,16 +47,15 @@ class RuntimeTransformations {
 		new EventDrivenTransformationRuleGroup(
 			agentInNonTerminatingStateRule,
 			agentInTerminatingStateRule
-			//agentMoveRightRule
+		// agentMoveRightRule
 		)
 	}
 
 	var currentSteps = 0
 
-	//val agentMoveRightRule = createRule(agentInNonTerminatingState).name("AgentMoveRightRule").action [
-	//	print('''Will move right''')
-	//].build
-
+	// val agentMoveRightRule = createRule(agentInNonTerminatingState).name("AgentMoveRightRule").action [
+	// print('''Will move right''')
+	// ].build
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
 			if (MAX_STEPS > currentSteps) {
@@ -63,9 +63,9 @@ class RuntimeTransformations {
 				debug('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
 				val action = agent.chooseAction
 
-				debug('''Executing action.''')
+				info('''Executing action.''')
 				val newState = action.execute(agent)
-				debug('''Executed action.''')
+				info('''Executed action.''')
 
 				debug('''Preparing step data.''')
 				val step = rlFactory.eINSTANCE.createStepTaken
@@ -90,6 +90,10 @@ class RuntimeTransformations {
 	def void termination(Agent agent) {
 		debug('''Agent in terminating state. Saving state trajectory data.''')
 		agent.saveStateTrajectoryData
+
+		if (explorationStrategy instanceof PolicyBasedExploration) {
+			info('''POLICY «(explorationStrategy as PolicyBasedExploration).printPolicyProbabilities(agent.eContainer as Environment)»''')
+		}
 
 		if (MAX_EPISODES >= currentEpisodeNumber) {
 			debug('''Episode: «currentEpisodeNumber»''')
