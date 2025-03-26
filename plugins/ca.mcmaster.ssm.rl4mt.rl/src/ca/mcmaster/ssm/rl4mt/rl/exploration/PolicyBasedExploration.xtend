@@ -55,13 +55,13 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		val policyEntries = agent.policy.entries.filter[it.state == agent.currentState].toList
 		val probabilities = computeProbability(policyEntries)
 
-		val policyEntry = getPolicyEntry2(probabilities)
+		val policyEntry = getPolicyEntryForNextStep(probabilities)
 		val action = policyEntry.action
 
 		return action
 	}
 
-	def PolicyEntry getPolicyEntry2(Map<PolicyEntry, Double> probabilities) {
+	def PolicyEntry getPolicyEntryForNextStep(Map<PolicyEntry, Double> probabilities) {
 		if (probabilities.size != 4) {
 			throw new IllegalArgumentException
 		}
