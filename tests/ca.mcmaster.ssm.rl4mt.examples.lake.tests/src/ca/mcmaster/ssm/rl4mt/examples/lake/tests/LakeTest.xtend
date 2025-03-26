@@ -32,8 +32,8 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val MAX_EPISODES = 20000
-	val MAX_STEPS = 1000
+	val MAX_EPISODES = 6000
+	val MAX_STEPS = 200
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
@@ -42,7 +42,7 @@ class LakeTest {
 
 	@BeforeEach
 	def void setUp() {
-		Logger.getRootLogger().setLevel(Level.INFO)
+		Logger.getRootLogger().setLevel(Level.DEBUG)
 
 		lake = generateMap
 		createResource(lake)
@@ -93,7 +93,8 @@ class LakeTest {
 		// Won't catch errors, but will detect smoke.
 		assertEquals(actions.length * lake.states.size, policy.entries.size)
 	}
-
+	
+	
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 

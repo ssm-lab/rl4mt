@@ -17,8 +17,8 @@ import org.apache.log4j.Logger
 import org.eclipse.emf.ecore.util.EcoreUtil
 
 class PolicyBasedExploration extends ExplorationStrategy {
-	val ALPHA = 0.01
-	val GAMMA = 0.9
+	val ALPHA = 0.9
+	val GAMMA = 1.0
 	val DEFAULT_THETA = 0.0
 
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
@@ -111,38 +111,14 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
 		debug('''Updating Policy...''')
 
-		val policySnapshot = EcoreUtil.copy(agent.policy)
+		val rewards = stepsTaken.map[step|step.reward]
 
-		// calculate return
-		val returns = newArrayList()
-
-		var double G = 0.0
-
-		for (var i = stepsTaken.size - 1; i >= 0; i--) {
-			val step = stepsTaken.get(i)
-			G = step.reward + (GAMMA * G)
-			returns.add(0, G)
-		}
-
-		debug('''Updating Policy -- get actionProbs...''')
-		// get actionProbs 
-		// TODO this is very computation-heavy and will need to be cleaned up
-		val actionProbs = newArrayList()
-		for (var i = 0; i < stepsTaken.size; i++) {
-			val step = stepsTaken.get(i)
-			val state = step.state
-			val policyEntries = agent.policy.entries.filter[it.state == state]
-			val probabilities = computeProbability2(policyEntries.toList)
-
-			val actionProbPairs = newArrayList()
-			for (var j = 0; j < policyEntries.size; j++) {
-				actionProbPairs.add(
-					new org.eclipse.xtext.xbase.lib.Pair(policyEntries.get(j).action, probabilities.get(j)))
-			}
-			actionProbs.add(actionProbPairs)
-		}
-
+		var List<Double> returns = newArrayList()
+		for (var i = 0; i < rewards.size; i++) {
+			returns.add(rewards.take(rewards.size - i).fold(0.0)[sum, item|item + sum])
+		} // TODO add Gamma
 		debug('''Updating Policy -- update policy...''')
+		
 		// update policy
 		for (var i = 0; i < stepsTaken.size; i++) {
 			val step = stepsTaken.get(i)
@@ -151,14 +127,15 @@ class PolicyBasedExploration extends ExplorationStrategy {
 
 			val actionReturn = returns.get(i)
 
-			val policyEntries = agent.policy.entries.filter[it.state == state]
+			val policyEntries = agent.policy.entries.filter[it.state == state].toList
+			val policyEntriesWithProbabilities = policyEntries.computeProbability
 
-			val actionProbPairs = actionProbs.get(i)
-
-			for (entry : policyEntries) {
-				val phi = if(entry.action === action) 1.0 else 0.0
-				val actionProb = actionProbPairs.findFirst[it.key == entry.action]?.value ?: 0.0
-				entry.setTheta(entry.getTheta() + ALPHA * actionReturn * (phi - actionProb))
+			// val actionWithProbabilties = actionProbs.get(i)
+			for (entry : policyEntriesWithProbabilities.entrySet) {
+				val phi = if(entry.key.action === action) 1.0 else 0.0
+				// val actionProb = actionProbPairs.findFirst[it.key == entry.action]?.value ?: 0.0
+				val probability = entry.value
+				entry.key.setTheta(entry.key.getTheta() + ALPHA * actionReturn * (phi - probability))
 			}
 		}
 	}
