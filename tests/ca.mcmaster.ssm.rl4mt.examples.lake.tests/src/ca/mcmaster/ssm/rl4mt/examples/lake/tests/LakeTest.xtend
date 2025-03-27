@@ -6,6 +6,7 @@ import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import ca.mcmaster.ssm.rl4mt.rl.advice.Advice
+import ca.mcmaster.ssm.rl4mt.rl.advice.Opinion
 import ca.mcmaster.ssm.rl4mt.rl.advice.OpinionTools
 import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
@@ -24,16 +25,15 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
-import ca.mcmaster.ssm.rl4mt.rl.advice.Opinion
 
 class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val NUMBER_OF_EXPERIMENTS = 2
-	val MAX_EPISODES = 10
-	val MAX_STEPS = 20
+	val NUMBER_OF_EXPERIMENTS = 30
+	val MAX_EPISODES = 10000
+	val MAX_STEPS = 100
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
@@ -254,7 +254,7 @@ class LakeTest {
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runAdvisedAgentSingleAdvisor('holes') // Change experiment type here
+			runAdvisedAgentSingleAdvisor('human5')// Change experiment type here
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")
