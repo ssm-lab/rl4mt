@@ -32,7 +32,7 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val MAX_EPISODES = 6000
+	val MAX_EPISODES = 5000
 	val MAX_STEPS = 200
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
@@ -94,7 +94,7 @@ class LakeTest {
 		assertEquals(actions.length * lake.states.size, policy.entries.size)
 	}
 	
-	
+	//@Test
 	def void policyBasedWalk() {
 		debug("Starting policy-based walk")
 

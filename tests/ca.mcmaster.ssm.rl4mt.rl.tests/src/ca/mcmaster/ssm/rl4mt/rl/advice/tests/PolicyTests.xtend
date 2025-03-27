@@ -17,27 +17,26 @@ class PolicyTests {
 
 	@Test
 	def void returnTest() {
-		val rewards = #[1, 2, 0].toList
-		val returns = rewards.map [r | 
+		val rewards = #[1, 2, 3].toList // expected returns = [6.0, 5.0, 3.0]
 
-			
-		]
+//		val temp0 = rewards.take(rewards.size - 0).fold(0.0)[sum, item|item + sum]
+//		val temp1 = rewards.take(rewards.size - 1).fold(0.0)[sum, item|item + sum]
+//		val temp2 = rewards.take(rewards.size - 2).fold(0.0)[sum, item|item + sum]
+//
+//		println(temp0)
+//		println(temp1)
+//		println(temp2)
 
-		val temp0 = rewards.take(rewards.size - 0).fold(0.0)[sum, item|item + sum]
-		val temp1 = rewards.take(rewards.size - 1).fold(0.0)[sum, item|item + sum]
-		val temp2 = rewards.take(rewards.size - 2).fold(0.0)[sum, item|item + sum]
+		var List<Double> returns = newArrayList()
 		
-		
-		println(temp0)
-		println(temp1)
-		println(temp2) 
-		
-		var List<Double> temp = newArrayList()
 		for (var i = 0; i < rewards.size; i++) {
-			temp.add(rewards.take(rewards.size - i).fold(0.0)[sum, item|item + sum]) 
+			val rewardSlice = rewards.drop(i) // rewards sliced from [i : end]
+			returns.add(rewardSlice.fold(0.0)[sum, item|sum + item])
+
+		// temp.add(rewards.take(rewards.size - i).fold(0.0)[sum, item|item + sum]) 
 		}
-		
-		print(temp)
+
+		println('''Returns : «returns»''')
 	}
 
 }

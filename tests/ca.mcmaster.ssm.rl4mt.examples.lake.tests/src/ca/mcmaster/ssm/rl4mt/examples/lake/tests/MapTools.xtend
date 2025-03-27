@@ -8,7 +8,7 @@ import java.util.List
 class MapTools {
 	extension LakeFactory lakeFactory = LakeFactory.eINSTANCE
 
-	val size = 12
+	val size = 8
 
 	val List<List<Integer>> holeCoordinates3 = #[]
 
@@ -24,13 +24,13 @@ class MapTools {
 		#[7, 2],
 		#[0, 3],
 		#[7, 3],
-//		#[4, 4],
+		#[4, 4],
 		#[9, 4],
-//		#[5, 5],
+		#[5, 5],
 		#[3, 6],
 		#[4, 6],
-	//	#[5, 6],
-		//#[7, 6],
+		#[5, 6],
+		#[7, 6],
 		#[1, 7],
 		#[3, 7],
 		#[3, 8],
@@ -45,13 +45,13 @@ class MapTools {
 	val List<List<Integer>> holeCoordinates8 = #[
 		#[0, 5],
 		#[0, 6],
-		#[7, 5],
+		//#[7, 5],
 		#[1, 0],
 		#[1, 7],
 		#[2, 0],
 		#[2, 7],
 		#[3, 0],
-		#[6, 7],
+		//#[6, 7],
 		#[4, 1],
 		#[4, 3],
 		#[5, 4],
@@ -72,7 +72,7 @@ class MapTools {
 		#[2, 3]
 	]
 
-	val holeCoordinates = holeCoordinates12
+	val holeCoordinates = holeCoordinates8
 
 	def generateMap() {
 		// val lake = createLake

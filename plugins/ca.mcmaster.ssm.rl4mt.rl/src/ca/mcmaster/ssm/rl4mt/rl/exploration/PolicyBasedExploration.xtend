@@ -81,10 +81,25 @@ class PolicyBasedExploration extends ExplorationStrategy {
 
 		val rewards = stepsTaken.map[step|step.reward]
 
-		val returns = rewards.map [ reward |
-			val index = rewards.indexOf(reward)
-			rewards.take(rewards.size - index).fold(0.0)[sum, item|GAMMA * (sum + item )]
-		]
+//		val returns = rewards.map [ reward |
+//			val index = rewards.indexOf(reward)
+//			rewards.take(rewards.size - index).fold(0.0)[sum, item|GAMMA * (sum + item )]
+//		]
+
+		var List<Double> returns = newArrayList()
+
+		for (var i = 0; i < rewards.size; i++) {
+			val rewardSlice = rewards.drop(i) // rewards sliced from [i : end]
+			returns.add(rewardSlice.fold(0.0)[sum, item|sum + item])
+
+		// temp.add(rewards.take(rewards.size - i).fold(0.0)[sum, item|item + sum]) 
+		}
+
+		// debug stuff remove later
+//		val rewardsSum = rewards.fold(0.0)[Double a, Double b|a + b]
+//		if (rewardsSum > 0) {
+//			println("")
+//		}
 
 		debug('''Updating Policy -- update policy...''')
 		for (var i = 0; i < stepsTaken.size; i++) {
@@ -103,7 +118,13 @@ class PolicyBasedExploration extends ExplorationStrategy {
 				val phi = if(policyEntry.action === actionInStep) 1.0 else 0.0
 				val currentTheta = policyEntry.getTheta
 				policyEntry.theta = currentTheta + (ALPHA * actionReturn * (phi - probability))
+
+//				if (rewardsSum > 0) {
+//					println('''State: «stateInStep» Action: «policyEntry.action» Theta: «currentTheta» += Alpha: «ALPHA» * Return: «actionReturn» * (phi: «phi» - probability: «probability»)''')
+//				}
+
 			}
+//			println("")
 		}
 	}
 
