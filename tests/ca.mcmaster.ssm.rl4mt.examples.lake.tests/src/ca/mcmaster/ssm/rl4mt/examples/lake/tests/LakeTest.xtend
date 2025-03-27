@@ -117,7 +117,7 @@ class LakeTest {
 	}
 
 	// SINGLE ADVISOR
-	def List<Opinion> getAllAdvice(Double uncertainty) { // TODO finish
+	def List<Opinion> getAllOpinions(Double uncertainty) { // TODO finish
 		info("Compiling oracle advice about all tiles...")
 		// create advice
 		// compile advice into opinions
@@ -125,7 +125,7 @@ class LakeTest {
 
 	}
 
-	def List<Opinion> getHolesAndGoalsAdvice(Double uncertainty) {
+	def List<Opinion> getHolesAndGoalsOpinions(Double uncertainty) {
 		info("Compiling oracle advice about holes & goal...")
 		// create advice
 		val holeStates = lake.states.filter[state|state instanceof HoleTile]
@@ -142,7 +142,7 @@ class LakeTest {
 
 	}
 
-	def List<Opinion> getHuman10Advice(Double uncertainty) {
+	def List<Opinion> getHuman10Opinions(Double uncertainty) {
 		info("Compiling human 10 advice...")
 		// create advice
 		val advice1 = new Advice(lake.states.findFirst[state|(state as Tile).x == 1 && (state as Tile).y == 1], 1)
@@ -171,7 +171,7 @@ class LakeTest {
 
 	}
 
-	def List<Opinion> getHuman5Advice(Double uncertainty) {
+	def List<Opinion> getHuman5Opinions(Double uncertainty) {
 		info("Compiling human 5 advice...")
 		// create advice
 		val advice1 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2)
@@ -216,13 +216,13 @@ class LakeTest {
 			// 2 GET OPINIONS
 			val opinionList = switch (experimentMode) {
 				case 'all':
-					getAllAdvice(uncertainty)
+					getAllOpinions(uncertainty)
 				case 'holes':
-					getHolesAndGoalsAdvice(uncertainty)
+					getHolesAndGoalsOpinions(uncertainty)
 				case 'human10':
-					getHuman10Advice(uncertainty)
+					getHuman10Opinions(uncertainty)
 				case 'human5':
-					getHuman5Advice(uncertainty)
+					getHuman5Opinions(uncertainty)
 				default:
 					throw new IllegalArgumentException(
 						"Incorrect experiment mode (valid options = [all, holes, human10, human5])")
@@ -240,9 +240,9 @@ class LakeTest {
 	}
 
 	// COOP ADVISORS
-	def List<Opinion> getCoop10Advice() {} // TODO
+	def List<Opinion> getCoop10Opinions() {} // TODO
 
-	def List<Opinion> getCoop5Advice() {} // TODO
+	def List<Opinion> getCoop5Opinions() {} // TODO
 
 	// 2 Run one experiment with human advisors with uncertainty as a function of distance
 	def void runAdvisedAgentCoop(String experimentMode) {} // TODO
