@@ -1,11 +1,11 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
+import ca.mcmaster.ssm.rl4mt.lake.lake.HoleTile
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
-import ca.mcmaster.ssm.rl4mt.rl.State
+import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
 import ca.mcmaster.ssm.rl4mt.rl.advice.Advice
-import ca.mcmaster.ssm.rl4mt.rl.advice.Opinion
 import ca.mcmaster.ssm.rl4mt.rl.advice.OpinionTools
 import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
@@ -24,16 +24,16 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
-import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
-import ca.mcmaster.ssm.rl4mt.lake.lake.HoleTile
+import ca.mcmaster.ssm.rl4mt.rl.advice.Opinion
 
 class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val MAX_EPISODES = 5000
-	val MAX_STEPS = 200
+	val NUMBER_OF_EXPERIMENTS = 2
+	val MAX_EPISODES = 10
+	val MAX_STEPS = 20
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
@@ -65,16 +65,6 @@ class LakeTest {
 		resource.save(Collections.EMPTY_MAP);
 	}
 
-	def void randomActions() {
-		debug("Starting random actions test")
-
-		val agent = LakeFactory.eINSTANCE.createTruck
-		lake.agent = agent
-
-		debug('''Agent starts on tile (0, 0).''')
-		agent.currentState = lake.states.head
-	}
-
 	def void mapToolsProducesCorrectDimensions() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
@@ -93,10 +83,21 @@ class LakeTest {
 		// Won't catch errors, but will detect smoke.
 		assertEquals(actions.length * lake.states.size, policy.entries.size)
 	}
-	
-	//@Test
-	def void policyBasedWalk() {
-		debug("Starting policy-based walk")
+
+	// RANDOM AGENT//TODO get agent performance, or set as PolicyExploration that doesn't update policy (that's what we did in tech report)
+	def void runRandomAgent() {
+		info("Starting random agent...")
+
+		val agent = LakeFactory.eINSTANCE.createTruck
+		lake.agent = agent
+
+		debug('''Agent starts on tile (0, 0).''')
+		agent.currentState = lake.states.head
+	}
+
+	// UNADVISED AGENT
+	def void runUnadvisedAgent() {
+		info("Starting unadvised agent...")
 
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
@@ -114,61 +115,90 @@ class LakeTest {
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
 	}
-	
-	@Test
-	def void advisedPolicyBasedWalkHolesAndGoal() {
-		info("Starting advised policy-based walk advising about holes and goal")
-		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
 
-		for (uncertainty : uncertaintyList) {
-			info('''========================================================''')
-			info('''RUNNING EXPERIMENT AT U= «uncertainty» FOR «MAX_EPISODES» EPISODES''')
-			// 1 SET UP RL AGENT
-			val agent = LakeFactory.eINSTANCE.createTruck
-			lake.agent = agent
-
-			val policy = rlFactory.eINSTANCE.createPolicy
-			agent.policy = policy
-
-			val actions = new ActionFactory().allActions(agent)
-
-			explorationStrategy.initializePolicy(policy, actions, lake.states)
-
-			val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
-			agent.currentStateTrajectory = stateTrajectoryData
-
-			// 2 SET UP COMPILE ADVICE 2 OPINIONS
-			// create advice
-			val holeStates = lake.states.filter[state|state instanceof HoleTile]
-			val holeAdvice = holeStates.map[state|new Advice(state, -2)].toList
-
-			val goalState = lake.states.last
-			val goalAdvice = new Advice(goalState, 2)
-			val adviceListHolesAndGoal = (holeAdvice + #[goalAdvice]).toList
-
-			// compile advice into opinions
-			val opinionListHolesAndGoal = adviceListHolesAndGoal.compileAllAdviceToOpinions(uncertainty, lake)
-
-			// 3 SHAPE POLICY
-			debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
-			lake.shapePolicy(opinionListHolesAndGoal)
-
-			debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
-			// 4 AGENT STARTS EXPLORATION
-			//debug('''Agent starts on tile (0, 0).''')
-			agent.currentState = lake.states.head
-		}
-		info('''DONE RUNNING EXPERIMENTS''')
+	// SINGLE ADVISOR
+	def List<Opinion> getAllAdvice(Double uncertainty) { // TODO finish
+		info("Compiling oracle advice about all tiles...")
+		// create advice
+		// compile advice into opinions
+		return null
 
 	}
-	
-	def void advisedPolicyBasedWalkHuman5Percent() {
-		info("Starting advised policy-based walk advising about 5% of tiles")
+
+	def List<Opinion> getHolesAndGoalsAdvice(Double uncertainty) {
+		info("Compiling oracle advice about holes & goal...")
+		// create advice
+		val holeStates = lake.states.filter[state|state instanceof HoleTile]
+		val holeAdvice = holeStates.map[state|new Advice(state, -2)].toList
+
+		val goalState = lake.states.last
+		val goalAdvice = new Advice(goalState, 2)
+		val adviceListHolesAndGoal = (holeAdvice + #[goalAdvice]).toList
+
+		// compile advice into opinions
+		val opinionListHolesAndGoal = adviceListHolesAndGoal.compileAllAdviceToOpinions(uncertainty, lake)
+
+		return opinionListHolesAndGoal
+
+	}
+
+	def List<Opinion> getHuman10Advice(Double uncertainty) {
+		info("Compiling human 10 advice...")
+		// create advice
+		val advice1 = new Advice(lake.states.findFirst[state|(state as Tile).x == 1 && (state as Tile).y == 1], 1)
+		val advice2 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2)
+		val advice3 = new Advice(lake.states.findFirst[state|(state as Tile).x == 2 && (state as Tile).y == 2], 1)
+		val advice4 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 3], 1)
+		val advice5 = new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 3], 2)
+		val advice6 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2)
+		val advice7 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2)
+		val advice8 = new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 2], 2)
+		val advice9 = new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2)
+		val advice10 = new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
+		val advice11 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 5], 2)
+		val advice12 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2)
+		val advice13 = new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 11], -2)
+		val advice14 = new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
+
+		val adviceListHuman5 = (#[advice1] + #[advice2] + #[advice3] + #[advice4] + #[advice5] + #[advice6] +
+			#[advice7] + #[advice8] + #[advice9] + #[advice10] + #[advice11] + #[advice12] + #[advice13] + #[advice14]).
+			toList
+
+		// compile advice into opinions
+		val opinionList = adviceListHuman5.compileAllAdviceToOpinions(uncertainty, lake)
+
+		return opinionList
+
+	}
+
+	def List<Opinion> getHuman5Advice(Double uncertainty) {
+		info("Compiling human 5 advice...")
+		// create advice
+		val advice1 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2)
+		val advice2 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2)
+		val advice3 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2)
+		val advice4 = new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
+		val advice5 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2)
+		val advice6 = new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 10], -2)
+		val advice7 = new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
+
+		val adviceListHuman5 = (#[advice1] + #[advice2] + #[advice3] + #[advice4] + #[advice5] + #[advice6] +
+			#[advice7]).toList
+
+		// compile advice into opinions
+		val opinionList = adviceListHuman5.compileAllAdviceToOpinions(uncertainty, lake)
+
+		return opinionList
+
+	}
+
+	// Run one experiment with single advisor (human or oracle) with modulated uncertainty
+	def void runAdvisedAgentSingleAdvisor(String experimentMode) {
+		info('''Starting advised agent («experimentMode»)''')
 		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
 
 		for (uncertainty : uncertaintyList) {
-			info('''========================================================''')
-			info('''RUNNING EXPERIMENT AT U= «uncertainty» FOR «MAX_EPISODES» EPISODES''')
+			info('''============ u = «uncertainty» ============''')
 			// 1 SET UP RL AGENT
 			val agent = LakeFactory.eINSTANCE.createTruck
 			lake.agent = agent
@@ -183,31 +213,51 @@ class LakeTest {
 			val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
 			agent.currentStateTrajectory = stateTrajectoryData
 
-			// 2 SET UP COMPILE ADVICE 2 OPINIONS
-			// create advice
-			val advice1 = new Advice(lake.states.findFirst[state | (state as Tile).x == 4 && (state as Tile).y == 1], -2)
-			val advice2 = new Advice(lake.states.findFirst[state | (state as Tile).x == 7 && (state as Tile).y == 3], -2)
-			val advice3 = new Advice(lake.states.findFirst[state | (state as Tile).x == 4 && (state as Tile).y == 4], -2)
-			val advice4 = new Advice(lake.states.findFirst[state | (state as Tile).x == 5 && (state as Tile).y == 5], -2)
-			val advice5 = new Advice(lake.states.findFirst[state | (state as Tile).x == 7 && (state as Tile).y == 6], -2)
-			val advice6 = new Advice(lake.states.findFirst[state | (state as Tile).x == 11 && (state as Tile).y == 10], -2)
-			val advice7 = new Advice(lake.states.findFirst[state | (state as Tile).x == 11 && (state as Tile).y == 11], 2)
-			
-			val adviceListHuman5 = (#[advice1] + #[advice2] + #[advice3] + #[advice4] + #[advice5] + #[advice6] + #[advice7]).toList
-			
-			// compile advice into opinions
-			val opinionListHuman5 = adviceListHuman5.compileAllAdviceToOpinions(uncertainty, lake)
+			// 2 GET OPINIONS
+			val opinionList = switch (experimentMode) {
+				case 'all':
+					getAllAdvice(uncertainty)
+				case 'holes':
+					getHolesAndGoalsAdvice(uncertainty)
+				case 'human10':
+					getHuman10Advice(uncertainty)
+				case 'human5':
+					getHuman5Advice(uncertainty)
+				default:
+					throw new IllegalArgumentException(
+						"Incorrect experiment mode (valid options = [all, holes, human10, human5])")
+			}
 
 			// 3 SHAPE POLICY
-			// debug('''POLICY BEFORE SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
-			lake.shapePolicy(opinionListHuman5)
+			info("Shaping policy...")
+			lake.shapePolicy(opinionList)
 
-			debug('''POLICY AFTER SHAPING «explorationStrategy.printPolicyProbabilities(lake)»''')
 			// 4 AGENT STARTS EXPLORATION
-			debug('''Agent starts on tile (0, 0).''')
+			info("Agent starting exploration...")
 			agent.currentState = lake.states.head
 		}
-		info('''DONE RUNNING EXPERIMENTS''')
+
+	}
+
+	// COOP ADVISORS
+	def List<Opinion> getCoop10Advice() {} // TODO
+
+	def List<Opinion> getCoop5Advice() {} // TODO
+
+	// 2 Run one experiment with human advisors with uncertainty as a function of distance
+	def void runAdvisedAgentCoop(String experimentMode) {} // TODO
+
+	// Experiment Runner
+	@Test
+	def void runner() {
+		info("=======================================================================")
+		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
+		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
+			info('''EXPERIMENT NUMBER: «experimentNumber»''')
+			runAdvisedAgentSingleAdvisor('holes') // Change experiment type here
+			info("FINISHED EXPERIMENT\n")
+		}
+		info("DONE")
 
 	}
 }

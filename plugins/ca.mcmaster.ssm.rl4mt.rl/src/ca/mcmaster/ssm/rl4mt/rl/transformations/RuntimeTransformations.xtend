@@ -63,9 +63,9 @@ class RuntimeTransformations {
 				debug('''Agent in non terminating state. Continuing exploration with step «currentSteps».''')
 				val action = agent.chooseAction
 
-				info('''Executing action.''')
+				debug('''Executing action.''')
 				val newState = action.execute(agent)
-				info('''Executed action.''')
+				debug('''Executed action.''')
 
 				debug('''Preparing step data.''')
 				val step = rlFactory.eINSTANCE.createStepTaken
@@ -91,9 +91,9 @@ class RuntimeTransformations {
 		debug('''Agent in terminating state. Saving state trajectory data.''')
 		agent.saveStateTrajectoryData
 
-		if (explorationStrategy instanceof PolicyBasedExploration) {
-			info('''POLICY «(explorationStrategy as PolicyBasedExploration).printPolicyProbabilities(agent.eContainer as Environment)»''')
-		}
+//		if (explorationStrategy instanceof PolicyBasedExploration) {
+//			debug('''POLICY «(explorationStrategy as PolicyBasedExploration).printPolicyProbabilities(agent.eContainer as Environment)»''')
+//		}
 
 		if (MAX_EPISODES >= currentEpisodeNumber) {
 			debug('''Episode: «currentEpisodeNumber»''')
