@@ -6,6 +6,7 @@ import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry
 import ca.mcmaster.ssm.rl4mt.rl.State
 import ca.mcmaster.ssm.rl4mt.rl.policy.PolicyTools
 import java.util.List
+import java.util.Map
 
 class OpinionTools {
 
@@ -42,6 +43,15 @@ class OpinionTools {
 	def List<Opinion> compileAllAdviceToOpinions(List<Advice> adviceList, double uncertainty, Environment environment) {
 		adviceList.map [
 			compileAdviceToOpinion(it, uncertainty, environment)
+		].flatten.toList
+	}
+
+	def List<Opinion> compileAllAdviceToOpinions(Map<Advice, Double> adviceWithUncertaintyList,
+		Environment environment) {
+		adviceWithUncertaintyList.entrySet.map [
+			val advice = it.key
+			val uncertainty = it.value
+			compileAdviceToOpinion(advice, uncertainty, environment)
 		].flatten.toList
 	}
 
@@ -103,7 +113,7 @@ class OpinionTools {
 	}
 
 	def void shapePolicy(Environment environment, List<Opinion> opinionList) {
-		//TODO cleanup
+		// TODO cleanup
 		for (opinion : opinionList) {
 			val state = opinion.state
 			val action = opinion.action
