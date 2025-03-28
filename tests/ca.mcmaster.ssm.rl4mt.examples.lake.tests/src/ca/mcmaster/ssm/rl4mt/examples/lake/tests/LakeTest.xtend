@@ -25,6 +25,9 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 import static org.junit.Assert.assertEquals
+import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
+import ca.mcmaster.ssm.rl4mt.lake.lake.FrozenTile
+import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 
 class LakeTest {
 
@@ -35,10 +38,12 @@ class LakeTest {
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
 	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
+	val randomExplorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
 	Resource resource
 	Lake lake
+	extension StateNavigation stateNavigation = new StateNavigation(lake)
 
 	@BeforeEach
 	def void setUp() {
@@ -84,15 +89,29 @@ class LakeTest {
 		assertEquals(actions.length * lake.states.size, policy.entries.size)
 	}
 
-	// RANDOM AGENT//TODO get agent performance, or set as PolicyExploration that doesn't update policy (that's what we did in tech report)
+	// RANDOM AGENT//TODO Istvan: get agent performance, or set as PolicyExploration that doesn't update policy (that's what we did in tech report)
 	def void runRandomAgent() {
 		info("Starting random agent...")
 
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
+		
+		val policy = rlFactory.eINSTANCE.createPolicy
+		agent.policy = policy
+		
+		val actions = new ActionFactory().allActions(agent)
+		
+		explorationStrategy.initializePolicy(policy, actions, lake.states)
+		
+		randomExplorationStrategy.chooseAction(agent)
+		
+		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
+		agent.currentStateTrajectory = stateTrajectoryData
 
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
+		
+		
 	}
 
 	// UNADVISED AGENT
@@ -117,11 +136,27 @@ class LakeTest {
 	}
 
 	// SINGLE ADVISOR
-	def List<Opinion> getAllOpinions(Double uncertainty) { // TODO finish
+	def List<Opinion> getAllOpinions(Double uncertainty) { 
 		info("Compiling oracle advice about all tiles...")
 		// create advice
+		val holesAndGoalOpinions = getHolesAndGoalsOpinions(uncertainty)
+
+		val frozenStates = lake.states.filter[state|state instanceof FrozenTile]
+		val frozenAdviceList = frozenStates.map [ state |
+			val neighbors = lake.states.filter[(it as Tile).neighborTileOf(state as Tile)]
+			val holeNeighbors = neighbors.filter[it instanceof HoleTile].size
+			val adviceValue = switch holeNeighbors {
+				case 0: 1
+				case 1: 0
+				default: -1
+			}
+			new Advice(state, adviceValue)
+		].toList
+
+		val frozenOpinions = frozenAdviceList.compileAllAdviceToOpinions(uncertainty, lake)
+
 		// compile advice into opinions
-		return null
+		return (frozenOpinions + holesAndGoalOpinions).toList
 
 	}
 
@@ -179,7 +214,7 @@ class LakeTest {
 		val advice3 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2)
 		val advice4 = new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
 		val advice5 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2)
-		val advice6 = new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 10], -2)
+		val advice6 = new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 11], -2)
 		val advice7 = new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
 
 		val adviceListHuman5 = (#[advice1] + #[advice2] + #[advice3] + #[advice4] + #[advice5] + #[advice6] +
@@ -254,7 +289,7 @@ class LakeTest {
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runAdvisedAgentSingleAdvisor('human5')// Change experiment type here
+			runRandomAgent() // Change experiment type here
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")
