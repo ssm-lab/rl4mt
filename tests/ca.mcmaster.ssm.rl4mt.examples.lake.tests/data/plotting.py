@@ -17,17 +17,21 @@ def process_unadvised(df):
     average = cumulative.mean(axis=0)
     return pd.DataFrame([average])
 
-def plot(unadvised_processed, advised_processed, title, show_log=True, show_linear=True, save=False, show=True):
-    colors = ['orange', 'yellowgreen', 'dodgerblue', 'darkviolet', 'hotpink', 'black']
-    labels = ['Advice@u=0.0', 'Advice@u=0.2', 'Advice@u=0.4', 'Advice@u=0.6', 'Advice@u=0.8', 'No advice']
+def plot(random_processed, unadvised_processed, advised_processed, title, show_log=True, show_linear=True, save=False, show=True):
+    colors = ['orange', 'yellowgreen', 'dodgerblue', 'darkviolet', 'hotpink', 'black', 'black']
+    labels = ['Advice@u=0.0', 'Advice@u=0.2', 'Advice@u=0.4', 'Advice@u=0.6', 'Advice@u=0.8', 'No advice', 'Random']
 
     def plot_variant(ax, yscale='linear'):
         lines = []
         for i in range(advised_processed.shape[0]):
             line, = ax.plot(advised_processed.columns, advised_processed.iloc[i], label=labels[i], color=colors[i])
             lines.append(line)
-        line_no_advice, = ax.plot(unadvised_processed.columns, unadvised_processed.iloc[0], label=labels[-1], color=colors[-1], linestyle="--")
+            
+        line_no_advice, = ax.plot(unadvised_processed.columns, unadvised_processed.iloc[0], label=labels[-2], color=colors[-2], linestyle="--")
         lines.append(line_no_advice)
+        
+        line_random, = ax.plot(random_processed.columns, random_processed.iloc[0], label=labels[-1], color=colors[-1], linestyle=":")
+        lines.append(line_random)
 
         ax.set_title(title, fontweight="normal")
         ax.set_xlabel("Episode", fontweight="normal")
@@ -62,12 +66,16 @@ def plot(unadvised_processed, advised_processed, title, show_log=True, show_line
             plt.close()
 
 def process_and_plot(file_name, save=False, show=True):
+    random_data = pd.read_csv('random.csv', header=None) 
+    random_processed = process_unadvised(random_data)
+
     unadvised_data = pd.read_csv('unadvised.csv', header=None) 
     unadvised_processed = process_unadvised(unadvised_data)
+
     advised_data = pd.read_csv(file_name, header=None)
     u_values = [0.0, 0.2, 0.4, 0.6, 0.8]
     advised_processed = process_advised_synthetic(advised_data, u_values)
-    plot(unadvised_processed, advised_processed, title=file_name.replace(".csv", ""), save=save, show=show)
+    plot(random_processed, unadvised_processed, advised_processed, title=file_name.replace(".csv", ""), save=save, show=show)
 
 if __name__ == "__main__":
     print("Enter the name of the advised data CSV file")
