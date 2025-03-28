@@ -13,7 +13,6 @@ import ca.mcmaster.ssm.rl4mt.rl.advice.Opinion
 import ca.mcmaster.ssm.rl4mt.rl.advice.OpinionTools
 import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
 import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
-import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
 import java.util.Collections
@@ -28,6 +27,7 @@ import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 
 class LakeTest {
 
@@ -37,8 +37,8 @@ class LakeTest {
 	val NUMBER_OF_EXPERIMENTS = 30
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
-	var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
-	// var ExplorationStrategy explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
+	//var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
+	var ExplorationStrategy explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
 	Resource resource
@@ -85,13 +85,16 @@ class LakeTest {
 		return agent
 	}
 
-	// RANDOM AGENT//TODO Istvan: get agent performance, or set as PolicyExploration that doesn't update policy (that's what we did in tech report)
+	// RANDOM AGENT
 	def void runRandomAgent() {
 		val Agent agent = prepareExperiment
 
 		info("Starting random agent...")
+		
+		if (!(explorationStrategy instanceof RandomExploration)) {
+			throw new IllegalArgumentException
+		}
 
-		// explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
 	}
@@ -102,7 +105,10 @@ class LakeTest {
 
 		info("Starting unadvised agent...")
 
-		explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
+		if (!(explorationStrategy instanceof PolicyBasedExploration)) {
+			throw new IllegalArgumentException
+		}
+
 		(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
 
 		debug('''Agent starts on tile (0, 0).''')
@@ -209,9 +215,12 @@ class LakeTest {
 		for (uncertainty : uncertaintyList) {
 			info('''============ u = «uncertainty» ============''')
 			// 1 SET UP RL AGENT
-			val Agent agent = prepareExperiment
+			val Agent agent = prepareExperiment()
 
-			explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
+			if (!(explorationStrategy instanceof PolicyBasedExploration)) {
+				throw new IllegalArgumentException
+			}
+
 			(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
 
 			// 2 GET OPINIONS
