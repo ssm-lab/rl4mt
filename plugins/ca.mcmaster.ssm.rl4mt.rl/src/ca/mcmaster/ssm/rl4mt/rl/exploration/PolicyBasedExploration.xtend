@@ -26,6 +26,10 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		super(maxEpisodes, maxSteps)
 	}
 
+	def void initializePolicy(Agent agent, List<State> states) {
+		initializePolicy(agent.policy, agent.actions, states)
+	}
+
 	def void initializePolicy(Policy policy, List<Action> actions, List<State> states) {
 		states.forEach [ state |
 			actions.forEach [ action |
@@ -86,7 +90,6 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		for (var i = 0; i < rewards.size; i++) {
 			val rewardSlice = rewards.drop(i) // rewards sliced from [i : end]
 			returns.add(rewardSlice.fold(0.0)[sum, item|sum + item])
-
 		}
 
 		debug('''Updating Policy -- update policy...''')
@@ -106,7 +109,6 @@ class PolicyBasedExploration extends ExplorationStrategy {
 				val phi = if(policyEntry.action === actionInStep) 1.0 else 0.0
 				val currentTheta = policyEntry.getTheta
 				policyEntry.theta = currentTheta + (ALPHA * actionReturn * (phi - probability))
-
 			}
 		}
 	}

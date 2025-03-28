@@ -1,14 +1,19 @@
 package ca.mcmaster.ssm.rl4mt.examples.lake.tests
 
 import ca.mcmaster.ssm.rl4mt.examples.lake.actions.ActionFactory
+import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
+import ca.mcmaster.ssm.rl4mt.lake.lake.FrozenTile
 import ca.mcmaster.ssm.rl4mt.lake.lake.HoleTile
 import ca.mcmaster.ssm.rl4mt.lake.lake.Lake
 import ca.mcmaster.ssm.rl4mt.lake.lake.LakeFactory
 import ca.mcmaster.ssm.rl4mt.lake.lake.Tile
+import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.advice.Advice
 import ca.mcmaster.ssm.rl4mt.rl.advice.Opinion
 import ca.mcmaster.ssm.rl4mt.rl.advice.OpinionTools
+import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
 import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
+import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
 import ca.mcmaster.ssm.rl4mt.rl.transformations.RuntimeTransformations
 import java.util.Collections
@@ -24,11 +29,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-import static org.junit.Assert.assertEquals
-import ca.mcmaster.ssm.rl4mt.examples.lake.navigation.StateNavigation
-import ca.mcmaster.ssm.rl4mt.lake.lake.FrozenTile
-import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
-
 class LakeTest {
 
 	extension Logger logger = Logger.getLogger(LakeTest)
@@ -37,8 +37,8 @@ class LakeTest {
 	val NUMBER_OF_EXPERIMENTS = 30
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
-	val explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
-	val randomExplorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
+	var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
+	// var ExplorationStrategy explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
 	Resource resource
@@ -70,73 +70,47 @@ class LakeTest {
 		resource.save(Collections.EMPTY_MAP);
 	}
 
-	def void mapToolsProducesCorrectDimensions() {
+	def Agent prepareExperiment() {
 		val agent = LakeFactory.eINSTANCE.createTruck
 		lake.agent = agent
-
-		val actions = new ActionFactory().allActions(agent)
 
 		val policy = rlFactory.eINSTANCE.createPolicy
 		agent.policy = policy
 
-		explorationStrategy.initializePolicy(policy, actions, lake.states)
+		new ActionFactory().allActions(agent)
 
 		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
 		agent.currentStateTrajectory = stateTrajectoryData
 
-		// The lake size is still hard-wired, so this is more of a sanity check than a true unit test.
-		// Won't catch errors, but will detect smoke.
-		assertEquals(actions.length * lake.states.size, policy.entries.size)
+		return agent
 	}
 
 	// RANDOM AGENT//TODO Istvan: get agent performance, or set as PolicyExploration that doesn't update policy (that's what we did in tech report)
 	def void runRandomAgent() {
+		val Agent agent = prepareExperiment
+
 		info("Starting random agent...")
 
-		val agent = LakeFactory.eINSTANCE.createTruck
-		lake.agent = agent
-		
-		val policy = rlFactory.eINSTANCE.createPolicy
-		agent.policy = policy
-		
-		val actions = new ActionFactory().allActions(agent)
-		
-		explorationStrategy.initializePolicy(policy, actions, lake.states)
-		
-		randomExplorationStrategy.chooseAction(agent)
-		
-		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
-		agent.currentStateTrajectory = stateTrajectoryData
-
+		// explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
-		
-		
 	}
 
 	// UNADVISED AGENT
 	def void runUnadvisedAgent() {
+		val Agent agent = prepareExperiment
+
 		info("Starting unadvised agent...")
 
-		val agent = LakeFactory.eINSTANCE.createTruck
-		lake.agent = agent
-
-		val policy = rlFactory.eINSTANCE.createPolicy
-		agent.policy = policy
-
-		val actions = new ActionFactory().allActions(agent)
-
-		explorationStrategy.initializePolicy(policy, actions, lake.states)
-
-		val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
-		agent.currentStateTrajectory = stateTrajectoryData
+		explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
+		(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
 
 		debug('''Agent starts on tile (0, 0).''')
 		agent.currentState = lake.states.head
 	}
 
 	// SINGLE ADVISOR
-	def List<Opinion> getAllOpinions(Double uncertainty) { 
+	def List<Opinion> getAllOpinions(Double uncertainty) {
 		info("Compiling oracle advice about all tiles...")
 		// create advice
 		val holesAndGoalOpinions = getHolesAndGoalsOpinions(uncertainty)
@@ -235,18 +209,10 @@ class LakeTest {
 		for (uncertainty : uncertaintyList) {
 			info('''============ u = «uncertainty» ============''')
 			// 1 SET UP RL AGENT
-			val agent = LakeFactory.eINSTANCE.createTruck
-			lake.agent = agent
+			val Agent agent = prepareExperiment
 
-			val policy = rlFactory.eINSTANCE.createPolicy
-			agent.policy = policy
-
-			val actions = new ActionFactory().allActions(agent)
-
-			explorationStrategy.initializePolicy(policy, actions, lake.states)
-
-			val stateTrajectoryData = rlFactory.eINSTANCE.createStateTrajectoryData
-			agent.currentStateTrajectory = stateTrajectoryData
+			explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
+			(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
 
 			// 2 GET OPINIONS
 			val opinionList = switch (experimentMode) {
@@ -289,7 +255,7 @@ class LakeTest {
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runRandomAgent() // Change experiment type here
+			runRandomAgent() // Change experiment type here + change explorationStrategy up around line #40-41
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")
