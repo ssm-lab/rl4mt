@@ -4,11 +4,11 @@ from enum import Enum
 
 class PlotType(Enum):
     ADVISED_ALL = "advisedAll.csv"
-    ADVISED_HOLES = "advisedHoles.csv"
+    ADVISED_HOLES_AND_GOAL = "advisedHolesAndGoal.csv"
     ADVISED_HUMAN_10 = "advisedHuman10.csv"
     ADVISED_HUMAN_5 = "advisedHuman5.csv"
-    COOP10 = "coop10.csv"
-    COOP5 = "coop5.csv"
+    COOP10 = "advisedCoop10.csv"
+    COOP5 = "advisedCoop5.csv"
 
     @staticmethod
     def list_options():
@@ -163,7 +163,7 @@ def process_and_plot(plot_type: PlotType, save=False, show=True, titles=True):
     unadvised_data = pd.read_csv('unadvised.csv', header=None) 
     unadvised_processed = process_unadvised(unadvised_data)
 
-    if plot_type in [PlotType.ADVISED_ALL, PlotType.ADVISED_HOLES, PlotType.ADVISED_HUMAN_10, PlotType.ADVISED_HUMAN_5]:
+    if plot_type in [PlotType.ADVISED_ALL, PlotType.ADVISED_HOLES_AND_GOAL, PlotType.ADVISED_HUMAN_10, PlotType.ADVISED_HUMAN_5]:
         advised_data = pd.read_csv(plot_type.value, header=None)
         u_values = [0.0, 0.2, 0.4, 0.6, 0.8]
         advised_processed = process_advised_synthetic(advised_data, u_values)
