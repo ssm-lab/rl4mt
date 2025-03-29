@@ -36,7 +36,7 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val NUMBER_OF_EXPERIMENTS = 30
+	val NUMBER_OF_EXPERIMENTS = 10
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
 	// var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
@@ -118,6 +118,13 @@ class LakeTest {
 	}
 
 	// SINGLE ADVISOR
+	enum SingleExperimentMode {
+		ALL,
+		HOLES_AND_GOAL,
+		HUMAN10,
+		HUMAN5
+	}
+
 	def List<Opinion> getAllOpinions(Double uncertainty) {
 		info("Compiling oracle advice about all tiles...")
 		// create advice
@@ -207,7 +214,7 @@ class LakeTest {
 	}
 
 	// Run one experiment with single advisor (human or oracle) with modulated uncertainty
-	def void runAdvisedAgentSingleAdvisor(String experimentMode) {
+	def void runAdvisedAgentSingleAdvisor(SingleExperimentMode experimentMode) {
 		info('''Starting advised agent («experimentMode»)''')
 		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
 
@@ -224,17 +231,16 @@ class LakeTest {
 
 			// 2 GET OPINIONS
 			val opinionList = switch (experimentMode) {
-				case 'all':
+				case ALL:
 					getAllOpinions(uncertainty)
-				case 'holes':
+				case HOLES_AND_GOAL:
 					getHolesAndGoalsOpinions(uncertainty)
-				case 'human10':
+				case HUMAN10:
 					getHuman10Opinions(uncertainty)
-				case 'human5':
+				case HUMAN5:
 					getHuman5Opinions(uncertainty)
 				default:
-					throw new IllegalArgumentException(
-						"Incorrect experiment mode (valid options = [all, holes, human10, human5])")
+					throw new IllegalArgumentException("Incorrect experiment mode")
 			}
 
 			// 3 SHAPE POLICY
@@ -249,12 +255,28 @@ class LakeTest {
 	}
 
 	// COOP ADVISORS
-	def Map<Advice, Double> assignUncertainty(List<Advice> adviceList, Position position) {
+	enum CoopExperimentMode {
+		SEQUENTIAL_10,
+		SEQUENTIAL_5,
+		PARALLEL_10,
+		PARALLEL_5
+	}
+
+	def Map<Advice, Double> assignUncertainty(List<Advice> adviceList, Position advisorPosition) {
 		val adviceListWithUncertainty = <Advice, Double>newHashMap
 		adviceList.forEach [ it |
-			adviceListWithUncertainty.put(it, 0.0)
+			val statePosition = new Position((state as Tile).x, (state as Tile).y)
+			adviceListWithUncertainty.put(it, getUncertainty(advisorPosition, statePosition))
 		]
 		adviceListWithUncertainty
+	}
+
+	def double getUncertainty(Position advisorPosition, Position statePosition) {
+		val distance = Math.abs(advisorPosition.x - statePosition.x) + Math.abs(advisorPosition.y - statePosition.y)
+		val maxDistance = 11 + 11
+
+		val double uncertainty = (distance * 1.0) / (maxDistance * 1.0)
+		return uncertainty
 	}
 
 	static class Position {
@@ -270,7 +292,7 @@ class LakeTest {
 	def List<Opinion> getCoop10SequentialOpinions() {
 		info("Compiling coop 10 sequential advice...")
 
-		// create advice
+		// create advice from 00
 		val adviceListFrom00 = #[
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 0], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 0], -2),
@@ -287,30 +309,116 @@ class LakeTest {
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
 		].toList
 
-		val adviceListUncertainty = adviceListFrom00.assignUncertainty(new Position(0, 0))
-		val opinionList00 = adviceListUncertainty.compileAllAdviceToOpinions(lake)
+		val adviceListUncertainty00 = adviceListFrom00.assignUncertainty(new Position(0, 0))
+		val opinionList00 = adviceListUncertainty00.compileAllAdviceToOpinions(lake)
 
-		return null
+		// create advice from 11
+		val adviceListFrom1111 = #[
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 1], -1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 1], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 5], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 8 && (state as Tile).y == 5], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 5], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 6], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 6], -1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 9], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 9], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 10], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 11], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
+		].toList
+
+		val adviceListUncertainty1111 = adviceListFrom1111.assignUncertainty(new Position(11, 11))
+		val opinionList1111 = adviceListUncertainty1111.compileAllAdviceToOpinions(lake)
+
+		return (opinionList00 + opinionList1111).toList
+	}
+
+	def List<Opinion> getCoop5SequentialOpinions() {
+		info("Compiling coop 5 sequential advice...")
+
+		// create advice from 00
+		val adviceListFrom00 = #[
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 1], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 1], -1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 2], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
+		].toList
+
+		val adviceListUncertainty00 = adviceListFrom00.assignUncertainty(new Position(0, 0))
+		val opinionList00 = adviceListUncertainty00.compileAllAdviceToOpinions(lake)
+
+		// create advice from 11
+		val adviceListFrom1111 = #[
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 5], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 6], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 9], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 11], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
+		].toList
+
+		val adviceListUncertainty1111 = adviceListFrom1111.assignUncertainty(new Position(11, 11))
+		val opinionList1111 = adviceListUncertainty1111.compileAllAdviceToOpinions(lake)
+
+		return (opinionList00 + opinionList1111).toList
+
 	}
 
 	def List<Opinion> getCoop10ParallelOpinions() {} // TODO
 
 	def List<Opinion> getCoop5ParallelOpinions() {} // TODO
 
-	def List<Opinion> getCoop5SequentialOpinions() {} // TODO
-
 	// 2 Run one experiment with human advisors with uncertainty as a function of distance
-	def void runAdvisedAgentCoop(String experimentMode) {
-	} // TODO
+	def void runAdvisedAgentCoop(CoopExperimentMode experimentMode) {
+		info('''Starting advised agent («experimentMode»)''')
 
-	// Experiment Runner
+		// 1 SET UP RL AGENT
+		val Agent agent = prepareExperiment()
+
+		if (!(explorationStrategy instanceof PolicyBasedExploration)) {
+			throw new IllegalArgumentException
+		}
+
+		(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
+
+		// 2 GET OPINIONS
+		val opinionList = switch (experimentMode) {
+			case SEQUENTIAL_10:
+				getCoop10SequentialOpinions()
+			case SEQUENTIAL_5:
+				getCoop5SequentialOpinions()
+			case PARALLEL_10:
+				getCoop10ParallelOpinions()
+			case PARALLEL_5:
+				getCoop5ParallelOpinions()
+			default:
+				throw new IllegalArgumentException("Incorrect experiment mode")
+		}
+
+		// 3 SHAPE POLICY
+		info("Shaping policy...")
+		lake.shapePolicy(opinionList)
+
+		// 4 AGENT STARTS EXPLORATION
+		info("Agent starting exploration...")
+		agent.currentState = lake.states.head
+	}
+
+// Experiment Runner
 	@Test
 	def void runner() {
 		info("=======================================================================")
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runAdvisedAgentSingleAdvisor('all') // Change experiment type here + change explorationStrategy up around line #40-41
+			runAdvisedAgentCoop(CoopExperimentMode.SEQUENTIAL_10) // Change experiment type here + change explorationStrategy up around line #40-41
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")
