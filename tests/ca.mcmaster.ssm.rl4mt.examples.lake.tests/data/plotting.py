@@ -1,5 +1,26 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from enum import Enum
+
+class PlotType(Enum):
+    ADVISED_ALL = "advisedAll.csv"
+    ADVISED_HOLES = "advisedHoles.csv"
+    ADVISED_HUMAN_10 = "advisedHuman10.csv"
+    ADVISED_HUMAN_5 = "advisedHuman5.csv"
+    COOP10 = "coop10.csv"
+    COOP5 = "coop5.csv"
+
+    @staticmethod
+    def list_options():
+        return [f"{i + 1}. {atype.name}" for i, atype in enumerate(PlotType)]
+
+    @staticmethod
+    def get_by_number(number):
+        advised_types = list(PlotType)
+        if 1 <= number <= len(advised_types):
+            return advised_types[number - 1]
+        else:
+            raise ValueError("Invalid selection number.")
 
 def process_advised_synthetic(df, u_values):
     average_cumulative_reward_dict = {}
@@ -12,84 +33,166 @@ def process_advised_synthetic(df, u_values):
     average_cumulative_reward_df.columns = range(average_cumulative_reward_df.shape[1])
     return average_cumulative_reward_df
 
+def process_advised_human(df):
+    midpoint = len(df) // 2
+    sequential, parallel= df.iloc[:midpoint], df.iloc[midpoint:]
+
+    cumulative_first = sequential.cumsum(axis=1)
+    average_sequential = cumulative_first.mean(axis=0)
+
+    cumulative_second = parallel.cumsum(axis=1)
+    average_parallel = cumulative_second.mean(axis=0)
+
+    df = pd.DataFrame([average_sequential, average_parallel])
+    df.insert(0, 'Type', ['sequential', 'parallel'])
+
+    return df
+
 def process_unadvised(df):
     cumulative = df.cumsum(axis=1)
     average = cumulative.mean(axis=0)
     return pd.DataFrame([average])
 
-def plot(random_processed, unadvised_processed, advised_processed, title, show_log=True, show_linear=True, save=False, show=True):
-    colors = ['orange', 'yellowgreen', 'dodgerblue', 'darkviolet', 'hotpink', 'black', 'black']
-    labels = ['Advice@u=0.0', 'Advice@u=0.2', 'Advice@u=0.4', 'Advice@u=0.6', 'Advice@u=0.8', 'No advice', 'Random']
+def plot_synthetic(random_processed, unadvised_processed, advised_processed, title, save, show, titles):
+    import matplotlib.pyplot as plt
 
     def plot_variant(ax, yscale='linear'):
-        lines = []
-        for i in range(advised_processed.shape[0]):
-            line, = ax.plot(advised_processed.columns, advised_processed.iloc[i], label=labels[i], color=colors[i])
+        lines, labels = [], []
+        for idx, row in advised_processed.iterrows():
+            line, = ax.plot(row, label=f'Advised u={idx}')
             lines.append(line)
-            
-        line_no_advice, = ax.plot(unadvised_processed.columns, unadvised_processed.iloc[0], label=labels[-2], color=colors[-2], linestyle="--")
-        lines.append(line_no_advice)
-        
-        line_random, = ax.plot(random_processed.columns, random_processed.iloc[0], label=labels[-1], color=colors[-1], linestyle=":")
-        lines.append(line_random)
+            labels.append(f'Advised u={idx}')
 
-        ax.set_title(title, fontweight="normal")
-        ax.set_xlabel("Episode", fontweight="normal")
-        ax.set_ylabel("Cumulative Reward", fontweight="normal")
-        ax.set_ylim([1 if yscale == 'log' else 0, 10000])
+        line_no_advice, = ax.plot(unadvised_processed.iloc[0], label='No advice', color='black', linestyle='--')
+        lines.append(line_no_advice)
+        labels.append('No advice')
+
+        line_random, = ax.plot(random_processed.iloc[0], label='Random', color='black', linestyle=':')
+        lines.append(line_random)
+        labels.append('Random')
+
+        if titles:
+            ax.set_title(f"Synthetic: {title} ({yscale} scale)")
+        ax.set_xlabel('Episode')
+        ax.set_ylabel('Cumulative Reward')
         ax.set_yscale(yscale)
+        ax.set_ylim([1 if yscale == 'log' else 0, 10000])
+
         legend_loc = 'lower right' if yscale == 'log' else 'upper left'
         ax.legend(lines, labels, loc=legend_loc)
 
-        return ax.figure
+    # Linear plot
+    fig_linear, ax_linear = plt.subplots(figsize=(8, 6))
+    plot_variant(ax_linear, yscale='linear')
+    plt.tight_layout()
+    if save:
+        fig_linear.savefig(f"{title}_synthetic_linear.pdf", bbox_inches='tight')
+    if show:
+        plt.show()
+    else:
+        plt.close(fig_linear)
 
-    if show_linear:
-        fig, ax = plt.subplots(figsize=(8, 6))
-        plot_variant(ax, yscale='linear')
-        plt.tight_layout()
-        if save:
-            fig.savefig(f"{title}_linear.pdf", bbox_inches='tight')
-        if show:
-            plt.show()
-        else:
-            plt.close()
+    # Log plot
+    fig_log, ax_log = plt.subplots(figsize=(8, 6))
+    plot_variant(ax_log, yscale='log')
+    plt.tight_layout()
+    if save:
+        fig_log.savefig(f"{title}_synthetic_log.pdf", bbox_inches='tight')
+    if show:
+        plt.show()
+    else:
+        plt.close(fig_log)
 
-    if show_log:
-        fig, ax = plt.subplots(figsize=(8, 6))
-        plot_variant(ax, yscale='log')
-        plt.tight_layout()
-        if save:
-            fig.savefig(f"{title}_log.pdf", bbox_inches='tight')
-        if show:
-            plt.show()
-        else:
-            plt.close()
 
-def process_and_plot(file_name, save=False, show=True):
+def plot_human(random_processed, unadvised_processed, advised_processed, title, save, show, titles):
+    import matplotlib.pyplot as plt
+
+    def plot_variant(ax, yscale='linear'):
+        lines, labels = [], []
+        for _, row in advised_processed.iterrows():
+            label = row['Type']
+            line, = ax.plot(row[1:], label=label)
+            lines.append(line)
+            labels.append(label)
+
+        line_no_advice, = ax.plot(unadvised_processed.iloc[0], label='No advice', color='black', linestyle='--')
+        lines.append(line_no_advice)
+        labels.append('No advice')
+
+        line_random, = ax.plot(random_processed.iloc[0], label='Random', color='black', linestyle=':')
+        lines.append(line_random)
+        labels.append('Random')
+
+        if titles:
+            ax.set_title(f"Human: {title} ({yscale} scale)")
+        ax.set_xlabel('Episode')
+        ax.set_ylabel('Cumulative Reward')
+        ax.set_yscale(yscale)
+        ax.set_ylim([1 if yscale == 'log' else 0, 10000])
+
+        legend_loc = 'lower right' if yscale == 'log' else 'upper left'
+        ax.legend(lines, labels, loc=legend_loc)
+
+    # Linear plot
+    fig_linear, ax_linear = plt.subplots(figsize=(8, 6))
+    plot_variant(ax_linear, yscale='linear')
+    plt.tight_layout()
+    if save:
+        fig_linear.savefig(f"{title}_human_linear.pdf", bbox_inches='tight')
+    if show:
+        plt.show()
+    else:
+        plt.close(fig_linear)
+
+    # Log plot
+    fig_log, ax_log = plt.subplots(figsize=(8, 6))
+    plot_variant(ax_log, yscale='log')
+    plt.tight_layout()
+    if save:
+        fig_log.savefig(f"{title}_human_log.pdf", bbox_inches='tight')
+    if show:
+        plt.show()
+    else:
+        plt.close(fig_log)
+
+
+def process_and_plot(plot_type: PlotType, save=False, show=True, titles=True):
     random_data = pd.read_csv('random.csv', header=None) 
     random_processed = process_unadvised(random_data)
 
     unadvised_data = pd.read_csv('unadvised.csv', header=None) 
     unadvised_processed = process_unadvised(unadvised_data)
 
-    advised_data = pd.read_csv(file_name, header=None)
-    u_values = [0.0, 0.2, 0.4, 0.6, 0.8]
-    advised_processed = process_advised_synthetic(advised_data, u_values)
-    plot(random_processed, unadvised_processed, advised_processed, title=file_name.replace(".csv", ""), save=save, show=show)
+    if plot_type in [PlotType.ADVISED_ALL, PlotType.ADVISED_HOLES, PlotType.ADVISED_HUMAN_10, PlotType.ADVISED_HUMAN_5]:
+        advised_data = pd.read_csv(plot_type.value, header=None)
+        u_values = [0.0, 0.2, 0.4, 0.6, 0.8]
+        advised_processed = process_advised_synthetic(advised_data, u_values)
+        plot_synthetic(random_processed, unadvised_processed, advised_processed, plot_type.name, save=save, show=show, titles=titles)
+    else:
+        advised_data = pd.read_csv(plot_type.value, header=None)
+        advised_processed = process_advised_human(advised_data)
+        plot_human(random_processed, unadvised_processed, advised_processed, plot_type.name, save=save, show=show, titles=titles)
 
 if __name__ == "__main__":
-    print("Enter the name of the advised data CSV file")
-    print("[advisedAll.csv, advisedHoles.csv, advisedHuman10.csv, advisedHuman5.csv]")
-    file_name = input("File name: ")
+    print("Select the advised data CSV file by number:")
+    print("\n".join(PlotType.list_options()))
 
-    show_input = input("Show plots? (y/n): ")
-    show = show_input == 'y'
+    while True:
+        try:
+            file_number = int(input("Enter number: "))
+            plot_type = PlotType.get_by_number(file_number)
+            break
+        except (ValueError, IndexError):
+            print("Invalid input. Please enter a number between 1 and 6.")
 
-    save_input = input("Save plots? (y/n): ")
-    save = save_input == 'y'
+    show = input("Show plots? (y/n): ") == 'y'
+
+    save = input("Save plots? (y/n): ") == 'y'
+
+    titles = input("Show plot titles? (y/n): ") == 'y'
 
     try:
-        process_and_plot(file_name, save=save, show=show)
+        process_and_plot(plot_type, save=save, show=show, titles=titles)
     except FileNotFoundError:
-        print(f"Error: File '{file_name}' not found.")
+        print(f"Error: File '{plot_type}' not found.")
 
