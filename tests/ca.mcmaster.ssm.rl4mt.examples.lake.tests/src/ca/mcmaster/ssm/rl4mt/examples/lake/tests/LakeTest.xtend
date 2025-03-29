@@ -177,7 +177,7 @@ class LakeTest {
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 3], 2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2),
-			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 2], 2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 4], 2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 5], 2),
@@ -296,6 +296,7 @@ class LakeTest {
 		val adviceListFrom0_0 = #[
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 0], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 0], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 1], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 1], -1),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 2], 1),
@@ -386,7 +387,7 @@ class LakeTest {
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 1], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 2], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2),
-			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 2], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 10], 1),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
@@ -427,7 +428,7 @@ class LakeTest {
 		val adviceListFrom11_0 = #[
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 2], -2),
-			new Advice(lake.states.findFirst[state|(state as Tile).x == 3 && (state as Tile).y == 3], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2),
 			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 10], 1),
@@ -497,7 +498,7 @@ class LakeTest {
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runAdvisedAgentCoop(CoopExperimentMode.PARALLEL_5) // Change experiment type here + change explorationStrategy up around line #40-41
+			runAdvisedAgentCoop(CoopExperimentMode.SEQUENTIAL_5) // Change experiment type here + change explorationStrategy up around line #40-41
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")
