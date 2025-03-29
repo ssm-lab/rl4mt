@@ -28,6 +28,8 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import ca.mcmaster.ssm.rl4mt.rl.exploration.RandomExploration
+import java.util.Map
+import org.eclipse.xtend.lib.annotations.Accessors
 
 class LakeTest {
 
@@ -37,7 +39,7 @@ class LakeTest {
 	val NUMBER_OF_EXPERIMENTS = 30
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
-	//var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
+	// var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
 	var ExplorationStrategy explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
@@ -90,7 +92,7 @@ class LakeTest {
 		val Agent agent = prepareExperiment
 
 		info("Starting random agent...")
-		
+
 		if (!(explorationStrategy instanceof RandomExploration)) {
 			throw new IllegalArgumentException
 		}
@@ -160,27 +162,24 @@ class LakeTest {
 	def List<Opinion> getHuman10Opinions(Double uncertainty) {
 		info("Compiling human 10 advice...")
 		// create advice
-		val advice1 = new Advice(lake.states.findFirst[state|(state as Tile).x == 1 && (state as Tile).y == 1], 1)
-		val advice2 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2)
-		val advice3 = new Advice(lake.states.findFirst[state|(state as Tile).x == 2 && (state as Tile).y == 2], 1)
-		val advice4 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 3], 1)
-		val advice5 = new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 3], 2)
-		val advice6 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2)
-		val advice7 = new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2)
-		val advice8 = new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 2], 2)
-		val advice9 = new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2)
-		val advice10 = new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
-		val advice11 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 5], 2)
-		val advice12 = new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2)
-		val advice13 = new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 11], -2)
-		val advice14 = new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)
-
-		val adviceListHuman5 = (#[advice1] + #[advice2] + #[advice3] + #[advice4] + #[advice5] + #[advice6] +
-			#[advice7] + #[advice8] + #[advice9] + #[advice10] + #[advice11] + #[advice12] + #[advice13] + #[advice14]).
-			toList
+		val adviceListHuman = #[
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 1 && (state as Tile).y == 1], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 1], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 2 && (state as Tile).y == 2], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 3], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 3], 2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 2], 2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 9 && (state as Tile).y == 4], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 5], 2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 6], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 10 && (state as Tile).y == 11], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 11 && (state as Tile).y == 11], 2)].toList
 
 		// compile advice into opinions
-		val opinionList = adviceListHuman5.compileAllAdviceToOpinions(uncertainty, lake)
+		val opinionList = adviceListHuman.compileAllAdviceToOpinions(uncertainty, lake)
 
 		return opinionList
 
@@ -250,12 +249,59 @@ class LakeTest {
 	}
 
 	// COOP ADVISORS
-	def List<Opinion> getCoop10Opinions() {} // TODO
+	def Map<Advice, Double> assignUncertainty(List<Advice> adviceList, Position position) {
+		val adviceListWithUncertainty = <Advice, Double>newHashMap
+		adviceList.forEach [ it |
+			adviceListWithUncertainty.put(it, 0.0)
+		]
+		adviceListWithUncertainty
+	}
 
-	def List<Opinion> getCoop5Opinions() {} // TODO
+	static class Position {
+		@Accessors int x
+		@Accessors int y
+
+		new(int x, int y) {
+			this.x = x
+			this.y = y
+		}
+	}
+
+	def List<Opinion> getCoop10SequentialOpinions() {
+		info("Compiling coop 10 sequential advice...")
+
+		// create advice
+		val adviceListFrom00 = #[
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 0], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 0], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 1], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 1], -1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 2], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 2], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 0 && (state as Tile).y == 3], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 3], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 3], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 7 && (state as Tile).y == 3], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 4 && (state as Tile).y == 4], -2),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 6 && (state as Tile).y == 4], 1),
+			new Advice(lake.states.findFirst[state|(state as Tile).x == 5 && (state as Tile).y == 5], -2)
+		].toList
+
+		val adviceListUncertainty = adviceListFrom00.assignUncertainty(new Position(0, 0))
+		val opinionList00 = adviceListUncertainty.compileAllAdviceToOpinions(lake)
+
+		return null
+	}
+
+	def List<Opinion> getCoop10ParallelOpinions() {} // TODO
+
+	def List<Opinion> getCoop5ParallelOpinions() {} // TODO
+
+	def List<Opinion> getCoop5SequentialOpinions() {} // TODO
 
 	// 2 Run one experiment with human advisors with uncertainty as a function of distance
-	def void runAdvisedAgentCoop(String experimentMode) {} // TODO
+	def void runAdvisedAgentCoop(String experimentMode) {
+	} // TODO
 
 	// Experiment Runner
 	@Test
@@ -264,7 +310,7 @@ class LakeTest {
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runRandomAgent() // Change experiment type here + change explorationStrategy up around line #40-41
+			runAdvisedAgentSingleAdvisor('all') // Change experiment type here + change explorationStrategy up around line #40-41
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")

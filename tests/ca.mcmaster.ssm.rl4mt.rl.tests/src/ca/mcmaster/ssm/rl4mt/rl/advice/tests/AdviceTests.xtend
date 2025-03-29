@@ -10,6 +10,10 @@ import org.junit.jupiter.api.Test
 import static org.junit.Assert.assertEquals
 import static org.junit.Assert.assertTrue
 import static org.junit.Assert.assertThrows
+import ca.mcmaster.ssm.rl4mt.rl.advice.Advice
+import ca.mcmaster.ssm.rl4mt.rl.rlFactory
+import ca.mcmaster.ssm.rl4mt.rl.impl.StateImpl
+import ca.mcmaster.ssm.rl4mt.rl.impl.EnvironmentImpl
 
 class AdviceTests {
 
@@ -84,7 +88,7 @@ class AdviceTests {
 		assertEquals(expectedPriorProbability, opinionQuantifier.priorProbability, 0.01)
 	}
 
-	@Test 
+	@Test
 	def void testOpinionQuantifierToProbability() {
 		val opinionQuantifier = new OpinionQuantifier(0.5, 0.25, 0.25, 0.5)
 		val double expectedProbability = 0.625
@@ -92,14 +96,5 @@ class AdviceTests {
 		assertEquals(expectedProbability, this.opinionTools.opinionQuantifierToProbability(opinionQuantifier), 0.01)
 
 	}
-	
-	@Test
-	def void testIllegalOpinionParameters() {
-		
-	}
-	
-	
-	
-	
 
 }
