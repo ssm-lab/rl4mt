@@ -14,7 +14,3 @@
 - Check out the contents of the [/examples](examples) folder of this repository and import them into the running Eclipse instance
 - Generate the model and edit code using the `genmodel` in [/examples/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/models](/examples/ca.mcmaster.ssm.rl4mt.examples.lake.metamodel/models)
 - Create a suitable Run configuration
-
-## Plugin architecture
-
-![Alt text](doc/plugin-dependencies.jpg?raw=true "Plugin dependencies")
