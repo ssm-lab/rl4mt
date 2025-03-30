@@ -39,7 +39,7 @@ class LakeTest {
 	val NUMBER_OF_EXPERIMENTS = 30
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
-	// var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
+	//var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
 	var ExplorationStrategy explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
@@ -498,7 +498,7 @@ class LakeTest {
 		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
 		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runAdvisedAgentCoop(CoopExperimentMode.SEQUENTIAL_5) // Change experiment type here + change explorationStrategy up around line #40-41
+			runAdvisedAgentCoop(CoopExperimentMode.PARALLEL_5) // Change experiment type here + change explorationStrategy up around line #40-41
 			info("FINISHED EXPERIMENT\n")
 		}
 		info("DONE")
