@@ -36,7 +36,7 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val NUMBER_OF_EXPERIMENTS = 30
+	val NUMBER_OF_EXPERIMENTS = 5
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
 	//var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
@@ -89,32 +89,48 @@ class LakeTest {
 
 	// RANDOM AGENT
 	def void runRandomAgent() {
-		val Agent agent = prepareExperiment
+		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
+			info('''=============== EXPERIMENT NUMBER: «experimentNumber» ===============''')
 
-		info("Starting random agent...")
+			// 1 SET UP RL AGENT
+			val Agent agent = prepareExperiment
 
-		if (!(explorationStrategy instanceof RandomExploration)) {
-			throw new IllegalArgumentException
+			info("Starting random agent...")
+
+			if (!(explorationStrategy instanceof RandomExploration)) {
+				throw new IllegalArgumentException
+			}
+
+			// 2 AGENT STARTS EXPLORATION 
+			debug('''Agent starts on tile (0, 0).''')
+			agent.currentState = lake.states.head
+
 		}
-
-		debug('''Agent starts on tile (0, 0).''')
-		agent.currentState = lake.states.head
+		info("=============== FINISHED EXPERIMENTS ===============")
 	}
 
 	// UNADVISED AGENT
 	def void runUnadvisedAgent() {
-		val Agent agent = prepareExperiment
+		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
+			info('''=============== EXPERIMENT NUMBER: «experimentNumber» ===============''')
 
-		info("Starting unadvised agent...")
+			// 1 SET UP RL AGENT
+			val Agent agent = prepareExperiment
 
-		if (!(explorationStrategy instanceof PolicyBasedExploration)) {
-			throw new IllegalArgumentException
+			info("Starting unadvised agent...")
+
+			if (!(explorationStrategy instanceof PolicyBasedExploration)) {
+				throw new IllegalArgumentException
+			}
+
+			(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
+
+			// 2 AGENT STARTS EXPLORATION 
+			debug('''Agent starts on tile (0, 0).''')
+			agent.currentState = lake.states.head
+
 		}
-
-		(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
-
-		debug('''Agent starts on tile (0, 0).''')
-		agent.currentState = lake.states.head
+		info("=============== FINISHED EXPERIMENTS ===============")
 	}
 
 	// SINGLE ADVISOR
@@ -213,45 +229,51 @@ class LakeTest {
 
 	}
 
-	// Run one experiment with single advisor (human or oracle) with modulated uncertainty
+	// Run experiments with single advisor (human or oracle) with modulated uncertainty
 	def void runAdvisedAgentSingleAdvisor(SingleExperimentMode experimentMode) {
-		info('''Starting advised agent («experimentMode»)''')
+		info('''STARTING ADVISED AGENT («experimentMode»)''')
 		val List<Double> uncertaintyList = #[0.01, 0.2, 0.4, 0.6, 0.8]
-
 		for (uncertainty : uncertaintyList) {
-			info('''============ u = «uncertainty» ============''')
-			// 1 SET UP RL AGENT
-			val Agent agent = prepareExperiment()
+			info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
+			info('''===================== u = «uncertainty» =====================''')
 
-			if (!(explorationStrategy instanceof PolicyBasedExploration)) {
-				throw new IllegalArgumentException
+			for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
+				info('''=============== EXPERIMENT NUMBER: «experimentNumber» ===============''')
+
+				// 1 SET UP RL AGENT
+				val Agent agent = prepareExperiment()
+
+				if (!(explorationStrategy instanceof PolicyBasedExploration)) {
+					throw new IllegalArgumentException
+				}
+
+				(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
+
+				// 2 GET OPINIONS
+				val opinionList = switch (experimentMode) {
+					case ALL:
+						getAllOpinions(uncertainty)
+					case HOLES_AND_GOAL:
+						getHolesAndGoalsOpinions(uncertainty)
+					case HUMAN10:
+						getHuman10Opinions(uncertainty)
+					case HUMAN5:
+						getHuman5Opinions(uncertainty)
+					default:
+						throw new IllegalArgumentException("Incorrect experiment mode")
+				}
+
+				// 3 SHAPE POLICY
+				info("Shaping policy...")
+				lake.shapePolicy(opinionList)
+
+				// 4 AGENT STARTS EXPLORATION
+				info("Agent starting exploration...")
+				agent.currentState = lake.states.head
 			}
-
-			(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
-
-			// 2 GET OPINIONS
-			val opinionList = switch (experimentMode) {
-				case ALL:
-					getAllOpinions(uncertainty)
-				case HOLES_AND_GOAL:
-					getHolesAndGoalsOpinions(uncertainty)
-				case HUMAN10:
-					getHuman10Opinions(uncertainty)
-				case HUMAN5:
-					getHuman5Opinions(uncertainty)
-				default:
-					throw new IllegalArgumentException("Incorrect experiment mode")
-			}
-
-			// 3 SHAPE POLICY
-			info("Shaping policy...")
-			lake.shapePolicy(opinionList)
-
-			// 4 AGENT STARTS EXPLORATION
-			info("Agent starting exploration...")
-			agent.currentState = lake.states.head
+			info("=============== FINISHED EXPERIMENTS ===============\n")
 		}
-
+		info("DONE")
 	}
 
 	// COOP ADVISORS
@@ -453,55 +475,53 @@ class LakeTest {
 		val opinionList0_11 = adviceListUncertainty0_11.compileAllAdviceToOpinions(lake)
 
 		return (opinionList11_0 + opinionList0_11).toList
-	} 
+	}
 
-	// 2 Run one experiment with human advisors with uncertainty as a function of distance
+	// 2 Run experiments with human advisors with uncertainty as a function of distance
 	def void runAdvisedAgentCoop(CoopExperimentMode experimentMode) {
-		info('''Starting advised agent («experimentMode»)''')
+		info('''STARTING ADVISED AGENT («experimentMode»)''')
 
-		// 1 SET UP RL AGENT
-		val Agent agent = prepareExperiment()
+		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
+			info('''=============== EXPERIMENT NUMBER: «experimentNumber» ===============''')
 
-		if (!(explorationStrategy instanceof PolicyBasedExploration)) {
-			throw new IllegalArgumentException
+			// 1 SET UP RL AGENT
+			val Agent agent = prepareExperiment()
+
+			if (!(explorationStrategy instanceof PolicyBasedExploration)) {
+				throw new IllegalArgumentException
+			}
+
+			(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
+
+			// 2 GET OPINIONS
+			val opinionList = switch (experimentMode) {
+				case SEQUENTIAL_10:
+					getCoop10SequentialOpinions()
+				case SEQUENTIAL_5:
+					getCoop5SequentialOpinions()
+				case PARALLEL_10:
+					getCoop10ParallelOpinions()
+				case PARALLEL_5:
+					getCoop5ParallelOpinions()
+				default:
+					throw new IllegalArgumentException("Incorrect experiment mode")
+			}
+
+			// 3 SHAPE POLICY
+			info("Shaping policy...")
+			lake.shapePolicy(opinionList)
+
+			// 4 AGENT STARTS EXPLORATION
+			info("Agent starting exploration...")
+			agent.currentState = lake.states.head
+
 		}
-
-		(explorationStrategy as PolicyBasedExploration).initializePolicy(agent, lake.states)
-
-		// 2 GET OPINIONS
-		val opinionList = switch (experimentMode) {
-			case SEQUENTIAL_10:
-				getCoop10SequentialOpinions()
-			case SEQUENTIAL_5:
-				getCoop5SequentialOpinions()
-			case PARALLEL_10:
-				getCoop10ParallelOpinions()
-			case PARALLEL_5:
-				getCoop5ParallelOpinions()
-			default:
-				throw new IllegalArgumentException("Incorrect experiment mode")
-		}
-
-		// 3 SHAPE POLICY
-		info("Shaping policy...")
-		lake.shapePolicy(opinionList)
-
-		// 4 AGENT STARTS EXPLORATION
-		info("Agent starting exploration...")
-		agent.currentState = lake.states.head
+		info("=============== FINISHED EXPERIMENT ===============\n")
 	}
 
 // Experiment Runner
 	@Test
 	def void runner() {
-		info("=======================================================================")
-		info('''RUNNING «NUMBER_OF_EXPERIMENTS» EXPERIMENTS FOR «MAX_EPISODES» EPISODES (MAX STEPS = «MAX_STEPS») ON «lake.size»x«lake.size» LAKE''')
-		for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
-			info('''EXPERIMENT NUMBER: «experimentNumber»''')
-			runAdvisedAgentCoop(CoopExperimentMode.PARALLEL_5) // Change experiment type here + change explorationStrategy up around line #40-41
-			info("FINISHED EXPERIMENT\n")
-		}
-		info("DONE")
-
+		runAdvisedAgentCoop(CoopExperimentMode.SEQUENTIAL_10)// Change experiment type here + change explorationStrategy up around line #40-41
 	}
 }

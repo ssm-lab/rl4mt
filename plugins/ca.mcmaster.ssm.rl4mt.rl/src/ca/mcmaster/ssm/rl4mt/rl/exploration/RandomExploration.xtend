@@ -33,4 +33,9 @@ class RandomExploration extends ExplorationStrategy {
 		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
+	
+	override serializePolicyData(Agent agent) {
+		info("This agent has no policy")
+	}
+	
 }

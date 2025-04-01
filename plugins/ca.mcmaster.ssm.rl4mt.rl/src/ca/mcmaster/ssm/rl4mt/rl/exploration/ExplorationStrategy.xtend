@@ -12,7 +12,7 @@ import org.eclipse.xtend.lib.annotations.Accessors
 abstract class ExplorationStrategy {
 	extension Logger logger = Logger.getLogger(RandomExploration)
 
-	val REWARD_FILE_PATH = "data//policyExplorationReward.csv"
+	var REWARD_FILE_PATH = "data//rewardData.csv"
 
 	@Accessors val int MAX_EPISODES
 	@Accessors val int MAX_STEPS
@@ -39,7 +39,7 @@ abstract class ExplorationStrategy {
 	}
 
 	def void serializeRewardData() {
-		debug('''Serializing reward data''')
+		info('''Serializing reward data''')
 
 		val writer = new FileWriter(REWARD_FILE_PATH, true)
 		val collect = this.episodeRewards.stream().map[it.toString].collect(Collectors.joining(","))
@@ -51,5 +51,7 @@ abstract class ExplorationStrategy {
 		debug('''Reward data serialized''')
 		resetExplorationStrategyData()
 	}
+	
+	def abstract void serializePolicyData(Agent agent)
 
 }

@@ -8,8 +8,10 @@ import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry
 import ca.mcmaster.ssm.rl4mt.rl.State
 import ca.mcmaster.ssm.rl4mt.rl.policy.PolicyTools
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
+import java.io.FileWriter
 import java.util.List
 import java.util.Map
+import java.util.stream.Collectors
 import org.apache.commons.math3.distribution.EnumeratedDistribution
 import org.apache.commons.math3.util.Pair
 import org.apache.log4j.Logger
@@ -18,6 +20,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	val ALPHA = 0.9
 	val GAMMA = 1.0
 	val DEFAULT_THETA = 0.0
+	var POLICY_FILE_PATH = "data//policyData.csv"
 
 	extension Logger logger = Logger.getLogger(PolicyBasedExploration)
 	extension PolicyTools policyTools = new PolicyTools()
@@ -126,4 +129,31 @@ class PolicyBasedExploration extends ExplorationStrategy {
 		debug('''Clearing old state trajectory data''')
 		agent.currentStateTrajectory.stepsTakenInEpisode.clear()
 	}
+
+	override void serializePolicyData(Agent agent) {
+		info('''SERIALIZING POLICY DATA...''')
+		// printPolicyProbabilities(agent)
+		val file = new java.io.File(this.POLICY_FILE_PATH)
+		val writer = new java.io.BufferedWriter(new java.io.FileWriter(file, true))
+
+		val policyEntries = agent.policy.entries
+		val allActions = policyEntries.map[it.action].toSet
+		val entriesByState = policyEntries.groupBy[it.state]
+
+		entriesByState.keySet.sortBy[it.toString].forEach [ state |
+			val entries = entriesByState.get(state)
+			val probs = computeProbability(entries)
+
+			writer.append(state + ",")
+			allActions.forEach [ action |
+				val prob = probs.entrySet.findFirst [
+					key.state == state && key.action == action
+				].value
+				writer.append(String.format("%.3f,", prob))
+			]
+		]
+		writer.append("\n")
+		writer.close()
+	}
+
 }

@@ -1,14 +1,17 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from enum import Enum
+import os
+
+NUMBER_OF_EXPERIMENTS = 10
 
 class PlotType(Enum):
-    ADVISED_ALL = "advisedAll.csv"
-    ADVISED_HOLES_AND_GOAL = "advisedHolesAndGoal.csv"
-    ADVISED_HUMAN_10 = "advisedHuman10.csv"
-    ADVISED_HUMAN_5 = "advisedHuman5.csv"
-    COOP10 = "advisedCoop10.csv"
-    COOP5 = "advisedCoop5.csv"
+    ADVISED_ALL = "allRewardData.csv"
+    ADVISED_HOLES_AND_GOAL = "holesAndGoalRewardData.csv"
+    ADVISED_HUMAN_10 = "human10RewardData.csv"
+    ADVISED_HUMAN_5 = "human5RewardData.csv"
+    COOP10 = "advisedCoop10.csv" # TODO
+    COOP5 = "advisedCoop5.csv" # TODO
 
     @staticmethod
     def list_options():
@@ -25,7 +28,9 @@ class PlotType(Enum):
 def process_advised_synthetic(df, u_values):
     average_cumulative_reward_dict = {}
     for i, u in enumerate(u_values):
-        group = df.iloc[i::len(u_values)].reset_index(drop=True)
+        start_idx = i * NUMBER_OF_EXPERIMENTS
+        end_idx = (i + 1) * NUMBER_OF_EXPERIMENTS
+        group = df.iloc[start_idx:end_idx].reset_index(drop=True)
         cumulative_sum = group.cumsum(axis=1)
         average_cumulative_reward = cumulative_sum.mean(axis=0)
         average_cumulative_reward_dict[u] = average_cumulative_reward
@@ -58,10 +63,10 @@ def plot_synthetic(random_processed, unadvised_processed, advised_processed, tit
 
     def plot_variant(ax, yscale='linear'):
         lines, labels = [], []
-        for idx, row in advised_processed.iterrows():
-            line, = ax.plot(row, label=f'Advised u={idx}')
+        for u_value, row in advised_processed.iterrows():
+            line, = ax.plot(row.index, row.values, label=f'Advised u={u_value:.3f}')
             lines.append(line)
-            labels.append(f'Advised u={idx}')
+            labels.append(f'Advised u={u_value:.3f}')
 
         line_no_advice, = ax.plot(unadvised_processed.iloc[0], label='No advice', color='black', linestyle='--')
         lines.append(line_no_advice)
@@ -194,5 +199,5 @@ if __name__ == "__main__":
     try:
         process_and_plot(plot_type, save=save, show=show, titles=titles)
     except FileNotFoundError:
-        print(f"Error: File '{plot_type}' not found.")
-
+        #print(f"Error: File '{plot_type}' not found.")
+        print(f"Error: File '{plot_type.value}' not found. Make sure it's in: {os.getcwd()}")

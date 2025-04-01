@@ -91,10 +91,6 @@ class RuntimeTransformations {
 		debug('''Agent in terminating state. Saving state trajectory data.''')
 		agent.saveStateTrajectoryData
 
-//		if (explorationStrategy instanceof PolicyBasedExploration) {
-//			debug('''POLICY «(explorationStrategy as PolicyBasedExploration).printPolicyProbabilities(agent.eContainer as Environment)»''')
-//		}
-
 		if (MAX_EPISODES >= currentEpisodeNumber) {
 			debug('''Episode: «currentEpisodeNumber»''')
 			debug('''========================================================
@@ -110,6 +106,7 @@ class RuntimeTransformations {
 			agent.currentState = initState
 		} else {
 			serializeRewardData
+			serializePolicyData(agent)
 		}
 	}
 }
