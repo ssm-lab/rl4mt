@@ -1,11 +1,13 @@
 package ca.mcmaster.ssm.rl4mt.rl.transformations
 
+import ca.mcmaster.ssm.rl4mt.rl.Action
 import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.Environment
 import ca.mcmaster.ssm.rl4mt.rl.exploration.ExplorationStrategy
-import ca.mcmaster.ssm.rl4mt.rl.exploration.PolicyBasedExploration
 import ca.mcmaster.ssm.rl4mt.rl.queries.RuntimeQueries
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
+import java.util.ArrayList
+import java.util.List
 import org.apache.log4j.Logger
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.viatra.query.runtime.api.ViatraQueryEngine
@@ -13,6 +15,7 @@ import org.eclipse.viatra.query.runtime.emf.EMFScope
 import org.eclipse.viatra.transformation.runtime.emf.modelmanipulation.IModelManipulations
 import org.eclipse.viatra.transformation.runtime.emf.modelmanipulation.SimpleModelManipulations
 import org.eclipse.viatra.transformation.runtime.emf.rules.EventDrivenTransformationRuleGroup
+import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRule
 import org.eclipse.viatra.transformation.runtime.emf.rules.eventdriven.EventDrivenTransformationRuleFactory
 import org.eclipse.viatra.transformation.runtime.emf.transformation.eventdriven.EventDrivenTransformation
 
@@ -27,6 +30,9 @@ class RuntimeTransformations {
 
 	var ViatraQueryEngine engine
 
+//	new(Resource resource, ExplorationStrategy explorationStrategy, List<Action> externalActions) {
+//		this.externalActions = externalActions
+
 	new(Resource resource, ExplorationStrategy explorationStrategy) {
 		val scope = new EMFScope(resource)
 		engine = ViatraQueryEngine.on(scope)
@@ -34,7 +40,7 @@ class RuntimeTransformations {
 		this.manipulation = new SimpleModelManipulations(engine)
 
 		debug('''Initialize event-driven transformations''')
-		EventDrivenTransformation.forEngine(engine).addRules(rules) // .setConflictResolver(new PolicyBasedTransformationResolver)
+		EventDrivenTransformation.forEngine(engine).addRules(rules).setConflictResolver(new PolicyBasedTransformationResolver)
 		.build
 		debug('''Successfully initialized event-driven transformations''')
 
@@ -44,18 +50,34 @@ class RuntimeTransformations {
 	}
 
 	def getRules() {
-		new EventDrivenTransformationRuleGroup(
+		val rules = new EventDrivenTransformationRuleGroup(
 			agentInNonTerminatingStateRule,
 			agentInTerminatingStateRule
-		// agentMoveRightRule
 		)
+		
+//		registerExternalActions()
+//		rules.addAll(new EventDrivenTransformationRuleGroup(externalRules))
+
+		return rules
 	}
+
+//	val List<Action> externalActions
+//	val externalRules = new ArrayList<EventDrivenTransformationRule>
+//
+//	def void registerExternalActions() {
+//		externalActions.forEach[it.registerExternalAction]
+//	}
+//
+//	def registerExternalAction(Action action) {
+//		val rule = createRule(agentInNonTerminatingState).name(action.class.canonicalName).action [
+//			action.execute(agent)
+//		].build
+//		externalRules.add(rule)
+//	}
+
 
 	var currentSteps = 0
 
-	// val agentMoveRightRule = createRule(agentInNonTerminatingState).name("AgentMoveRightRule").action [
-	// print('''Will move right''')
-	// ].build
 	val agentInNonTerminatingStateRule = createRule(agentInNonTerminatingState).name("AgentInNonTerminatingStateRule").
 		action [
 			if (MAX_STEPS > currentSteps) {

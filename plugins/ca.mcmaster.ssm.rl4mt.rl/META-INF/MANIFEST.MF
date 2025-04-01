@@ -6,6 +6,7 @@ Bundle-Vendor: Sustainable Systems and Methods (SSM) Lab
 Bundle-Version: 0.0.1.qualifier
 Export-Package: ca.mcmaster.ssm.rl4mt.rl.advice,
  ca.mcmaster.ssm.rl4mt.rl.exploration,
+ ca.mcmaster.ssm.rl4mt.rl.policy,
  ca.mcmaster.ssm.rl4mt.rl.transformations
 Automatic-Module-Name: ca.mcmaster.ssm.rl4mt.rl
 Bundle-RequiredExecutionEnvironment: JavaSE-21
