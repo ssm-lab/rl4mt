@@ -8,10 +8,11 @@ import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry
 import ca.mcmaster.ssm.rl4mt.rl.State
 import ca.mcmaster.ssm.rl4mt.rl.policy.PolicyTools
 import ca.mcmaster.ssm.rl4mt.rl.rlFactory
+import java.io.BufferedWriter
+import java.io.File
 import java.io.FileWriter
 import java.util.List
 import java.util.Map
-import java.util.stream.Collectors
 import org.apache.commons.math3.distribution.EnumeratedDistribution
 import org.apache.commons.math3.util.Pair
 import org.apache.log4j.Logger
@@ -132,9 +133,9 @@ class PolicyBasedExploration extends ExplorationStrategy {
 
 	override void serializePolicyData(Agent agent) {
 		info('''SERIALIZING POLICY DATA...''')
-		// printPolicyProbabilities(agent)
-		val file = new java.io.File(this.POLICY_FILE_PATH)
-		val writer = new java.io.BufferedWriter(new java.io.FileWriter(file, true))
+
+		val file = new File(this.POLICY_FILE_PATH)
+		val writer = new BufferedWriter(new FileWriter(file, true))
 
 		val policyEntries = agent.policy.entries
 		val allActions = policyEntries.map[it.action].toSet
@@ -144,13 +145,16 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			val entries = entriesByState.get(state)
 			val probs = computeProbability(entries)
 
-			writer.append(state + ",")
+			val stateString = state.toString.replace("Tile (", "").replace(")", "").replace(" ", "")
+
+			writer.append(stateString + ",")
 			allActions.forEach [ action |
 				val prob = probs.entrySet.findFirst [
 					key.state == state && key.action == action
 				].value
 				writer.append(String.format("%.3f,", prob))
 			]
+			writer.append("\n")
 		]
 		writer.append("\n")
 		writer.close()

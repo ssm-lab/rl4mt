@@ -36,7 +36,7 @@ class LakeTest {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val NUMBER_OF_EXPERIMENTS = 5
+	val NUMBER_OF_EXPERIMENTS = 30
 	val MAX_EPISODES = 10000
 	val MAX_STEPS = 100
 	//var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
@@ -522,6 +522,6 @@ class LakeTest {
 // Experiment Runner
 	@Test
 	def void runner() {
-		runAdvisedAgentCoop(CoopExperimentMode.SEQUENTIAL_10)// Change experiment type here + change explorationStrategy up around line #40-41
+		runAdvisedAgentCoop(CoopExperimentMode.PARALLEL_5)// Change experiment type here + change explorationStrategy up around line #40-41
 	}
 }
