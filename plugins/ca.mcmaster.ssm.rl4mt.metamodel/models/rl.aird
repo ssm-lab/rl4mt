@@ -4,7 +4,7 @@
     <semanticResources>rl.ecore</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_4uaZIAKDEfCPjZt3OLCTzQ">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AqHrcAKEEfCPjZt3OLCTzQ" name="rl class diagram" repPath="#_AqDaAAKEEfCPjZt3OLCTzQ" changeId="1742425195464">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AqHrcAKEEfCPjZt3OLCTzQ" name="rl class diagram" repPath="#_AqDaAAKEEfCPjZt3OLCTzQ" changeId="1743396324115">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="rl.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -16,11 +16,15 @@
         <children xmi:type="notation:Node" xmi:id="_BUZXgAKEEfCPjZt3OLCTzQ" type="2003" element="_BUVtIAKEEfCPjZt3OLCTzQ">
           <children xmi:type="notation:Node" xmi:id="_BUZ-kAKEEfCPjZt3OLCTzQ" type="5007"/>
           <children xmi:type="notation:Node" xmi:id="_BUZ-kQKEEfCPjZt3OLCTzQ" type="7004">
+            <children xmi:type="notation:Node" xmi:id="_5aj5EA3qEfCz5_EHoGbDHQ" type="3010" element="_5ZvZsA3qEfCz5_EHoGbDHQ">
+              <styles xmi:type="notation:FontStyle" xmi:id="_5aj5EQ3qEfCz5_EHoGbDHQ" fontName="Segoe UI" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_5akgIA3qEfCz5_EHoGbDHQ"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_BUZ-kgKEEfCPjZt3OLCTzQ"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_BUZ-kwKEEfCPjZt3OLCTzQ"/>
           </children>
           <styles xmi:type="notation:ShapeStyle" xmi:id="_BUZXgQKEEfCPjZt3OLCTzQ" fontName="Segoe UI" fontHeight="8" italic="true"/>
-          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_BUZXggKEEfCPjZt3OLCTzQ" x="204" y="60" width="159"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_BUZXggKEEfCPjZt3OLCTzQ" x="96" y="60" width="398"/>
         </children>
         <children xmi:type="notation:Node" xmi:id="_CJdXQgKEEfCPjZt3OLCTzQ" type="2003" element="_CJa7AAKEEfCPjZt3OLCTzQ">
           <children xmi:type="notation:Node" xmi:id="_CJd-UAKEEfCPjZt3OLCTzQ" type="5007"/>
@@ -174,24 +178,24 @@
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_GnXbEQKGEfCPjZt3OLCTzQ" routing="Rectilinear"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_GnXbEgKGEfCPjZt3OLCTzQ" fontColor="7490599" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_GnXbEwKGEfCPjZt3OLCTzQ" points="[-34, 0, 6, -69]$[-34, 69, 6, 0]"/>
-          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_GnYCIAKGEfCPjZt3OLCTzQ" id="(0.6878980891719747,1.0)"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_GnXbEwKGEfCPjZt3OLCTzQ" points="[13, 0, 16, -69]$[13, 69, 16, 0]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_GnYCIAKGEfCPjZt3OLCTzQ" id="(0.4520202020202021,1.0)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_GnYCIQKGEfCPjZt3OLCTzQ" id="(0.4067796610169492,0.0)"/>
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_HcS38AKGEfCPjZt3OLCTzQ" type="4001" element="_HcOmmAKGEfCPjZt3OLCTzQ" source="_BUZXgAKEEfCPjZt3OLCTzQ" target="_CJdXQgKEEfCPjZt3OLCTzQ">
           <children xmi:type="notation:Node" xmi:id="_HcS39AKGEfCPjZt3OLCTzQ" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HcS39QKGEfCPjZt3OLCTzQ" x="125" y="92"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HcS39QKGEfCPjZt3OLCTzQ" x="144" y="92"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_HcS39gKGEfCPjZt3OLCTzQ" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HcS39wKGEfCPjZt3OLCTzQ" x="-19" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HcS39wKGEfCPjZt3OLCTzQ" x="12" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_HcS3-AKGEfCPjZt3OLCTzQ" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HcS3-QKGEfCPjZt3OLCTzQ" x="36"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HcS3-QKGEfCPjZt3OLCTzQ" x="42"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_HcS38QKGEfCPjZt3OLCTzQ" routing="Rectilinear"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_HcS38gKGEfCPjZt3OLCTzQ" fontColor="7490599" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_HcS38wKGEfCPjZt3OLCTzQ" points="[-108, 0, -323, -192]$[275, 0, 60, -192]$[275, 131, 60, -61]"/>
-          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HcTfAAKGEfCPjZt3OLCTzQ" id="(1.6878980891719746,0.3673469387755102)"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_HcS38wKGEfCPjZt3OLCTzQ" points="[60, 0, -192, -192]$[312, 0, 60, -192]$[312, 131, 60, -61]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HcTfAAKGEfCPjZt3OLCTzQ" id="(0.8484848484848485,0.3673469387755102)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HcTfAQKGEfCPjZt3OLCTzQ" id="(0.0,0.6224489795918368)"/>
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_OCzR7AKGEfCPjZt3OLCTzQ" type="4001" element="_OCwOogKGEfCPjZt3OLCTzQ" source="_PCVRsAKFEfCPjZt3OLCTzQ" target="_TNoNcAKFEfCPjZt3OLCTzQ">
@@ -355,6 +359,15 @@
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@conditionnalStyles.1/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_5ZvZsA3qEfCz5_EHoGbDHQ" name="getNeighboringStatesPolicyEntries(state State) : PolicyEntry" tooltipText="getNeighboringStatesPolicyEntries(state) : PolicyEntry">
+        <target xmi:type="ecore:EOperation" href="rl.ecore#//Environment/getNeighboringStatesPolicyEntries"/>
+        <semanticElements xmi:type="ecore:EOperation" href="rl.ecore#//Environment/getNeighboringStatesPolicyEntries"/>
+        <semanticElements xmi:type="ecore:EParameter" href="rl.ecore#//Environment/getNeighboringStatesPolicyEntries/state"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_5ZzEEA3qEfCz5_EHoGbDHQ" labelAlignment="LEFT">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
+      </ownedElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_CJa7AAKEEfCPjZt3OLCTzQ" name="State" tooltipText="" incomingEdges="_7NfY0QKFEfCPjZt3OLCTzQ _HcOmmAKGEfCPjZt3OLCTzQ _mhkt8gKGEfCPjZt3OLCTzQ _9pQ60wT6EfCNRtoolEtazA" width="12" height="10">
       <target xmi:type="ecore:EClass" href="rl.ecore#//State"/>
