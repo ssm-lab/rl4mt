@@ -1,6 +1,6 @@
 # RL4MT prototype
 
-### for the paper _Learning Complex Model Transformations by Reinforcement Learning with Uncertain Human Guidance_.
+### for the paper _Complex Model Transformations by Reinforcement Learning with Uncertain Human Guidance_.
 
 
 ## Setup guide
