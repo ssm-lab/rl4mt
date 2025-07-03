@@ -26,9 +26,10 @@ class LakeTestRandom {
 	extension Logger logger = Logger.getLogger(LakeTest)
 	extension MapTools mapTools = new MapTools()
 
-	val NUMBER_OF_EXPERIMENTS = 30
-	val MAX_EPISODES = 10000
-	val MAX_STEPS = 100
+	val NUMBER_OF_EXPERIMENTS = ExperimentSettings.NUMBER_OF_EXPERIMENTS
+	val MAX_EPISODES = ExperimentSettings.MAX_EPISODES
+	val MAX_STEPS = ExperimentSettings.MAX_STEPS
+	
 	var ExplorationStrategy explorationStrategy = new RandomExploration(MAX_EPISODES, MAX_STEPS)
 	
 

@@ -33,9 +33,10 @@ class LakeTestSingleAdvisor {
 	extension Logger logger = Logger.getLogger(LakeTestSingleAdvisor)
 	extension MapTools mapTools = new MapTools()
 
-	val NUMBER_OF_EXPERIMENTS = 30
-	val MAX_EPISODES = 10000
-	val MAX_STEPS = 100
+	val NUMBER_OF_EXPERIMENTS = ExperimentSettings.NUMBER_OF_EXPERIMENTS
+	val MAX_EPISODES = ExperimentSettings.MAX_EPISODES
+	val MAX_STEPS = ExperimentSettings.MAX_STEPS
+	
 	var ExplorationStrategy explorationStrategy = new PolicyBasedExploration(MAX_EPISODES, MAX_STEPS)
 	extension OpinionTools opinionTools = new OpinionTools()
 
