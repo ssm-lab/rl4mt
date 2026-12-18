@@ -78,7 +78,7 @@ class PolicyBasedExploration extends ExplorationStrategy {
 			new Pair(e.key, e.value)
 		].toList
 
-		val enumeratedDistribution = new EnumeratedDistribution(policyEntriesWithWeights);
+		val enumeratedDistribution = new EnumeratedDistribution<PolicyEntry>(actionRng, policyEntriesWithWeights)
 		val policyEntry = enumeratedDistribution.sample(1).head as PolicyEntry
 
 		return policyEntry
@@ -87,13 +87,22 @@ class PolicyBasedExploration extends ExplorationStrategy {
 	def void updatePolicy(Agent agent) {
 		val stepsTaken = agent.currentStateTrajectory.stepsTakenInEpisode
 
-		val rewards = stepsTaken.map[step|step.reward]
+		val rewards = stepsTaken.map[step | step.reward].toList
 
 		var List<Double> returns = newArrayList()
 
+		// Allocate one slot per step.
 		for (var i = 0; i < rewards.size; i++) {
-			val rewardSlice = rewards.drop(i) // rewards sliced from [i : end]
-			returns.add(rewardSlice.fold(0.0)[sum, item|sum + item])
+		    returns.add(0.0)
+		}
+		
+		// Calculate discounted returns backwards.
+		var double discountedReturn = 0.0
+		
+		for (var i = rewards.size - 1; i >= 0; i--) {
+		    discountedReturn = rewards.get(i) + GAMMA * discountedReturn
+		
+		    returns.set(i, discountedReturn)
 		}
 
 		debug('''Updating Policy -- update policy...''')

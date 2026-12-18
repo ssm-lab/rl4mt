@@ -190,6 +190,10 @@ class LakeTestSingleAdvisor {
 
 			for (var experimentNumber = 0; experimentNumber < NUMBER_OF_EXPERIMENTS; experimentNumber++) {
 				info('''=============== EXPERIMENT NUMBER: «experimentNumber» ===============''')
+				
+				val long experimentSeed = ExperimentSettings.BASE_SEED + experimentNumber
+				explorationStrategy.setRandomSeed(experimentSeed)
+				info('''Random seed: «experimentSeed»''')
 
 				// 1 SET UP RL AGENT
 				val Agent agent = prepareExperiment()

@@ -4,19 +4,20 @@ import ca.mcmaster.ssm.rl4mt.rl.Agent
 import ca.mcmaster.ssm.rl4mt.rl.PolicyEntry
 import java.util.List
 import java.util.Map
+import java.util.LinkedHashMap
 
 class PolicyTools {
 
 	def Map<PolicyEntry, Double> computeProbability(List<PolicyEntry> policyEntries) {
 		// Step 1: Create mutable map with unnormalized exponentials
-		val probabilities = <PolicyEntry, Double>newHashMap
+		val probabilities = new LinkedHashMap<PolicyEntry, Double>()
 		policyEntries.forEach[it|probabilities.put(it, Math.exp(it.theta))]
 
 		// Step 2: Sum of exponentials
 		val sumExp = probabilities.values.fold(0.0)[sum, logit|sum + logit]
 
 		// Step 3: Normalize into a new mutable map
-		val normalizedProbabilities = <PolicyEntry, Double>newHashMap
+		val normalizedProbabilities = new LinkedHashMap<PolicyEntry, Double>()
 		probabilities.entrySet.forEach [
 			normalizedProbabilities.put(key, value / sumExp)
 		]
@@ -55,7 +56,7 @@ class PolicyTools {
 			throw new IllegalStateException("Sum of probabilities is zero, cannot normalize.")
 		}
 
-		val normalizedProbs = <PolicyEntry, Double>newHashMap
+		val normalizedProbs = new LinkedHashMap<PolicyEntry, Double>()
 		probabilities.entrySet.forEach [
 			normalizedProbs.put(key, value / total)
 		]

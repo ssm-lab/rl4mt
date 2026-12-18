@@ -8,6 +8,8 @@ import java.util.List
 import java.util.stream.Collectors
 import org.apache.log4j.Logger
 import org.eclipse.xtend.lib.annotations.Accessors
+import org.apache.commons.math3.random.RandomGenerator
+import org.apache.commons.math3.random.Well19937c
 
 abstract class ExplorationStrategy {
 	extension Logger logger = Logger.getLogger(RandomExploration)
@@ -18,6 +20,12 @@ abstract class ExplorationStrategy {
 	@Accessors val int MAX_STEPS
 	@Accessors var int currentEpisodeNumber = 1
 	@Accessors val List<Double> episodeRewards = new ArrayList
+	
+	protected val RandomGenerator actionRng = new Well19937c(0L)
+
+	def void setRandomSeed(long seed) {
+    	actionRng.setSeed(seed)
+	}
 
 	new(int maxEpisodes, int maxSteps) {
 		this.MAX_EPISODES = maxEpisodes

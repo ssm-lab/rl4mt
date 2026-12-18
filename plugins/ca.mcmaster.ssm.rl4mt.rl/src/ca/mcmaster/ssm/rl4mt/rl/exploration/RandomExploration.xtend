@@ -2,7 +2,6 @@ package ca.mcmaster.ssm.rl4mt.rl.exploration
 
 import ca.mcmaster.ssm.rl4mt.rl.Action
 import ca.mcmaster.ssm.rl4mt.rl.Agent
-import java.util.Random
 import org.apache.log4j.Logger
 
 class RandomExploration extends ExplorationStrategy {
@@ -13,7 +12,7 @@ class RandomExploration extends ExplorationStrategy {
 	}
 
 	override Action chooseAction(Agent agent) {
-		val random = new Random().nextInt(agent.actions.length)
+		val random = actionRng.nextInt(agent.actions.length)
 		val chosenAction = agent.actions.get(random)
 
 		debug('''Random number is «random». Will try action «chosenAction».''')
