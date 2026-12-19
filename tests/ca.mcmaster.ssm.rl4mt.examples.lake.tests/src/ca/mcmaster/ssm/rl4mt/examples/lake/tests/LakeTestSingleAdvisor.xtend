@@ -234,6 +234,6 @@ class LakeTestSingleAdvisor {
 // Experiment Runner
 	@Test
 	def void runner() {
-		runAdvisedAgentSingleAdvisor(SingleExperimentMode.ALL)
+		runAdvisedAgentSingleAdvisor(SingleExperimentMode.HUMAN5)
 	}
 }
